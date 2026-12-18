@@ -1,1 +1,606 @@
 
+{
+  "meta": {
+    "title": "HMC Skechers — Handling Multiple Customers (16:9)",
+    "host": "Billy",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "total_ms": 196000
+  },
+  "scenes": [
+    {
+      "id": "scene_01_intro",
+      "start_ms": 0,
+      "end_ms": 14000,
+      "title": "HMC: Handling Multiple Customers",
+      "subtitle": "Skechers Store Training • bersama Billy",
+      "badge": "INTRO",
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1.04
+      },
+      "billy": {
+        "x": 620,
+        "y": 330,
+        "scale": 1.05,
+        "pose": "greet",
+        "expr": "smile"
+      },
+      "customers": [],
+      "props": {
+        "shoe_box": false,
+        "magic": false,
+        "tips": false
+      },
+      "vo_text": "Halo, gue Billy dari Skechers. Kali ini gue mau bahas tentang cara lo menangani banyak customer yang datang sekaligus dengan teknik Handling Multiple Customers, atau HMC."
+    },
+    {
+      "id": "scene_02_overview",
+      "start_ms": 14000,
+      "end_ms": 32000,
+      "title": "Apa Itu HMC & Tujuannya?",
+      "subtitle": "Jeda Sopan → Sambut Customer Berikutnya",
+      "badge": "DEFINISI",
+      "camera": {
+        "x": -40,
+        "y": -10,
+        "zoom": 1
+      },
+      "billy": {
+        "x": 420,
+        "y": 350,
+        "scale": 0.96,
+        "pose": "explain",
+        "expr": "smile"
+      },
+      "customers": [
+        {
+          "id": "c1",
+          "type": "solo",
+          "color": "#FF6B35",
+          "x": 1160,
+          "y": 420,
+          "scale": 0.92,
+          "label": "Customer 1"
+        },
+        {
+          "id": "c2",
+          "type": "solo",
+          "color": "#2EC4B6",
+          "x": 1490,
+          "y": 430,
+          "scale": 0.9,
+          "label": "Customer 2"
+        }
+      ],
+      "callout": "Melayani >1 customer bersamaan tanpa ada yang dicuekin",
+      "props": {
+        "shoe_box": false,
+        "magic": false,
+        "tips": false
+      },
+      "vo_text": "Intinya, HMC itu teknik buat melayani semua customer yang datang barengan di toko. Tujuannya simpel: lo bisa menjeda obrolan sama customer awal secara sopan, terus langsung nyambut customer berikutnya tanpa ada yang merasa dicuekin."
+    },
+    {
+      "id": "scene_03_identify",
+      "start_ms": 32000,
+      "end_ms": 50000,
+      "title": "Identifikasi Multiple Customers",
+      "subtitle": "Kenali Pola Kedatangan di Toko",
+      "badge": "POLA DATANG",
+      "camera": {
+        "x": 20,
+        "y": 0,
+        "zoom": 1
+      },
+      "billy": {
+        "x": 330,
+        "y": 360,
+        "scale": 0.9,
+        "pose": "point",
+        "expr": "neutral"
+      },
+      "customers": [
+        {
+          "id": "g1",
+          "type": "group",
+          "color": "#3A86FF",
+          "x": 920,
+          "y": 410,
+          "scale": 0.95,
+          "label": "Datang Bersama"
+        },
+        {
+          "id": "g2",
+          "type": "solo",
+          "color": "#E63946",
+          "x": 1460,
+          "y": 420,
+          "scale": 0.95,
+          "label": "Datang Sendiri"
+        }
+      ],
+      "cards": [
+        {
+          "title": "Datang Bersama-sama",
+          "desc": "Keluarga • Teman • Pasangan"
+        },
+        {
+          "title": "Datang Sendiri-sendiri",
+          "desc": "Lebih dari 1 customer di jam sama"
+        }
+      ],
+      "props": {
+        "shoe_box": false,
+        "magic": false,
+        "tips": false
+      },
+      "vo_text": "Sebelum gerak, lo perlu baca dulu polanya. Di toko itu ada dua tipe: customer yang datang barengan—kayak keluarga, teman, atau pasangan—dan ada juga yang datang sendiri-sendiri."
+    },
+    {
+      "id": "scene_04_flow_123",
+      "start_ms": 50000,
+      "end_ms": 88000,
+      "title": "Alur Wajib: 1 → 2 → 3",
+      "subtitle": "Engage • Disengage • Re-Engage",
+      "badge": "CORE FLOW",
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1.02
+      },
+      "billy": {
+        "x": 760,
+        "y": 360,
+        "scale": 0.95,
+        "pose": "hold_box",
+        "expr": "smile"
+      },
+      "customers": [
+        {
+          "id": "a1",
+          "type": "solo",
+          "color": "#FF9F1C",
+          "x": 420,
+          "y": 420,
+          "scale": 0.95,
+          "label": "Customer A"
+        },
+        {
+          "id": "b1",
+          "type": "solo",
+          "color": "#2EC4B6",
+          "x": 1430,
+          "y": 420,
+          "scale": 0.95,
+          "label": "Customer B"
+        }
+      ],
+      "steps": [
+        {
+          "num": "1",
+          "name": "ENGAGE",
+          "desc": "Pertanyaan terbuka: 'Cari sepatu buat aktivitas apa?'"
+        },
+        {
+          "num": "2",
+          "name": "DISENGAGE",
+          "desc": "'Permisi sebentar ya Kak, saya Billy, bantu sebelah dulu'"
+        },
+        {
+          "num": "3",
+          "name": "RE-ENGAGE",
+          "desc": "'Gimana Kak fitting-nya? Nyaman banget kan?'"
+        }
+      ],
+      "props": {
+        "shoe_box": true,
+        "magic": false,
+        "tips": false
+      },
+      "vo_text": "Nah, langkah ini wajib lo jalanin berurutan: satu, dua, tiga. Pertama, Engage: buka obrolan pakai pertanyaan terbuka, misalnya, 'Selamat pagi Kak, hari ini lagi cari sepatu buat aktivitas apa?' Kedua, Disengage: pamit sebentar dengan sopan sambil sebut nama lo. 'Saya permisi sebentar ya Kak, nama saya Billy, saya bantu customer di sebelah dulu, nanti saya segera balik lagi.' Ketiga, Re-engage: balik lagi buat konfirmasi, 'Gimana Kak fitting-nya? Nyaman banget kan?'"
+    },
+    {
+      "id": "scene_05_timing",
+      "start_ms": 88000,
+      "end_ms": 112000,
+      "title": "Waktu Tepat Disengage",
+      "subtitle": "5 Momen Aman untuk Jeda Sopan",
+      "badge": "TIMING",
+      "camera": {
+        "x": 0,
+        "y": -10,
+        "zoom": 1
+      },
+      "billy": {
+        "x": 320,
+        "y": 360,
+        "scale": 0.9,
+        "pose": "point",
+        "expr": "smile"
+      },
+      "customers": [],
+      "cues": [
+        "Info awal sudah diterima",
+        "Sedang mencoba / mempertimbangkan",
+        "Ada customer baru butuh bantuan cepat",
+        "Sudah di kasir / siap bayar",
+        "Tidak butuh bantuan terus-menerus"
+      ],
+      "props": {
+        "shoe_box": true,
+        "magic": false,
+        "tips": false
+      },
+      "vo_text": "Kapan sih momen paling pas buat disengage? Pas info awal udah mereka terima, pas mereka lagi nyoba atau mikir-mikir, pas ada customer baru yang butuh bantuan cepat, pas mereka udah di kasir, atau pas mereka emang lagi pengen lihat-lihat sendiri."
+    },
+    {
+      "id": "scene_06_reluctant",
+      "start_ms": 112000,
+      "end_ms": 146000,
+      "title": "Jika Customer Tidak Ingin Ditinggal",
+      "subtitle": "5 Strategi Menangani dengan Halus",
+      "badge": "HANDLING",
+      "camera": {
+        "x": 15,
+        "y": 0,
+        "zoom": 1.02
+      },
+      "billy": {
+        "x": 360,
+        "y": 360,
+        "scale": 0.92,
+        "pose": "explain",
+        "expr": "smile"
+      },
+      "customers": [
+        {
+          "id": "r1",
+          "type": "solo",
+          "color": "#8338EC",
+          "x": 1520,
+          "y": 430,
+          "scale": 0.92,
+          "label": "Rekan Tim"
+        }
+      ],
+      "strategies": [
+        "1. Gunakan bahasa sopan & ramah",
+        "2. Libatkan mereka ('Silakan dicoba dulu')",
+        "3. Tetap berada di jarak pandang",
+        "4. Minta dukungan rekan tim",
+        "5. Prioritaskan jika potensi beli kuat"
+      ],
+      "props": {
+        "shoe_box": true,
+        "magic": false,
+        "tips": false
+      },
+      "vo_text": "Terus gimana kalau customer kelihatan nggak mau ditinggal? Tetap pakai bahasa yang ramah, libatin mereka—misalnya suruh coba sepatunya dulu sambil bilang lo bakal balik cek ukuran. Usahain tetap di area yang kelihatan sama mereka. Kalau emang nggak bisa ditinggal banget, minta bantuan rekan tim buat handle customer lain. Atau kalau minat belinya udah kuat banget, mending lo prioritasin sampai transaksi selesai dulu."
+    },
+    {
+      "id": "scene_07_magic",
+      "start_ms": 146000,
+      "end_ms": 176000,
+      "title": "MAGIC with a Smile",
+      "subtitle": "Tetap Standar Sekalipun Toko Ramai",
+      "badge": "MAGIC",
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      },
+      "billy": {
+        "x": 350,
+        "y": 350,
+        "scale": 0.95,
+        "pose": "greet",
+        "expr": "smile"
+      },
+      "customers": [],
+      "magic": [
+        {
+          "l": "M",
+          "t": "Meet & Greet",
+          "d": "Senyum tulus & antusias"
+        },
+        {
+          "l": "A",
+          "t": "Ask",
+          "d": "Pertanyaan bangun koneksi"
+        },
+        {
+          "l": "G",
+          "t": "Get Customer",
+          "d": "Penuhi kebutuhan & lebih"
+        },
+        {
+          "l": "I",
+          "t": "Inform",
+          "d": "Teknologi kenyamanan Skechers"
+        },
+        {
+          "l": "C",
+          "t": "Close",
+          "d": "Terima kasih tulus & senyum"
+        }
+      ],
+      "props": {
+        "shoe_box": false,
+        "magic": true,
+        "tips": false
+      },
+      "vo_text": "Sekalipun toko lagi ramai-ramainya, lo tetap wajib jalanin MAGIC. Meet & Greet pakai senyum yang tulus, Ask pertanyaan buat bangun koneksi, Get Customer sesuai apa yang mereka mau, Inform soal teknologi kenyamanan Skechers, dan Close dengan terima kasih yang hangat."
+    },
+    {
+      "id": "scene_08_outro",
+      "start_ms": 176000,
+      "end_ms": 196000,
+      "title": "3 Kunci & Penutup",
+      "subtitle": "Tetap Ramah, Sigap, dan Peka",
+      "badge": "OUTRO",
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1.06
+      },
+      "billy": {
+        "x": 620,
+        "y": 330,
+        "scale": 1.05,
+        "pose": "wave",
+        "expr": "smile"
+      },
+      "customers": [],
+      "tips": [
+        "Gunakan bahasa yang ramah",
+        "Jangan pergi terlalu lama",
+        "Manfaatkan tim jika tersedia"
+      ],
+      "props": {
+        "shoe_box": false,
+        "magic": false,
+        "tips": true
+      },
+      "vo_text": "Biar gampang diingat, pegang tiga kunci ini: bahasa ramah, jangan pergi kelamaan, dan manfaatin tim kalau ada. Tetap sigap dan peka sama kebutuhan setiap customer. Gue Billy, terima kasih udah nonton!"
+    }
+  ],
+  "subtitles": [
+    {
+      "scene_id": "scene_01_intro",
+      "start_ms": 0,
+      "end_ms": 4666,
+      "text": "Halo, gue Billy dari Skechers. Kali ini gue mau"
+    },
+    {
+      "scene_id": "scene_01_intro",
+      "start_ms": 4666,
+      "end_ms": 9333,
+      "text": "bahas tentang cara lo menangani banyak customer yang datang"
+    },
+    {
+      "scene_id": "scene_01_intro",
+      "start_ms": 9333,
+      "end_ms": 14000,
+      "text": "sekaligus dengan teknik Handling Multiple Customers, atau HMC."
+    },
+    {
+      "scene_id": "scene_02_overview",
+      "start_ms": 14000,
+      "end_ms": 18500,
+      "text": "Intinya, HMC itu teknik buat melayani semua customer yang"
+    },
+    {
+      "scene_id": "scene_02_overview",
+      "start_ms": 18500,
+      "end_ms": 23000,
+      "text": "datang barengan di toko. Tujuannya simpel: lo bisa menjeda"
+    },
+    {
+      "scene_id": "scene_02_overview",
+      "start_ms": 23000,
+      "end_ms": 27500,
+      "text": "obrolan sama customer awal secara sopan, terus langsung nyambut"
+    },
+    {
+      "scene_id": "scene_02_overview",
+      "start_ms": 27500,
+      "end_ms": 32000,
+      "text": "customer berikutnya tanpa ada yang merasa dicuekin."
+    },
+    {
+      "scene_id": "scene_03_identify",
+      "start_ms": 32000,
+      "end_ms": 38000,
+      "text": "Sebelum gerak, lo perlu baca dulu polanya. Di toko"
+    },
+    {
+      "scene_id": "scene_03_identify",
+      "start_ms": 38000,
+      "end_ms": 44000,
+      "text": "itu ada dua tipe: customer yang datang barengan—kayak keluarga,"
+    },
+    {
+      "scene_id": "scene_03_identify",
+      "start_ms": 44000,
+      "end_ms": 50000,
+      "text": "teman, atau pasangan—dan ada juga yang datang sendiri-sendiri."
+    },
+    {
+      "scene_id": "scene_04_flow_123",
+      "start_ms": 50000,
+      "end_ms": 54750,
+      "text": "Nah, langkah ini wajib lo jalanin berurutan: satu, dua,"
+    },
+    {
+      "scene_id": "scene_04_flow_123",
+      "start_ms": 54750,
+      "end_ms": 59500,
+      "text": "tiga. Pertama, Engage: buka obrolan pakai pertanyaan terbuka, misalnya,"
+    },
+    {
+      "scene_id": "scene_04_flow_123",
+      "start_ms": 59500,
+      "end_ms": 64250,
+      "text": "'Selamat pagi Kak, hari ini lagi cari sepatu buat"
+    },
+    {
+      "scene_id": "scene_04_flow_123",
+      "start_ms": 64250,
+      "end_ms": 69000,
+      "text": "aktivitas apa?' Kedua, Disengage: pamit sebentar dengan sopan sambil"
+    },
+    {
+      "scene_id": "scene_04_flow_123",
+      "start_ms": 69000,
+      "end_ms": 73750,
+      "text": "sebut nama lo. 'Saya permisi sebentar ya Kak, nama"
+    },
+    {
+      "scene_id": "scene_04_flow_123",
+      "start_ms": 73750,
+      "end_ms": 78500,
+      "text": "saya Billy, saya bantu customer di sebelah dulu, nanti"
+    },
+    {
+      "scene_id": "scene_04_flow_123",
+      "start_ms": 78500,
+      "end_ms": 83250,
+      "text": "saya segera balik lagi.' Ketiga, Re-engage: balik lagi buat"
+    },
+    {
+      "scene_id": "scene_04_flow_123",
+      "start_ms": 83250,
+      "end_ms": 88000,
+      "text": "konfirmasi, 'Gimana Kak fitting-nya? Nyaman banget kan?'"
+    },
+    {
+      "scene_id": "scene_05_timing",
+      "start_ms": 88000,
+      "end_ms": 92800,
+      "text": "Kapan sih momen paling pas buat disengage? Pas info"
+    },
+    {
+      "scene_id": "scene_05_timing",
+      "start_ms": 92800,
+      "end_ms": 97600,
+      "text": "awal udah mereka terima, pas mereka lagi nyoba atau"
+    },
+    {
+      "scene_id": "scene_05_timing",
+      "start_ms": 97600,
+      "end_ms": 102400,
+      "text": "mikir-mikir, pas ada customer baru yang butuh bantuan cepat,"
+    },
+    {
+      "scene_id": "scene_05_timing",
+      "start_ms": 102400,
+      "end_ms": 107200,
+      "text": "pas mereka udah di kasir, atau pas mereka emang"
+    },
+    {
+      "scene_id": "scene_05_timing",
+      "start_ms": 107200,
+      "end_ms": 112000,
+      "text": "lagi pengen lihat-lihat sendiri."
+    },
+    {
+      "scene_id": "scene_06_reluctant",
+      "start_ms": 112000,
+      "end_ms": 116857,
+      "text": "Terus gimana kalau customer kelihatan nggak mau ditinggal? Tetap"
+    },
+    {
+      "scene_id": "scene_06_reluctant",
+      "start_ms": 116857,
+      "end_ms": 121714,
+      "text": "pakai bahasa yang ramah, libatin mereka—misalnya suruh coba sepatunya"
+    },
+    {
+      "scene_id": "scene_06_reluctant",
+      "start_ms": 121714,
+      "end_ms": 126571,
+      "text": "dulu sambil bilang lo bakal balik cek ukuran. Usahain"
+    },
+    {
+      "scene_id": "scene_06_reluctant",
+      "start_ms": 126571,
+      "end_ms": 131428,
+      "text": "tetap di area yang kelihatan sama mereka. Kalau emang"
+    },
+    {
+      "scene_id": "scene_06_reluctant",
+      "start_ms": 131428,
+      "end_ms": 136285,
+      "text": "nggak bisa ditinggal banget, minta bantuan rekan tim buat"
+    },
+    {
+      "scene_id": "scene_06_reluctant",
+      "start_ms": 136285,
+      "end_ms": 141142,
+      "text": "handle customer lain. Atau kalau minat belinya udah kuat"
+    },
+    {
+      "scene_id": "scene_06_reluctant",
+      "start_ms": 141142,
+      "end_ms": 146000,
+      "text": "banget, mending lo prioritasin sampai transaksi selesai dulu."
+    },
+    {
+      "scene_id": "scene_07_magic",
+      "start_ms": 146000,
+      "end_ms": 152000,
+      "text": "Sekalipun toko lagi ramai-ramainya, lo tetap wajib jalanin MAGIC."
+    },
+    {
+      "scene_id": "scene_07_magic",
+      "start_ms": 152000,
+      "end_ms": 158000,
+      "text": "Meet & Greet pakai senyum yang tulus, Ask pertanyaan"
+    },
+    {
+      "scene_id": "scene_07_magic",
+      "start_ms": 158000,
+      "end_ms": 164000,
+      "text": "buat bangun koneksi, Get Customer sesuai apa yang mereka"
+    },
+    {
+      "scene_id": "scene_07_magic",
+      "start_ms": 164000,
+      "end_ms": 170000,
+      "text": "mau, Inform soal teknologi kenyamanan Skechers, dan Close dengan"
+    },
+    {
+      "scene_id": "scene_07_magic",
+      "start_ms": 170000,
+      "end_ms": 176000,
+      "text": "terima kasih yang hangat."
+    },
+    {
+      "scene_id": "scene_08_outro",
+      "start_ms": 176000,
+      "end_ms": 181000,
+      "text": "Biar gampang diingat, pegang tiga kunci ini: bahasa ramah,"
+    },
+    {
+      "scene_id": "scene_08_outro",
+      "start_ms": 181000,
+      "end_ms": 186000,
+      "text": "jangan pergi kelamaan, dan manfaatin tim kalau ada. Tetap"
+    },
+    {
+      "scene_id": "scene_08_outro",
+      "start_ms": 186000,
+      "end_ms": 191000,
+      "text": "sigap dan peka sama kebutuhan setiap customer. Gue Billy,"
+    },
+    {
+      "scene_id": "scene_08_outro",
+      "start_ms": 191000,
+      "end_ms": 196000,
+      "text": "terima kasih udah nonton!"
+    }
+  ]
+}

@@ -1,18 +1,72 @@
 {
   "meta": {
-    "title": "HMC & MAGIC Skechers — Billy (Portrait 9:16)",
+    "title": "HMC & MAGIC Skechers — Film Training (Portrait 9:16)",
     "width": 1080,
     "height": 1920,
     "fps": 30,
-    "total_ms": 154000
+    "transition_ms": 550,
+    "default_pause_ms": 380,
+    "scene_pause_ms": 520,
+    "outro_pad_ms": 1200,
+    "total_ms": 135000
+  },
+  "voices": {
+    "host": {
+      "label": "BILLY • PEMBAWA ACARA",
+      "voice": "id-ID-ArdiNeural",
+      "fallback_voice": "id-ID-ArdiNeural",
+      "rate": "+4%",
+      "pitch": "+0Hz",
+      "volume": "+0%"
+    },
+    "billy_rp": {
+      "label": "BILLY",
+      "voice": "id-ID-ArdiNeural",
+      "fallback_voice": "id-ID-ArdiNeural",
+      "rate": "+10%",
+      "pitch": "+4Hz",
+      "volume": "+6%"
+    },
+    "cust_man": {
+      "label": "CUSTOMER A",
+      "voice": "id-ID-ArdiNeural",
+      "fallback_voice": "id-ID-ArdiNeural",
+      "rate": "-2%",
+      "pitch": "-8Hz",
+      "volume": "+2%"
+    },
+    "cust_woman": {
+      "label": "CUSTOMER B",
+      "voice": "id-ID-GadisNeural",
+      "fallback_voice": "id-ID-ArdiNeural",
+      "rate": "+3%",
+      "pitch": "+2Hz",
+      "volume": "+4%"
+    },
+    "cust_family": {
+      "label": "AYAH (KELUARGA)",
+      "voice": "id-ID-ArdiNeural",
+      "fallback_voice": "id-ID-ArdiNeural",
+      "rate": "-3%",
+      "pitch": "-10Hz",
+      "volume": "+0%"
+    },
+    "teammate": {
+      "label": "REKAN TIM",
+      "voice": "id-ID-GadisNeural",
+      "fallback_voice": "id-ID-ArdiNeural",
+      "rate": "+6%",
+      "pitch": "+4Hz",
+      "volume": "+4%"
+    }
   },
   "scenes": [
     {
-      "id": "scene_01_intro",
-      "start_ms": 0,
-      "end_ms": 11000,
-      "effect": "intro_card",
-      "mood": "store_night",
+      "id": "sc_01_intro",
+      "mode": "host",
+      "location": "host_studio",
+      "location_label": "STUDIO BRIEFING",
+      "transition": "fade",
       "camera": "zoom_in",
       "footnote": "Skechers Store Training • Handling Multiple Customers",
       "meta": {
@@ -20,8 +74,15 @@
         "title": "HMC & MAGIC SKECHERS",
         "subtitle": "bersama Billy"
       },
-      "vo_text": "Halo teman-teman, saya Billy dari Skechers. Kali ini, kita bahas cara melayani banyak customer sekaligus lewat teknik Handling Multiple Customers, atau HMC.",
-      "tts_text": "Halo teman-teman, saya Billy dari Skecers. Kali ini, kita bahas cara melayani banyak kastemer sekaligus... lewat teknik Handling Multiple Customers, atau Ha Em Ce.",
+      "segments": [
+        {
+          "speaker": "host",
+          "mood": "warm",
+          "vo_text": "Halo teman-teman, saya Billy dari Skechers. Hari ini kita belajar teknik Handling Multiple Customers, atau HMC.",
+          "tts_text": "Halo teman-teman... saya Billy dari Skecers. Hari ini, kita belajar teknik Hendling Maltipel Kastemers... atau Ha Em Ce.",
+          "pause_after_ms": 500
+        }
+      ],
       "highlights": {
         "Billy": "gold",
         "Skechers": "blue",
@@ -32,53 +93,74 @@
       }
     },
     {
-      "id": "scene_02_definisi",
-      "start_ms": 11000,
-      "end_ms": 27000,
-      "effect": "overview_split",
-      "mood": "store_warm",
+      "id": "sc_02_definisi",
+      "mode": "host",
+      "location": "host_studio",
+      "location_label": "STUDIO BRIEFING",
+      "transition": "cut_soft",
       "camera": "zoom_out",
-      "footnote": "Ilustrasi • Situasi Lantai Toko Skechers",
+      "footnote": "Konsep Dasar • Jeda Sopan Tanpa Mengabaikan",
       "badge": "JEDA SOPAN • BUKAN DIABAIKAN",
-      "vo_text": "Intinya, HMC adalah cara melayani semua customer yang datang bersamaan. Tujuannya sederhana. Jeda obrolan awal dengan sopan, lalu sambut customer berikutnya, supaya tidak ada yang merasa diabaikan.",
-      "tts_text": "Intinya, Ha Em Ce adalah cara melayani semua kastemer yang datang bersamaan. Tujuannya sederhana. Jeda obrolan awal dengan sopan, lalu sambut kastemer berikutnya... supaya tidak ada yang merasa diabaikan.",
+      "segments": [
+        {
+          "speaker": "host",
+          "mood": "explain",
+          "vo_text": "Intinya sederhana. Saat customer datang bersamaan, kita jeda obrolan dengan sopan, supaya tidak ada yang merasa diabaikan.",
+          "tts_text": "Intinya sederhana. Saat kastemer datang bersamaan... kita jeda obrolan dengan sopan, supaya tidak ada yang merasa diabaikan.",
+          "pause_after_ms": 550
+        }
+      ],
       "highlights": {
-        "HMC": "gold",
+        "customer": "blue",
         "bersamaan": "blue",
-        "Jeda": "gold",
+        "jeda": "gold",
         "sopan": "gold",
         "diabaikan": "red"
       }
     },
     {
-      "id": "scene_03_pola",
-      "start_ms": 27000,
-      "end_ms": 42000,
-      "effect": "identify_groups",
-      "mood": "store_evening",
+      "id": "sc_03_pola",
+      "mode": "roleplay",
+      "location": "store_entrance",
+      "location_label": "PINTU MASUK",
+      "transition": "slide_left",
       "camera": "pan_right",
-      "footnote": "Ilustrasi • Pola Kedatangan Customer",
-      "vo_text": "Sebelum mulai, baca dulu polanya. Ada customer yang datang berkelompok, seperti keluarga, teman, atau pasangan. Ada juga yang datang sendiri.",
-      "tts_text": "Sebelum mulai, baca dulu polanya. Ada kastemer yang datang berkelompok... seperti keluarga, teman, atau pasangan. Ada juga yang datang sendiri.",
+      "footnote": "Pintu Masuk Toko • Amati Pola Kedatangan",
+      "badge": "LIHAT POLA KEDATANGAN",
+      "segments": [
+        {
+          "speaker": "host",
+          "mood": "observe",
+          "vo_text": "Sebelum menyapa, lihat dulu situasinya. Ada yang datang sendiri, berdua bersama teman, bahkan sekeluarga sekaligus.",
+          "tts_text": "Sebelum menyapa... lihat dulu situasinya. Ada yang datang sendiri, berdua bersama teman... bahkan sekeluarga sekaligus.",
+          "pause_after_ms": 550
+        }
+      ],
       "highlights": {
-        "polanya": "gold",
-        "berkelompok": "blue",
-        "keluarga": "gold",
-        "sendiri": "blue"
+        "situasinya": "gold",
+        "sendiri": "blue",
+        "berdua": "blue",
+        "sekeluarga": "gold"
       }
     },
     {
-      "id": "scene_04_engage",
-      "start_ms": 42000,
-      "end_ms": 57000,
-      "effect": "step_engage",
-      "mood": "store_warm",
+      "id": "sc_04_host_prep_engage",
+      "mode": "host",
+      "location": "host_studio",
+      "location_label": "STUDIO BRIEFING",
+      "transition": "slide_right",
       "camera": "zoom_in",
-      "footnote": "Langkah 1 dari 3 • Wajib Berurutan",
-      "badge": "1. ENGAGE",
-      "bubble": "Cari sepatu buat aktivitas apa, Kak?",
-      "vo_text": "Langkah pertama, Engage. Buka obrolan dengan pertanyaan terbuka. Contohnya: Halo Kak, selamat datang di Skechers. Hari ini lagi cari sepatu buat aktivitas apa?",
-      "tts_text": "Langkah pertama... Engeij. Buka obrolan dengan pertanyaan terbuka. Contohnya... Halo Kak, selamat datang di Skecers. Hari ini, lagi cari sepatu buat aktivitas apa?",
+      "footnote": "Tiga Langkah Wajib • Engage → Disengage → Re-engage",
+      "badge": "LANGKAH 1 • ENGAGE",
+      "segments": [
+        {
+          "speaker": "host",
+          "mood": "explain",
+          "vo_text": "Langkah pertama adalah Engage. Buka obrolan dengan pertanyaan terbuka. Yuk, kita lihat contohnya di lorong running.",
+          "tts_text": "Langkah pertama adalah Engeij. Buka obrolan dengan pertanyaan terbuka. Yuk... kita lihat contohnya di lorong raning.",
+          "pause_after_ms": 480
+        }
+      ],
       "highlights": {
         "pertama": "gold",
         "Engage": "blue",
@@ -87,76 +169,263 @@
       }
     },
     {
-      "id": "scene_05_disengage",
-      "start_ms": 57000,
-      "end_ms": 74000,
-      "effect": "step_disengage",
-      "mood": "store_dusk",
-      "camera": "pan_left",
-      "footnote": "Langkah 2 dari 3 • Pamit Sopan",
-      "badge": "2. DISENGAGE",
-      "bubble": "Permisi sebentar ya Kak, saya Billy. Segera kembali!",
-      "vo_text": "Langkah kedua, Disengage. Pamit sebentar dengan sopan, sambil sebutkan nama kita. Contohnya: Permisi sebentar ya Kak, saya Billy. Saya sambut customer sebelah sebentar, nanti langsung kembali lagi.",
-      "tts_text": "Langkah kedua... Dis-engeij. Pamit sebentar dengan sopan, sambil sebutkan nama kita. Contohnya... Permisi sebentar ya Kak, saya Billy. Saya sambut kastemer sebelah sebentar... nanti langsung kembali lagi.",
+      "id": "sc_05_rp_engage",
+      "mode": "roleplay",
+      "location": "running_aisle",
+      "location_label": "LORONG RUNNING",
+      "transition": "slide_left",
+      "camera": "zoom_in",
+      "footnote": "Roleplay 1 • Lorong Running (Customer Sendiri)",
+      "badge": "1. ENGAGE",
+      "segments": [
+        {
+          "speaker": "billy_rp",
+          "mood": "friendly",
+          "action": "greet_a",
+          "bubble": "Cari sepatu buat aktivitas apa, Kak?",
+          "vo_text": "Halo Kak, selamat datang di Skechers. Hari ini lagi cari sepatu buat aktivitas apa?",
+          "tts_text": "Halo Kak! Selamat datang di Skecers. Hari ini lagi cari sepatu buat aktivitas apa?",
+          "pause_after_ms": 340
+        },
+        {
+          "speaker": "cust_man",
+          "mood": "relaxed",
+          "action": "reply_a",
+          "bubble": "Lagi cari yang empuk buat lari pagi, Mas.",
+          "vo_text": "Lagi cari yang empuk buat lari pagi, Mas.",
+          "tts_text": "Lagi cari yang empuk buat lari pagi, Mas.",
+          "pause_after_ms": 500
+        }
+      ],
       "highlights": {
-        "kedua": "gold",
-        "Disengage": "blue",
-        "sopan": "gold",
-        "Billy": "gold",
-        "kembali": "blue"
+        "Skechers": "blue",
+        "aktivitas": "gold",
+        "empuk": "gold",
+        "lari": "blue"
       }
     },
     {
-      "id": "scene_06_reengage",
-      "start_ms": 74000,
-      "end_ms": 89000,
-      "effect": "step_reengage",
-      "mood": "store_warm",
-      "camera": "zoom_in",
-      "footnote": "Langkah 3 dari 3 • Kembali Konfirmasi",
-      "badge": "3. RE-ENGAGE",
-      "bubble": "Gimana fitting-nya, Kak? Pas dan nyaman?",
-      "vo_text": "Langkah ketiga, Re-engage. Kembali lagi ke customer awal untuk konfirmasi. Tanyakan dengan hangat: Gimana Kak fitting-nya? Sudah pas dan nyaman di kaki?",
-      "tts_text": "Langkah ketiga... Ri-engeij. Kembali lagi ke kastemer awal untuk konfirmasi. Tanyakan dengan hangat... Gimana Kak fitingnya? Sudah pas dan nyaman di kaki?",
+      "id": "sc_06_host_prep_disengage",
+      "mode": "host",
+      "location": "host_studio",
+      "location_label": "STUDIO BRIEFING",
+      "transition": "slide_right",
+      "camera": "zoom_out",
+      "footnote": "Evaluasi • Sebut Nama & Pamit Sopan",
+      "badge": "LANGKAH 2 • DISENGAGE",
+      "segments": [
+        {
+          "speaker": "host",
+          "mood": "explain",
+          "vo_text": "Bagus. Nah, saat ada customer baru masuk, lakukan Disengage. Pamit sopan dan sebutkan nama kita. Mari kita praktikkan.",
+          "tts_text": "Bagus. Nah, saat ada kastemer baru masuk... lakukan Dis-engeij. Pamit sopan dan sebutkan nama kita. Mari kita praktikkan.",
+          "pause_after_ms": 480
+        }
+      ],
       "highlights": {
-        "ketiga": "gold",
+        "Disengage": "blue",
+        "Pamit": "gold",
+        "sopan": "gold",
+        "nama": "gold"
+      }
+    },
+    {
+      "id": "sc_07_rp_disengage",
+      "mode": "roleplay",
+      "location": "casual_zone",
+      "location_label": "AREA CASUAL",
+      "transition": "slide_left",
+      "camera": "pan_right",
+      "footnote": "Roleplay 2 • Area Casual (Transisi ke Customer B)",
+      "badge": "2. DISENGAGE",
+      "segments": [
+        {
+          "speaker": "billy_rp",
+          "mood": "polite",
+          "action": "to_cust_a",
+          "bubble": "Permisi sebentar ya Kak, saya Billy. Segera kembali!",
+          "vo_text": "Permisi sebentar ya Kak, saya Billy. Saya sambut tamu sebelah dulu, nanti langsung kembali.",
+          "tts_text": "Permisi sebentar ya Kak, saya Billy. Saya sambut tamu sebelah dulu, nanti langsung kembali.",
+          "pause_after_ms": 380
+        },
+        {
+          "speaker": "billy_rp",
+          "mood": "friendly",
+          "action": "move_to_cust_b",
+          "bubble": "Silakan dilihat dulu koleksi terbaru kami, Kak!",
+          "vo_text": "Halo Kak, silakan dilihat dulu koleksi terbaru kami.",
+          "tts_text": "Halo Kak! Silakan dilihat dulu koleksi terbaru kami.",
+          "pause_after_ms": 300
+        },
+        {
+          "speaker": "cust_woman",
+          "mood": "warm",
+          "action": "at_cust_b",
+          "bubble": "Iya Mas, lagi cari buat jalan santai.",
+          "vo_text": "Iya Mas, makasih. Lagi cari buat jalan santai.",
+          "tts_text": "Iya Mas, makasih. Lagi cari buat jalan santai.",
+          "pause_after_ms": 500
+        }
+      ],
+      "highlights": {
+        "Permisi": "gold",
+        "Billy": "gold",
+        "kembali": "blue",
+        "koleksi": "blue",
+        "santai": "gold"
+      }
+    },
+    {
+      "id": "sc_08_host_prep_reengage",
+      "mode": "host",
+      "location": "host_studio",
+      "location_label": "STUDIO BRIEFING",
+      "transition": "slide_right",
+      "camera": "zoom_in",
+      "footnote": "Langkah 3 • Jangan Biarkan Customer Menunggu Lama",
+      "badge": "LANGKAH 3 • RE-ENGAGE",
+      "segments": [
+        {
+          "speaker": "host",
+          "mood": "explain",
+          "vo_text": "Jangan pergi terlalu lama. Setelah menyapa tamu baru, langsung lakukan Re-engage untuk konfirmasi kenyamanan customer awal.",
+          "tts_text": "Jangan pergi terlalu lama. Setelah menyapa tamu baru... langsung lakukan Ri-engeij untuk konfirmasi kenyamanan kastemer awal.",
+          "pause_after_ms": 480
+        }
+      ],
+      "highlights": {
+        "lama": "red",
         "Re-engage": "blue",
         "konfirmasi": "gold",
-        "fitting-nya": "gold",
-        "nyaman": "blue"
+        "kenyamanan": "gold"
       }
     },
     {
-      "id": "scene_07_reluctant",
-      "start_ms": 89000,
-      "end_ms": 115000,
-      "effect": "reluctant_tips",
-      "mood": "store_dusk",
-      "camera": "zoom_out",
-      "footnote": "Penanganan Saat Customer Tidak Mau Ditinggal",
-      "badge": "TETAP RAMAH & DEKAT",
-      "vo_text": "Kalau customer belum mau ditinggal, tetap bersikap ramah. Libatkan mereka untuk mencoba sepatu, dan jaga jarak pandang. Jika perlu, minta bantuan rekan tim. Prioritaskan customer yang minat belinya sudah kuat.",
-      "tts_text": "Kalau kastemer belum mau ditinggal, tetap bersikap ramah. Libatkan mereka untuk mencoba sepatu, dan jaga jarak pandang. Jika perlu, minta bantuan rekan tim. Prioritaskan kastemer yang minat belinya sudah kuat.",
-      "highlights": {
-        "ramah": "gold",
-        "Libatkan": "blue",
-        "jarak": "gold",
-        "pandang": "gold",
-        "rekan": "blue",
-        "Prioritaskan": "red"
-      }
-    },
-    {
-      "id": "scene_08_magic",
-      "start_ms": 115000,
-      "end_ms": 139000,
-      "effect": "magic_pillars",
-      "mood": "store_night",
+      "id": "sc_09_rp_reengage",
+      "mode": "roleplay",
+      "location": "fitting_bench",
+      "location_label": "AREA FITTING",
+      "transition": "slide_left",
       "camera": "zoom_in",
-      "footnote": "Standar Layanan Skechers Concept Store",
+      "footnote": "Roleplay 3 • Area Fitting Bench",
+      "badge": "3. RE-ENGAGE",
+      "segments": [
+        {
+          "speaker": "billy_rp",
+          "mood": "friendly",
+          "action": "check_fitting",
+          "bubble": "Gimana fitting-nya, Kak? Pas dan nyaman?",
+          "vo_text": "Gimana Kak fitting-nya? Sudah pas dan nyaman di kaki?",
+          "tts_text": "Gimana Kak fitingnya? Sudah pas dan nyaman di kaki?",
+          "pause_after_ms": 300
+        },
+        {
+          "speaker": "cust_man",
+          "mood": "happy",
+          "action": "satisfied",
+          "bubble": "Pas banget Mas, ringan dan empuk!",
+          "vo_text": "Pas banget Mas, ringan dan empuk. Saya ambil ini ya.",
+          "tts_text": "Pas banget Mas! Ringan dan empuk. Saya ambil ini ya.",
+          "pause_after_ms": 520
+        }
+      ],
+      "highlights": {
+        "fitting-nya": "gold",
+        "nyaman": "blue",
+        "Pas": "gold",
+        "ringan": "blue",
+        "ambil": "gold"
+      }
+    },
+    {
+      "id": "sc_10_host_prep_reluctant",
+      "mode": "host",
+      "location": "host_studio",
+      "location_label": "STUDIO BRIEFING",
+      "transition": "slide_right",
+      "camera": "zoom_out",
+      "footnote": "Situasi Khusus • Customer Belum Mau Ditinggal",
+      "badge": "SAAT CUSTOMER RAGU",
+      "segments": [
+        {
+          "speaker": "host",
+          "mood": "serious",
+          "vo_text": "Tapi bagaimana kalau satu keluarga datang dan belum mau ditinggal? Tetap tenang, libatkan mereka, dan minta bantuan tim.",
+          "tts_text": "Tapi bagaimana kalau satu keluarga datang... dan belum mau ditinggal? Tetap tenang, libatkan mereka, dan minta bantuan tim.",
+          "pause_after_ms": 480
+        }
+      ],
+      "highlights": {
+        "keluarga": "gold",
+        "tenang": "blue",
+        "libatkan": "gold",
+        "tim": "blue"
+      }
+    },
+    {
+      "id": "sc_11_rp_reluctant",
+      "mode": "roleplay",
+      "location": "crowd_floor",
+      "location_label": "LANTAI UTAMA",
+      "transition": "slide_left",
+      "camera": "pan_left",
+      "footnote": "Roleplay 4 • Lantai Utama (Sekeluarga & Rekan Tim)",
+      "badge": "KERJA SAMA TIM",
+      "segments": [
+        {
+          "speaker": "cust_family",
+          "mood": "hesitant",
+          "action": "family_wait",
+          "bubble": "Bentar ya Mas, masih bingung pilih ukuran buat anak.",
+          "vo_text": "Bentar ya Mas, saya masih bingung pilih ukuran buat anak.",
+          "tts_text": "Bentar ya Mas, saya masih bingung pilih ukuran buat anak.",
+          "pause_after_ms": 340
+        },
+        {
+          "speaker": "billy_rp",
+          "mood": "polite",
+          "action": "call_team",
+          "bubble": "Silakan dicoba dulu Pak, rekan saya bantu sebelah ya!",
+          "vo_text": "Siap Pak, silakan dicoba dulu. Rekan saya bantu tamu sebelah ya, saya tetap di sini.",
+          "tts_text": "Siap Pak, silakan dicoba dulu. Rekan saya bantu tamu sebelah ya, saya tetap di sini.",
+          "pause_after_ms": 280
+        },
+        {
+          "speaker": "teammate",
+          "mood": "energetic",
+          "action": "team_arrive",
+          "bubble": "Siap Billy, saya bantu tamu di area casual!",
+          "vo_text": "Siap Billy, saya langsung bantu tamu di area casual.",
+          "tts_text": "Siap Billy, saya langsung bantu tamu di area kasual.",
+          "pause_after_ms": 500
+        }
+      ],
+      "highlights": {
+        "bingung": "red",
+        "ukuran": "gold",
+        "dicoba": "blue",
+        "Rekan": "gold",
+        "bantu": "blue"
+      }
+    },
+    {
+      "id": "sc_12_host_magic",
+      "mode": "host",
+      "location": "magic_stage",
+      "location_label": "STANDAR LAYANAN",
+      "transition": "slide_right",
+      "camera": "zoom_in",
+      "footnote": "Standar Layanan • Skechers Concept Store",
       "badge": "MAGIC WITH A SMILE",
-      "vo_text": "Meski toko ramai, tetap jalankan MAGIC. Meet and Greet dengan senyum tulus. Ask untuk membangun koneksi. Get Customer, pahami dan penuhi kebutuhannya. Inform teknologi kenyamanan Skechers. Dan Close dengan terima kasih yang hangat.",
-      "tts_text": "Meski toko ramai, tetap jalankan Mejik. Mit en Grit, dengan senyum tulus. Ask, untuk membangun koneksi. Get Kastemer, pahami dan penuhi kebutuhannya. Inform, teknologi kenyamanan Skecers. Dan Klous, dengan terima kasih yang hangat.",
+      "segments": [
+        {
+          "speaker": "host",
+          "mood": "energetic",
+          "vo_text": "Meski toko ramai, tetap jalankan MAGIC. Meet and Greet dengan senyum tulus. Ask untuk membangun koneksi. Get Customer sesuai kebutuhannya. Inform teknologi kenyamanan Skechers. Dan Close dengan terima kasih hangat.",
+          "tts_text": "Meski toko ramai, tetap jalankan Mejik. Mit en Grit, dengan senyum tulus. Ask, untuk membangun koneksi. Get Kastemer, sesuai kebutuhannya. Inform, teknologi kenyamanan Skecers. Dan Klous, dengan terima kasih hangat.",
+          "pause_after_ms": 600
+        }
+      ],
       "highlights": {
         "MAGIC": "gold",
         "Meet": "blue",
@@ -164,16 +433,15 @@
         "Get": "blue",
         "Inform": "blue",
         "Skechers": "gold",
-        "Close": "blue",
-        "senyum": "gold"
+        "Close": "blue"
       }
     },
     {
-      "id": "scene_09_outro",
-      "start_ms": 139000,
-      "end_ms": 154000,
-      "effect": "outro_closing",
-      "mood": "store_night",
+      "id": "sc_13_outro",
+      "mode": "host",
+      "location": "host_studio",
+      "location_label": "STUDIO BRIEFING",
+      "transition": "slide_left",
       "camera": "static",
       "footnote": "Skechers Store Operations • Training Internal",
       "meta": {
@@ -182,12 +450,19 @@
         "author": "— Billy, Skechers",
         "credit": "Handling Multiple Customers (HMC)"
       },
-      "vo_text": "Ingat tiga kunci ini. Gunakan bahasa yang ramah, jangan pergi terlalu lama, dan selalu libatkan tim. Tetap sigap dan peka untuk setiap customer. Saya Billy, terima kasih sudah menyimak, dan semangat praktik di toko!",
-      "tts_text": "Ingat tiga kunci ini. Gunakan bahasa yang ramah, jangan pergi terlalu lama... dan selalu libatkan tim. Tetap sigap dan peka untuk setiap kastemer. Saya Billy. Terima kasih sudah menyimak, dan semangat praktik di toko!",
+      "segments": [
+        {
+          "speaker": "host",
+          "mood": "warm",
+          "vo_text": "Tiga kunci HMC: bahasa ramah, jangan pergi terlalu lama, dan selalu libatkan tim. Saya Billy, terima kasih sudah menyimak, dan semangat praktik di toko!",
+          "tts_text": "Tiga kunci Ha Em Ce... bahasa ramah, jangan pergi terlalu lama, dan selalu libatkan tim. Saya Billy. Terima kasih sudah menyimak... dan semangat praktik di toko!",
+          "pause_after_ms": 1200
+        }
+      ],
       "highlights": {
         "ramah": "gold",
+        "lama": "red",
         "tim": "blue",
-        "sigap": "gold",
         "Billy": "gold"
       }
     }

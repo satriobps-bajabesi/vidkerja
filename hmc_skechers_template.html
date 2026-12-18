@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
-<title>HMC &amp; MAGIC Skechers — Billy</title>
+<title>HMC &amp; MAGIC Skechers — Film Training</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     width: 1080px;
     height: 1920px;
     overflow: hidden;
-    background: #0c1220;
+    background: #0b1120;
     font-family: "Liberation Sans", "DejaVu Sans", -apple-system, Arial, sans-serif;
   }
   #stage {
@@ -18,7 +18,7 @@
     width: 1080px;
     height: 1920px;
     overflow: hidden;
-    background: #0c1220;
+    background: #0b1120;
   }
   svg#sceneSvg {
     position: absolute;
@@ -27,35 +27,74 @@
     height: 1920px;
     display: block;
   }
+  #modePill {
+    position: absolute;
+    top: 52px;
+    left: 56px;
+    z-index: 22;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: rgba(10, 15, 28, 0.78);
+    border: 2px solid rgba(255, 255, 255, 0.16);
+    color: #f8fafc;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+  }
+  #modeDot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #f7c259;
+    box-shadow: 0 0 10px #f7c259;
+  }
+  #modePill.roleplay #modeDot {
+    background: #38bdf8;
+    box-shadow: 0 0 10px #38bdf8;
+  }
   #subtitleLayer {
     position: absolute;
-    top: 130px;
-    left: 64px;
-    right: 64px;
+    top: 124px;
+    left: 58px;
+    right: 58px;
     text-align: center;
     pointer-events: none;
     z-index: 20;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
   }
   #subtitleBox {
-    max-width: 940px;
-    padding: 18px 28px;
+    max-width: 960px;
+    padding: 16px 28px;
     border-radius: 22px;
-    background: rgba(11, 16, 28, 0.78);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(9, 14, 26, 0.80);
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     opacity: 0;
   }
+  #subtitleSpeaker {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 2.2px;
+    color: #f7c259;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  #subtitleSpeaker.rp { color: #56c2ff; }
+  #subtitleSpeaker.cust { color: #a7f3d0; }
   #subtitleText {
-    font-size: 42px;
+    font-size: 40px;
     line-height: 1.32;
     font-weight: 700;
     letter-spacing: -0.2px;
     color: #f4efe6;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.78);
   }
   .w {
     display: inline-block;
@@ -80,36 +119,39 @@
   }
   #footnote {
     position: absolute;
-    bottom: 138px;
-    left: 40px;
-    right: 40px;
+    bottom: 132px;
+    left: 44px;
+    right: 44px;
     text-align: center;
     font-size: 24px;
     letter-spacing: 0.6px;
-    color: rgba(240, 234, 224, 0.58);
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.82);
+    color: rgba(240, 234, 224, 0.62);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.86);
     z-index: 20;
     pointer-events: none;
   }
+  #letterboxTop, #letterboxBottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 26px;
+    background: #060912;
+    z-index: 25;
+    pointer-events: none;
+  }
+  #letterboxTop { top: 0; }
+  #letterboxBottom { bottom: 0; }
   #vignette {
     position: absolute;
     inset: 0;
     pointer-events: none;
     z-index: 15;
-    background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 54%, rgba(6,9,18,0.58) 100%);
-  }
-  #filmGrain {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 16;
-    opacity: 0.03;
-    background-image: repeating-radial-gradient(circle at 20% 30%, #fff 0, #fff 1px, transparent 1px, transparent 4px);
+    background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 56%, rgba(5,8,16,0.52) 100%);
   }
   #fadeOverlay {
     position: absolute;
     inset: 0;
-    background: #0a0f1c;
+    background: #070b14;
     opacity: 0;
     pointer-events: none;
     z-index: 30;
@@ -120,111 +162,121 @@
 <div id="stage">
   <svg id="sceneSvg" viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <clipPath id="counterClip">
-        <rect x="0" y="0" width="1080" height="1290" />
-      </clipPath>
+      <clipPath id="groundClip"><rect x="0" y="0" width="1080" height="1290" /></clipPath>
+      <clipPath id="slideClip"><rect x="0" y="0" width="1080" height="1920" /></clipPath>
 
-      <linearGradient id="wallNight" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#0f172a"/>
-        <stop offset="60%" stop-color="#1a2640"/>
-        <stop offset="100%" stop-color="#0f1524"/>
+      <!-- Studio / Host gradients -->
+      <linearGradient id="studioWall" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0d1424"/><stop offset="58%" stop-color="#19253f"/><stop offset="100%" stop-color="#0d1320"/>
       </linearGradient>
-      <linearGradient id="wallWarm" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#201c33"/>
-        <stop offset="58%" stop-color="#312947"/>
-        <stop offset="100%" stop-color="#191626"/>
+      <linearGradient id="deskGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#334155"/><stop offset="10%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0c111d"/>
       </linearGradient>
-      <linearGradient id="wallEvening" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#152138"/>
-        <stop offset="55%" stop-color="#23385c"/>
-        <stop offset="100%" stop-color="#121b2e"/>
-      </linearGradient>
-      <linearGradient id="wallDusk" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#1e172c"/>
-        <stop offset="60%" stop-color="#34223d"/>
-        <stop offset="100%" stop-color="#15101f"/>
+      <linearGradient id="warmCone" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffe7ad" stop-opacity="0.34"/><stop offset="100%" stop-color="#f5b055" stop-opacity="0.01"/>
       </linearGradient>
 
-      <radialGradient id="spotGlow" cx="50%" cy="50%" r="52%">
-        <stop offset="0%" stop-color="#ffe0a3" stop-opacity="0.44"/>
-        <stop offset="50%" stop-color="#f2a65a" stop-opacity="0.14"/>
-        <stop offset="100%" stop-color="#f2a65a" stop-opacity="0"/>
-      </radialGradient>
-      <linearGradient id="lampCone" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#ffe5ad" stop-opacity="0.30"/>
-        <stop offset="100%" stop-color="#f5b055" stop-opacity="0.01"/>
+      <!-- Entrance mall storefront -->
+      <linearGradient id="mallGlass" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#dbeafe"/><stop offset="55%" stop-color="#93c5fd"/><stop offset="100%" stop-color="#60a5fa"/>
       </linearGradient>
-      <linearGradient id="counterGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#2e384b"/>
-        <stop offset="8%" stop-color="#1e2636"/>
-        <stop offset="100%" stop-color="#0d121c"/>
+      <linearGradient id="floorLight" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#334155"/><stop offset="15%" stop-color="#1f2937"/><stop offset="100%" stop-color="#0f172a"/>
       </linearGradient>
 
+      <!-- Running aisle -->
+      <linearGradient id="runWall" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0c1b33"/><stop offset="60%" stop-color="#163259"/><stop offset="100%" stop-color="#0c1829"/>
+      </linearGradient>
+      <linearGradient id="cyanGlow" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/><stop offset="100%" stop-color="#0284c7" stop-opacity="0.02"/>
+      </linearGradient>
+
+      <!-- Casual zone -->
+      <linearGradient id="casualWall" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#272033"/><stop offset="55%" stop-color="#3b304d"/><stop offset="100%" stop-color="#1c1726"/>
+      </linearGradient>
+      <linearGradient id="oakGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#b47b4a"/><stop offset="100%" stop-color="#6e4524"/>
+      </linearGradient>
+
+      <!-- Fitting bench -->
+      <linearGradient id="fitWall" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1d2233"/><stop offset="60%" stop-color="#2b314a"/><stop offset="100%" stop-color="#141826"/>
+      </linearGradient>
+      <linearGradient id="mirrorGlass" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.45"/>
+        <stop offset="45%" stop-color="#475569" stop-opacity="0.25"/>
+        <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.42"/>
+      </linearGradient>
+
+      <!-- Crowd floor & Magic stage -->
+      <linearGradient id="crowdWall" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1b152a"/><stop offset="60%" stop-color="#2d2040"/><stop offset="100%" stop-color="#130f1e"/>
+      </linearGradient>
+      <linearGradient id="magicWall" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0b132b"/><stop offset="55%" stop-color="#162952"/><stop offset="100%" stop-color="#090f20"/>
+      </linearGradient>
+
+      <!-- Character materials -->
       <linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#ecc09e"/>
-        <stop offset="68%" stop-color="#dfa982"/>
-        <stop offset="100%" stop-color="#c48a62"/>
+        <stop offset="0%" stop-color="#edc2a1"/><stop offset="68%" stop-color="#dfa982"/><stop offset="100%" stop-color="#c38960"/>
       </linearGradient>
       <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#2a2530"/>
-        <stop offset="55%" stop-color="#18151d"/>
-        <stop offset="100%" stop-color="#0e0c12"/>
+        <stop offset="0%" stop-color="#2b2632"/><stop offset="55%" stop-color="#17141d"/><stop offset="100%" stop-color="#0d0b11"/>
       </linearGradient>
-      <linearGradient id="teeGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#2e3542"/>
-        <stop offset="60%" stop-color="#1d222b"/>
-        <stop offset="100%" stop-color="#12151d"/>
+      <linearGradient id="hostCoat" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#334155"/><stop offset="60%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/>
       </linearGradient>
-      <linearGradient id="staffNavy" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#1d4ed8"/>
-        <stop offset="100%" stop-color="#0f2b66"/>
+      <linearGradient id="crewTee" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#1d4ed8"/><stop offset="60%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0f2559"/>
       </linearGradient>
       <linearGradient id="boxGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#0d74c7"/>
-        <stop offset="100%" stop-color="#074480"/>
+        <stop offset="0%" stop-color="#0d74c7"/><stop offset="100%" stop-color="#074480"/>
       </linearGradient>
-
       <linearGradient id="outroCardGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#1b2338" stop-opacity="0.96"/>
-        <stop offset="100%" stop-color="#0f1421" stop-opacity="0.98"/>
+        <stop offset="0%" stop-color="#1b2338" stop-opacity="0.96"/><stop offset="100%" stop-color="#0f1421" stop-opacity="0.98"/>
       </linearGradient>
       <linearGradient id="goldBorderGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#f7cc70"/>
-        <stop offset="50%" stop-color="#4fb9ff"/>
-        <stop offset="100%" stop-color="#f7c259"/>
+        <stop offset="0%" stop-color="#f7cc70"/><stop offset="50%" stop-color="#4fb9ff"/><stop offset="100%" stop-color="#f7c259"/>
       </linearGradient>
 
       <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
         <feGaussianBlur stdDeviation="7" result="blur"/>
-        <feMerge>
-          <feMergeNode in="blur"/>
-          <feMergeNode in="SourceGraphic"/>
-        </feMerge>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
       </filter>
     </defs>
 
-    <g id="cameraGroup"></g>
-    <g id="overlaySvgGroup"></g>
+    <g id="slideLayer" clip-path="url(#slideClip)"></g>
+    <g id="overlayLayer"></g>
   </svg>
 
   <div id="vignette"></div>
-  <div id="filmGrain"></div>
+  <div id="modePill"><span id="modeDot"></span><span id="modeLabel">STUDIO BRIEFING</span></div>
   <div id="subtitleLayer">
-    <div id="subtitleBox"><div id="subtitleText"></div></div>
+    <div id="subtitleBox">
+      <div id="subtitleSpeaker"></div>
+      <div id="subtitleText"></div>
+    </div>
   </div>
   <div id="footnote"></div>
+  <div id="letterboxTop"></div>
+  <div id="letterboxBottom"></div>
   <div id="fadeOverlay"></div>
 </div>
 
 <script>
 (function() {
-  const W = 1080, H = 1920, COUNTER_Y = 1290, SUB_CHUNK = 7;
+  const W = 1080, H = 1920, GROUND_Y = 1290, SUB_CHUNK = 7;
   let TL = null;
-  let lastLineKey = "";
+  let lastSubKey = "";
 
-  const svgCam = document.getElementById("cameraGroup");
-  const svgOverlay = document.getElementById("overlaySvgGroup");
+  const slideLayer = document.getElementById("slideLayer");
+  const overlayLayer = document.getElementById("overlayLayer");
+  const modePill = document.getElementById("modePill");
+  const modeLabel = document.getElementById("modeLabel");
   const subBox = document.getElementById("subtitleBox");
+  const subSpeaker = document.getElementById("subtitleSpeaker");
   const subText = document.getElementById("subtitleText");
   const footEl = document.getElementById("footnote");
   const fadeEl = document.getElementById("fadeOverlay");
@@ -254,13 +306,12 @@
     return out;
   }
 
-  function findScene(ms) {
-    if (!TL || !TL.scenes || !TL.scenes.length) return null;
+  function findSceneIndex(ms) {
+    if (!TL || !TL.scenes || !TL.scenes.length) return -1;
     for (let i = 0; i < TL.scenes.length; i++) {
-      const s = TL.scenes[i];
-      if (ms >= s.start_ms && ms < s.end_ms) return s;
+      if (ms >= TL.scenes[i].start_ms && ms < TL.scenes[i].end_ms) return i;
     }
-    return TL.scenes[TL.scenes.length - 1];
+    return TL.scenes.length - 1;
   }
 
   function getHighlightColor(sc, rawWord) {
@@ -273,17 +324,19 @@
     return "";
   }
 
-  // Mendukung TL.lines maupun TL.subtitles + mempertahankan warna highlight
   function findActiveLine(ms) {
-    const arr = (TL && (TL.lines || TL.subtitles)) || [];
-    if (!arr.length) return null;
+    if (!TL) return null;
+    const arr = (TL.lines && TL.lines.length) ? TL.lines : ((TL.subtitles && TL.subtitles.length) ? TL.subtitles : []);
     for (let i = 0; i < arr.length; i++) {
       const l = arr[i];
-      if (ms >= l.start_ms - 60 && ms <= l.end_ms + 280) {
-        const sc = findScene(l.start_ms);
+      if (ms >= l.start_ms - 50 && ms <= l.end_ms + 240) {
+        const scIdx = findSceneIndex(l.start_ms);
+        const sc = scIdx >= 0 ? TL.scenes[scIdx] : null;
         if (l.words && l.words.length) {
           return {
             scene_id: l.scene_id || (sc && sc.id) || "",
+            speaker: l.speaker || "host",
+            speaker_label: l.speaker_label || "",
             start_ms: l.start_ms,
             end_ms: l.end_ms,
             words: l.words.map(wd => ({
@@ -298,6 +351,8 @@
         const wDur = (l.end_ms - l.start_ms) / Math.max(1, ws.length);
         return {
           scene_id: l.scene_id || (sc && sc.id) || "",
+          speaker: l.speaker || "host",
+          speaker_label: l.speaker_label || "",
           start_ms: l.start_ms,
           end_ms: l.end_ms,
           words: ws.map((t, idx) => ({
@@ -312,17 +367,29 @@
     return null;
   }
 
+  function findActiveSegment(sc, ms) {
+    if (!sc || !sc.segments || !sc.segments.length) return null;
+    for (let i = 0; i < sc.segments.length; i++) {
+      const seg = sc.segments[i];
+      if (ms >= seg.start_ms && ms <= seg.end_ms) return { seg, idx: i };
+    }
+    let last = { seg: sc.segments[0], idx: 0 };
+    for (let i = 0; i < sc.segments.length; i++) {
+      if (ms >= sc.segments[i].start_ms) last = { seg: sc.segments[i], idx: i };
+    }
+    return last;
+  }
+
   function getActiveWord(line, ms) {
     if (!line || !line.words.length) return { idx: -1, text: "" };
     for (let i = 0; i < line.words.length; i++) {
-      const wd = line.words[i];
-      if (ms >= wd.start_ms && ms <= wd.end_ms) return { idx: i, text: wd.text };
+      if (ms >= line.words[i].start_ms && ms <= line.words[i].end_ms) return { idx: i, text: line.words[i].text };
     }
-    let lastIdx = 0;
+    let last = 0;
     for (let i = 0; i < line.words.length; i++) {
-      if (ms > line.words[i].end_ms) lastIdx = i;
+      if (ms > line.words[i].end_ms) last = i;
     }
-    return { idx: lastIdx, text: line.words[lastIdx].text };
+    return { idx: last, text: line.words[last].text };
   }
 
   function getMouthOpen(line, ms) {
@@ -335,140 +402,286 @@
         return clamp(syll * Math.sin(p * Math.PI) * 1.15, 0.14, 1.0);
       }
     }
-    return 0.05;
+    return 0.04;
   }
 
-  function getBlink(ms) {
-    const cycle = ms % 3700;
-    return cycle > 3520 ? Math.sin(((cycle - 3520) / 180) * Math.PI) : 0;
+  function getBlink(ms, offset) {
+    const cycle = (ms + (offset || 0)) % 3600;
+    return cycle > 3430 ? Math.sin(((cycle - 3430) / 170) * Math.PI) : 0;
   }
 
-  function drawStoreBackdrop(mood, ms, showSign) {
+  function drawMotes(ms, count, color, yMin, ySpan) {
     const t = ms / 1000;
-    const wallMap = {
-      store_night: "url(#wallNight)",
-      store_warm: "url(#wallWarm)",
-      store_evening: "url(#wallEvening)",
-      store_dusk: "url(#wallDusk)"
-    };
-    const wallFill = wallMap[mood] || wallMap.store_night;
-
-    let motes = "";
-    for (let i = 0; i < 14; i++) {
-      const mx = ((i * 93 + t * (11 + (i % 4) * 4)) % 1120) - 20;
-      const my = 440 + ((i * 127 + Math.sin(t * 0.8 + i) * 26) % 780);
-      motes += `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="${(1.8 + (i % 3) * 1.1).toFixed(1)}" fill="#ffe2a8" opacity="${(0.12 + (i % 3) * 0.07).toFixed(2)}"/>`;
+    let out = "";
+    for (let i = 0; i < count; i++) {
+      const mx = ((i * 97 + t * (10 + (i % 4) * 4)) % 1120) - 20;
+      const my = yMin + ((i * 131 + Math.sin(t * 0.8 + i) * 24) % ySpan);
+      out += `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="${(1.8 + (i % 3) * 1.1).toFixed(1)}" fill="${color}" opacity="${(0.14 + (i % 3) * 0.07).toFixed(2)}"/>`;
     }
+    return out;
+  }
 
-    let leftRack = `<g transform="translate(42, 650)" opacity="0.86">
-      <rect x="0" y="0" width="206" height="640" rx="14" fill="#101522" stroke="#2d3b54" stroke-width="3"/>`;
-    [130, 275, 420].forEach((sy, r) => {
-      leftRack += `<rect x="16" y="${sy}" width="174" height="6" rx="3" fill="#68b4ff" opacity="0.5"/>`;
-      [28, 110].forEach((sx, c) => {
-        const col = ["#e2e8f0", "#38bdf8", "#f7c259", "#94a3b8"][(r + c) % 4];
-        leftRack += `<path d="M${sx},${sy-10} h54 q8,0 10,-8 l-12,-14 q-8,-6 -18,-2 l-22,10 q-10,4 -12,14 z" fill="${col}" opacity="0.88"/>`;
-      });
-    });
-    leftRack += `</g>`;
+  function drawFloorTiles(colorGrad) {
+    return `
+      <rect x="0" y="${GROUND_Y}" width="${W}" height="${H - GROUND_Y}" fill="${colorGrad}"/>
+      <rect x="0" y="${GROUND_Y}" width="${W}" height="8" fill="#64748b" opacity="0.65"/>
+      <g opacity="0.10" stroke="#e2e8f0" stroke-width="2">
+        <line x1="120" y1="${GROUND_Y}" x2="-80" y2="${H}"/>
+        <line x1="360" y1="${GROUND_Y}" x2="260" y2="${H}"/>
+        <line x1="540" y1="${GROUND_Y}" x2="540" y2="${H}"/>
+        <line x1="720" y1="${GROUND_Y}" x2="820" y2="${H}"/>
+        <line x1="960" y1="${GROUND_Y}" x2="1160" y2="${H}"/>
+        <line x1="0" y1="${GROUND_Y + 125}" x2="${W}" y2="${GROUND_Y + 125}"/>
+        <line x1="0" y1="${GROUND_Y + 295}" x2="${W}" y2="${GROUND_Y + 295}"/>
+      </g>
+    `;
+  }
 
-    let rightRack = `<g transform="translate(832, 650)" opacity="0.84">
-      <rect x="0" y="0" width="206" height="640" rx="14" fill="#101522" stroke="#2d3b54" stroke-width="3"/>`;
-    for (let r = 0; r < 3; r++) {
-      for (let c = 0; c < 3; c++) {
-        const px = 26 + c * 56;
-        const py = 54 + r * 155;
-        const pc = ["#cbd5e1", "#334155", "#56c2ff", "#f7c259", "#64748b"][(r * 2 + c) % 5];
-        rightRack += `<rect x="${px}" y="${py}" width="38" height="90" rx="8" fill="${pc}" opacity="0.68"/>`;
+  function drawHostStudio(ms) {
+    let slats = "";
+    for (let x = 36; x < 1060; x += 68) {
+      slats += `<rect x="${x}" y="0" width="22" height="${GROUND_Y}" fill="#2b211d" opacity="0.52"/>`;
+    }
+    return `
+      <rect width="${W}" height="${H}" fill="url(#studioWall)"/>
+      <g opacity="0.9">${slats}</g>
+      <polygon points="300,0 780,0 960,${GROUND_Y} 120,${GROUND_Y}" fill="url(#warmCone)"/>
+      <rect x="330" y="322" width="420" height="64" rx="14" fill="#0d1b33" stroke="#f7c259" stroke-width="2.5" opacity="0.9"/>
+      <text x="540" y="365" text-anchor="middle" font-size="30" font-weight="900" fill="#fef3c7" letter-spacing="8">SKECHERS</text>
+      <rect x="78" y="640" width="200" height="650" rx="12" fill="#0b1222" fill-opacity="0.72" stroke="#334155" stroke-width="2"/>
+      <rect x="802" y="640" width="200" height="650" rx="12" fill="#0b1222" fill-opacity="0.72" stroke="#334155" stroke-width="2"/>
+      <circle cx="178" cy="790" r="46" fill="#38bdf8" opacity="0.14"/>
+      <circle cx="902" cy="790" r="46" fill="#f7c259" opacity="0.14"/>
+      ${drawMotes(ms, 12, "#ffe5aa", 420, 740)}
+      <rect x="0" y="${GROUND_Y}" width="${W}" height="${H - GROUND_Y}" fill="url(#deskGrad)"/>
+      <rect x="0" y="${GROUND_Y}" width="${W}" height="10" fill="#f7c259" opacity="0.65"/>
+      <rect x="0" y="${GROUND_Y + 10}" width="${W}" height="28" fill="#ffffff" opacity="0.05"/>
+      <g transform="translate(835, ${GROUND_Y})">
+        <ellipse cx="0" cy="-2" rx="34" ry="8" fill="#0f172a"/>
+        <rect x="-5" y="-110" width="10" height="108" fill="#475569"/>
+        <rect x="-18" y="-144" width="36" height="44" rx="16" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/>
+        <line x1="-10" y1="-128" x2="10" y2="-128" stroke="#64748b" stroke-width="2"/>
+        <line x1="-10" y1="-116" x2="10" y2="-116" stroke="#64748b" stroke-width="2"/>
+      </g>
+    `;
+  }
+
+  function drawStoreEntrance(ms) {
+    return `
+      <rect width="${W}" height="${H}" fill="#172554"/>
+      <rect x="92" y="340" width="896" height="${GROUND_Y - 340}" rx="12" fill="url(#mallGlass)" opacity="0.88"/>
+      <g opacity="0.28">
+        <rect x="92" y="640" width="896" height="18" fill="#1e3a8a"/>
+        <rect x="92" y="880" width="896" height="22" fill="#0f172a"/>
+        <line x1="180" y1="640" x2="460" y2="880" stroke="#1e293b" stroke-width="18"/>
+        <rect x="260" y="420" width="180" height="140" rx="8" fill="#fff" opacity="0.5"/>
+        <rect x="640" y="420" width="210" height="140" rx="8" fill="#fff" opacity="0.4"/>
+      </g>
+      <rect x="92" y="340" width="896" height="${GROUND_Y - 340}" rx="12" fill="none" stroke="#1e293b" stroke-width="18"/>
+      <line x1="540" y1="340" x2="540" y2="${GROUND_Y}" stroke="#1e293b" stroke-width="14"/>
+      <rect x="502" y="860" width="10" height="150" rx="5" fill="#e2e8f0"/>
+      <rect x="568" y="860" width="10" height="150" rx="5" fill="#e2e8f0"/>
+      <rect x="290" y="322" width="500" height="68" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+      <text x="540" y="366" text-anchor="middle" font-size="28" font-weight="900" fill="#e0f2fe" letter-spacing="6">SELAMAT DATANG</text>
+      <rect x="18" y="640" width="66" height="650" rx="8" fill="#0f172a"/>
+      <rect x="996" y="640" width="66" height="650" rx="8" fill="#0f172a"/>
+      ${drawFloorTiles("url(#floorLight)")}
+      <polygon points="270,${GROUND_Y + 40} 810,${GROUND_Y + 40} 880,${GROUND_Y + 150} 200,${GROUND_Y + 150}" fill="#0f2957" stroke="#38bdf8" stroke-width="3" opacity="0.9"/>
+      <text x="540" y="${GROUND_Y + 108}" text-anchor="middle" font-size="26" font-weight="900" fill="#bae6fd" letter-spacing="7">SKECHERS</text>
+      ${drawMotes(ms, 8, "#ffffff", 460, 620)}
+    `;
+  }
+
+  function drawRunningAisle(ms) {
+    let wall = "";
+    for (let row = 0; row < 4; row++) {
+      const sy = 560 + row * 175;
+      wall += `<rect x="70" y="${sy}" width="940" height="8" rx="4" fill="#38bdf8" opacity="0.65" filter="url(#softGlow)"/>`;
+      for (let col = 0; col < 5; col++) {
+        const sx = 120 + col * 182;
+        const sc = ["#f8fafc", "#38bdf8", "#f7c259", "#fb7185", "#cbd5e1"][(row + col) % 5];
+        wall += `<path d="M${sx},${sy - 14} h92 q14,0 16,-14 l-22,-22 q-12,-10 -28,-4 l-36,16 q-16,6 -22,24 z" fill="${sc}" opacity="0.88"/>`;
       }
     }
-    rightRack += `</g>`;
-
-    const signSvg = showSign ? `
-      <g transform="translate(345, 336)" opacity="0.68">
-        <rect x="0" y="0" width="390" height="68" rx="14" fill="#0d1b33" stroke="#38bdf8" stroke-width="2.2"/>
-        <text x="195" y="45" text-anchor="middle" font-size="31" font-weight="900" fill="#e0f2fe" letter-spacing="8">SKECHERS</text>
-      </g>
-    ` : "";
-
     return `
-      <rect width="${W}" height="${H}" fill="${wallFill}"/>
-      <g opacity="0.05">
-        ${[120, 240, 360, 480, 600, 720, 840, 960].map(x =>
-          `<line x1="${x}" y1="0" x2="${x}" y2="${COUNTER_Y}" stroke="#e5eefc" stroke-width="2"/>`
-        ).join("")}
-      </g>
-      <polygon points="310,0 770,0 940,${COUNTER_Y} 140,${COUNTER_Y}" fill="url(#lampCone)" opacity="0.52"/>
-      <circle cx="540" cy="960" r="490" fill="url(#spotGlow)" opacity="0.68"/>
-      ${signSvg}
-      ${leftRack}
-      ${rightRack}
-      <g>${motes}</g>
-      <rect x="0" y="${COUNTER_Y}" width="${W}" height="${H - COUNTER_Y}" fill="url(#counterGrad)"/>
-      <rect x="0" y="${COUNTER_Y}" width="${W}" height="8" fill="#526a8a" opacity="0.85"/>
-      <rect x="0" y="${COUNTER_Y + 8}" width="${W}" height="24" fill="#ffffff" opacity="0.04"/>
-      <line x1="0" y1="${COUNTER_Y + 115}" x2="${W}" y2="${COUNTER_Y + 115}" stroke="#334155" stroke-width="2" opacity="0.5"/>
+      <rect width="${W}" height="${H}" fill="url(#runWall)"/>
+      <polygon points="240,0 840,0 1000,${GROUND_Y} 80,${GROUND_Y}" fill="url(#cyanGlow)"/>
+      <rect x="290" y="330" width="500" height="62" rx="14" fill="#071a33" stroke="#38bdf8" stroke-width="3"/>
+      <text x="540" y="370" text-anchor="middle" font-size="26" font-weight="900" fill="#7dd3fc" letter-spacing="6">GO RUN • ARCH FIT</text>
+      ${wall}
+      ${drawFloorTiles("url(#floorLight)")}
+      <line x1="0" y1="${GROUND_Y + 55}" x2="${W}" y2="${GROUND_Y + 55}" stroke="#38bdf8" stroke-width="5" opacity="0.5"/>
     `;
+  }
+
+  function drawCasualZone(ms) {
+    return `
+      <rect width="${W}" height="${H}" fill="url(#casualWall)"/>
+      <line x1="280" y1="0" x2="280" y2="280" stroke="#94a3b8" stroke-width="4"/>
+      <path d="M220 290 Q280 250 340 290 Z" fill="#fef3c7" opacity="0.75"/>
+      <line x1="800" y1="0" x2="800" y2="280" stroke="#94a3b8" stroke-width="4"/>
+      <path d="M740 290 Q800 250 860 290 Z" fill="#fef3c7" opacity="0.75"/>
+      <polygon points="180,290 380,290 480,${GROUND_Y} 80,${GROUND_Y}" fill="url(#warmCone)" opacity="0.55"/>
+      <polygon points="700,290 900,290 1000,${GROUND_Y} 600,${GROUND_Y}" fill="url(#warmCone)" opacity="0.55"/>
+      <rect x="285" y="330" width="510" height="62" rx="14" fill="#231c30" stroke="#f7c259" stroke-width="2.5"/>
+      <text x="540" y="370" text-anchor="middle" font-size="26" font-weight="900" fill="#fde68a" letter-spacing="5">GO WALK • SLIP-INS</text>
+      <g transform="translate(86, ${GROUND_Y})">
+        <path d="M-34 -120 h68 l-10 120 h-48 z" fill="#b45309"/>
+        <ellipse cx="-18" cy="-165" rx="28" ry="52" fill="#15803d" transform="rotate(-24 -18 -165)"/>
+        <ellipse cx="18" cy="-175" rx="26" ry="54" fill="#16a34a" transform="rotate(20 18 -175)"/>
+        <ellipse cx="0" cy="-205" rx="24" ry="58" fill="#22c55e"/>
+      </g>
+      <g transform="translate(994, ${GROUND_Y})">
+        <path d="M-34 -120 h68 l-10 120 h-48 z" fill="#b45309"/>
+        <ellipse cx="-18" cy="-165" rx="28" ry="52" fill="#15803d" transform="rotate(-20 -18 -165)"/>
+        <ellipse cx="18" cy="-175" rx="26" ry="54" fill="#16a34a" transform="rotate(24 18 -175)"/>
+        <ellipse cx="0" cy="-205" rx="24" ry="58" fill="#22c55e"/>
+      </g>
+      <g transform="translate(310, 760)">
+        <rect x="0" y="0" width="460" height="530" rx="18" fill="url(#oakGrad)" stroke="#451a03" stroke-width="4" opacity="0.65"/>
+        <rect x="28" y="130" width="404" height="10" rx="5" fill="#fde68a" opacity="0.5"/>
+        <rect x="28" y="290" width="404" height="10" rx="5" fill="#fde68a" opacity="0.5"/>
+        <path d="M70,115 h80 q12,0 14,-12 l-18,-20 q-10,-8 -24,-3 l-30,14 q-14,6 -22,21 z" fill="#f8fafc" opacity="0.85"/>
+        <path d="M270,115 h80 q12,0 14,-12 l-18,-20 q-10,-8 -24,-3 l-30,14 q-14,6 -22,21 z" fill="#38bdf8" opacity="0.85"/>
+        <path d="M160,275 h80 q12,0 14,-12 l-18,-20 q-10,-8 -24,-3 l-30,14 q-14,6 -22,21 z" fill="#fbbf24" opacity="0.85"/>
+      </g>
+      ${drawFloorTiles("url(#floorLight)")}
+      ${drawMotes(ms, 10, "#fde68a", 430, 700)}
+    `;
+  }
+
+  function drawFittingBench(ms) {
+    return `
+      <rect width="${W}" height="${H}" fill="url(#fitWall)"/>
+      <path d="M360 ${GROUND_Y} L360 640 A180 180 0 0 1 720 640 L720 ${GROUND_Y} Z"
+            fill="url(#mirrorGlass)" stroke="#fde68a" stroke-width="10" filter="url(#softGlow)"/>
+      <line x1="400" y1="780" x2="520" y2="620" stroke="#fff" stroke-width="16" opacity="0.10"/>
+      <line x1="460" y1="840" x2="600" y2="650" stroke="#fff" stroke-width="8" opacity="0.08"/>
+      <rect x="330" y="330" width="420" height="62" rx="14" fill="#0f172a" stroke="#fde68a" stroke-width="2.5"/>
+      <text x="540" y="370" text-anchor="middle" font-size="26" font-weight="900" fill="#fef3c7" letter-spacing="6">FITTING AREA</text>
+      <g transform="translate(835, 650)" opacity="0.85">
+        <rect x="0" y="0" width="185" height="640" rx="12" fill="#0f172a" stroke="#475569" stroke-width="3"/>
+        <rect x="26" y="70" width="38" height="90" rx="8" fill="#cbd5e1"/>
+        <rect x="74" y="70" width="38" height="90" rx="8" fill="#38bdf8"/>
+        <rect x="122" y="70" width="38" height="90" rx="8" fill="#f7c259"/>
+        <rect x="26" y="210" width="38" height="90" rx="8" fill="#475569"/>
+        <rect x="74" y="210" width="38" height="90" rx="8" fill="#e2e8f0"/>
+        <rect x="122" y="210" width="38" height="90" rx="8" fill="#0284c7"/>
+      </g>
+      <rect x="90" y="${GROUND_Y - 120}" width="640" height="86" rx="22" fill="#1e3a8a" stroke="#60a5fa" stroke-width="3"/>
+      <rect x="130" y="${GROUND_Y - 34}" width="26" height="34" fill="#0f172a"/>
+      <rect x="664" y="${GROUND_Y - 34}" width="26" height="34" fill="#0f172a"/>
+      ${drawFloorTiles("url(#floorLight)")}
+      ${drawMotes(ms, 8, "#fef3c7", 450, 620)}
+    `;
+  }
+
+  function drawCrowdFloor(ms) {
+    return `
+      <rect width="${W}" height="${H}" fill="url(#crowdWall)"/>
+      <rect x="315" y="780" width="450" height="220" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="3" opacity="0.7"/>
+      <rect x="405" y="730" width="270" height="46" rx="10" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2" opacity="0.88"/>
+      <text x="540" y="762" text-anchor="middle" font-size="22" font-weight="900" fill="#eff6ff" letter-spacing="6">KASIR</text>
+      <g opacity="0.22" fill="#e2e8f0">
+        <circle cx="420" cy="705" r="24"/><rect x="392" y="732" width="56" height="80" rx="20"/>
+        <circle cx="655" cy="700" r="24"/><rect x="627" y="727" width="56" height="85" rx="20"/>
+      </g>
+      <rect x="28" y="540" width="120" height="750" rx="10" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+      <rect x="932" y="540" width="120" height="750" rx="10" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+      <rect x="295" y="330" width="490" height="62" rx="14" fill="#1f172e" stroke="#f7c259" stroke-width="2.5"/>
+      <text x="540" y="370" text-anchor="middle" font-size="25" font-weight="900" fill="#fde68a" letter-spacing="5">LANTAI UTAMA</text>
+      ${drawFloorTiles("url(#floorLight)")}
+      ${drawMotes(ms, 12, "#f7c259", 450, 680)}
+    `;
+  }
+
+  function drawMagicStage(ms) {
+    return `
+      <rect width="${W}" height="${H}" fill="url(#magicWall)"/>
+      <circle cx="540" cy="680" r="460" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.14"/>
+      <circle cx="540" cy="680" r="320" fill="none" stroke="#f7c259" stroke-width="2" opacity="0.14"/>
+      <polygon points="280,0 800,0 960,${GROUND_Y} 120,${GROUND_Y}" fill="url(#cyanGlow)" opacity="0.6"/>
+      ${drawMotes(ms, 16, "#7dd3fc", 340, 820)}
+      <rect x="0" y="${GROUND_Y}" width="${W}" height="${H - GROUND_Y}" fill="url(#deskGrad)"/>
+      <rect x="0" y="${GROUND_Y}" width="${W}" height="8" fill="#38bdf8" opacity="0.72"/>
+    `;
+  }
+
+  function drawBackground(location, ms) {
+    if (location === "store_entrance") return drawStoreEntrance(ms);
+    if (location === "running_aisle") return drawRunningAisle(ms);
+    if (location === "casual_zone") return drawCasualZone(ms);
+    if (location === "fitting_bench") return drawFittingBench(ms);
+    if (location === "crowd_floor") return drawCrowdFloor(ms);
+    if (location === "magic_stage") return drawMagicStage(ms);
+    return drawHostStudio(ms);
   }
 
   function drawBilly(opts) {
     const cx = opts.x != null ? opts.x : 540;
-    const headY = opts.headY != null ? opts.headY : 940;
     const scale = opts.scale != null ? opts.scale : 1.0;
+    const headY = opts.headY != null ? opts.headY : 940;
     const mouthOpen = clamp(opts.mouthOpen || 0, 0, 1);
     const blink = clamp(opts.blink || 0, 0, 1);
     const pose = opts.pose || "idle";
+    const outfit = opts.outfit || "crew";
+    const isSpeaking = Boolean(opts.isSpeaking);
     const ms = opts.ms || 0;
     const breathe = Math.sin(ms / 880) * 2.8;
     const waveRot = Math.sin(ms / 180) * 6;
+    const activeLift = isSpeaking ? -4 : 0;
     const eyeScaleY = lerp(1.0, 0.08, blink);
     const mouthW = lerp(16, 13, mouthOpen);
     const mouthH = lerp(3, 18, mouthOpen);
+    const topFill = outfit === "host" ? "url(#hostCoat)" : "url(#crewTee)";
+    const sleeveCol = outfit === "host" ? "#1e293b" : "#1e3a8a";
 
-    let armLeft = `<path d="M${cx - 148} 1135 C${cx - 178} 1190 ${cx - 182} 1265 ${cx - 166} 1335" fill="none" stroke="#181c24" stroke-width="44" stroke-linecap="round"/>`;
-    let armRight = `<path d="M${cx + 148} 1135 C${cx + 178} 1190 ${cx + 182} 1265 ${cx + 166} 1335" fill="none" stroke="#181c24" stroke-width="44" stroke-linecap="round"/>`;
+    let armL = `<path d="M${cx - 148} 1135 C${cx - 178} 1190 ${cx - 182} 1265 ${cx - 166} 1335" fill="none" stroke="${sleeveCol}" stroke-width="44" stroke-linecap="round"/>`;
+    let armR = `<path d="M${cx + 148} 1135 C${cx + 178} 1190 ${cx + 182} 1265 ${cx + 166} 1335" fill="none" stroke="${sleeveCol}" stroke-width="44" stroke-linecap="round"/>`;
 
     if (pose === "wave_right") {
-      armRight = `
-        <g transform="translate(${cx + 144}, 1138) rotate(${(14 + waveRot).toFixed(1)})">
-          <path d="M0 0 C32 -12 58 -58 64 -116" fill="none" stroke="#181c24" stroke-width="40" stroke-linecap="round"/>
-          <path d="M36 -66 C50 -90 60 -114 64 -128" fill="none" stroke="url(#skinGrad)" stroke-width="32" stroke-linecap="round"/>
-          <circle cx="64" cy="-140" r="22" fill="url(#skinGrad)"/>
-        </g>`;
+      armR = `<g transform="translate(${cx + 144}, 1138) rotate(${(14 + waveRot).toFixed(1)})">
+        <path d="M0 0 C32 -12 58 -58 64 -116" fill="none" stroke="${sleeveCol}" stroke-width="40" stroke-linecap="round"/>
+        <path d="M36 -66 C50 -90 60 -114 64 -128" fill="none" stroke="url(#skinGrad)" stroke-width="32" stroke-linecap="round"/>
+        <circle cx="64" cy="-140" r="22" fill="url(#skinGrad)"/>
+      </g>`;
     } else if (pose === "wave_left") {
-      armLeft = `
-        <g transform="translate(${cx - 144}, 1138) rotate(${(-14 - waveRot).toFixed(1)})">
-          <path d="M0 0 C-32 -12 -58 -58 -64 -116" fill="none" stroke="#181c24" stroke-width="40" stroke-linecap="round"/>
-          <path d="M-36 -66 C-50 -90 -60 -114 -64 -128" fill="none" stroke="url(#skinGrad)" stroke-width="32" stroke-linecap="round"/>
-          <circle cx="-64" cy="-140" r="22" fill="url(#skinGrad)"/>
-        </g>`;
+      armL = `<g transform="translate(${cx - 144}, 1138) rotate(${(-14 - waveRot).toFixed(1)})">
+        <path d="M0 0 C-32 -12 -58 -58 -64 -116" fill="none" stroke="${sleeveCol}" stroke-width="40" stroke-linecap="round"/>
+        <path d="M-36 -66 C-50 -90 -60 -114 -64 -128" fill="none" stroke="url(#skinGrad)" stroke-width="32" stroke-linecap="round"/>
+        <circle cx="-64" cy="-140" r="22" fill="url(#skinGrad)"/>
+      </g>`;
     } else if (pose === "open_both") {
-      armLeft = `
-        <g transform="translate(${cx - 144}, 1142)">
-          <path d="M0 0 C-40 10 -64 -12 -72 -58" fill="none" stroke="#181c24" stroke-width="38" stroke-linecap="round"/>
-          <circle cx="-72" cy="-70" r="20" fill="url(#skinGrad)"/>
-        </g>`;
-      armRight = `
-        <g transform="translate(${cx + 144}, 1142)">
-          <path d="M0 0 C40 10 64 -12 72 -58" fill="none" stroke="#181c24" stroke-width="38" stroke-linecap="round"/>
-          <circle cx="72" cy="-70" r="20" fill="url(#skinGrad)"/>
-        </g>`;
+      armL = `<g transform="translate(${cx - 144}, 1142)">
+        <path d="M0 0 C-40 10 -64 -12 -72 -58" fill="none" stroke="${sleeveCol}" stroke-width="38" stroke-linecap="round"/>
+        <circle cx="-72" cy="-70" r="20" fill="url(#skinGrad)"/>
+      </g>`;
+      armR = `<g transform="translate(${cx + 144}, 1142)">
+        <path d="M0 0 C40 10 64 -12 72 -58" fill="none" stroke="${sleeveCol}" stroke-width="38" stroke-linecap="round"/>
+        <circle cx="72" cy="-70" r="20" fill="url(#skinGrad)"/>
+      </g>`;
     }
 
-    // Dikunci tepat di COUNTER_Y (1290) agar tidak melayang saat di-scale
+    const innerShirt = outfit === "host"
+      ? `<path d="M${cx - 46} 1062 L${cx} 1185 L${cx + 46} 1062 Z" fill="#e2e8f0"/>
+         <rect x="${cx - 10}" y="1140" width="8" height="22" rx="4" fill="#0f172a"/>`
+      : `<path d="M${cx - 48} 1062 Q${cx} 1108 ${cx + 48} 1062" fill="none" stroke="#0b1b40" stroke-width="10"/>`;
+
+    const speakRing = isSpeaking
+      ? `<circle cx="${cx}" cy="${headY + 2}" r="102" fill="none" stroke="${outfit === 'host' ? '#f7c259' : '#38bdf8'}" stroke-width="3" opacity="0.28"/>`
+      : "";
+
     return `
-      <g clip-path="url(#counterClip)">
-        <g transform="translate(${cx}, ${(COUNTER_Y + breathe).toFixed(1)}) scale(${scale}) translate(${-cx}, ${-COUNTER_Y})">
-          ${armLeft}
-          ${armRight}
-          <path d="M${cx - 186} 1340
-                   C${cx - 186} 1185 ${cx - 160} 1088 ${cx - 64} 1062
-                   L${cx + 64} 1062
-                   C${cx + 160} 1088 ${cx + 186} 1185 ${cx + 186} 1340 Z"
-                fill="url(#teeGrad)" stroke="#3f4a5c" stroke-width="2.5"/>
-          <path d="M${cx - 48} 1062 Q${cx} 1108 ${cx + 48} 1062" fill="none" stroke="#101319" stroke-width="10"/>
-          <path d="M${cx - 46} 1066 Q${cx} 1110 ${cx + 46} 1066" fill="none" stroke="#475569" stroke-width="2.5"/>
-          <rect x="${cx - 118}" y="1146" width="80" height="34" rx="6" fill="#fef3c7" stroke="#c98a3b" stroke-width="2.5"/>
-          <text x="${cx - 78}" y="1169" text-anchor="middle" font-size="16" font-weight="900" fill="#1e293b" letter-spacing="1.2">BILLY</text>
+      <g clip-path="url(#groundClip)">
+        <g transform="translate(${cx.toFixed(1)}, ${(GROUND_Y + breathe + activeLift).toFixed(1)}) scale(${scale}) translate(${-cx.toFixed(1)}, ${-GROUND_Y})">
+          ${speakRing}
+          ${armL}
+          ${armR}
+          <path d="M${cx - 186} 1345 C${cx - 186} 1185 ${cx - 160} 1088 ${cx - 64} 1062 L${cx + 64} 1062 C${cx + 160} 1088 ${cx + 186} 1185 ${cx + 186} 1345 Z"
+                fill="${topFill}" stroke="#475569" stroke-width="2.5"/>
+          ${innerShirt}
+          <rect x="${cx - 122}" y="1148" width="82" height="34" rx="6" fill="#fef3c7" stroke="#c98a3b" stroke-width="2.5"/>
+          <text x="${cx - 81}" y="1171" text-anchor="middle" font-size="16" font-weight="900" fill="#1e293b" letter-spacing="1.2">BILLY</text>
           <rect x="${cx - 32}" y="${headY + 58}" width="64" height="74" rx="22" fill="url(#skinGrad)"/>
           <path d="M${cx - 32} ${headY + 78} Q${cx} ${headY + 106} ${cx + 32} ${headY + 78} L${cx + 32} ${headY + 56} L${cx - 32} ${headY + 56} Z" fill="#b87e58" opacity="0.48"/>
           <ellipse cx="${cx - 77}" cy="${headY + 8}" rx="14" ry="21" fill="#d59d76"/>
@@ -480,13 +693,11 @@
           <path d="M${cx + 14} ${headY - 26} Q${cx + 32} ${headY - 35} ${cx + 50} ${headY - 26}" fill="none" stroke="#1e191e" stroke-width="5" stroke-linecap="round"/>
           <g transform="translate(${cx - 32}, ${headY - 4}) scale(1, ${eyeScaleY.toFixed(3)})">
             <ellipse cx="0" cy="0" rx="12" ry="10" fill="#fffaf3"/>
-            <circle cx="0" cy="0" r="6.8" fill="#1e1615"/>
-            <circle cx="2.2" cy="-2.4" r="2.2" fill="#fff"/>
+            <circle cx="0" cy="0" r="6.8" fill="#1e1615"/><circle cx="2.2" cy="-2.4" r="2.2" fill="#fff"/>
           </g>
           <g transform="translate(${cx + 32}, ${headY - 4}) scale(1, ${eyeScaleY.toFixed(3)})">
             <ellipse cx="0" cy="0" rx="12" ry="10" fill="#fffaf3"/>
-            <circle cx="0" cy="0" r="6.8" fill="#1e1615"/>
-            <circle cx="2.2" cy="-2.4" r="2.2" fill="#fff"/>
+            <circle cx="0" cy="0" r="6.8" fill="#1e1615"/><circle cx="2.2" cy="-2.4" r="2.2" fill="#fff"/>
           </g>
           <g fill="none" stroke="#1b1d24" stroke-width="5.2">
             <circle cx="${cx - 32}" cy="${headY - 4}" r="22" fill="rgba(160,210,255,0.08)"/>
@@ -502,63 +713,57 @@
             ? `<ellipse cx="${cx}" cy="${headY + 50}" rx="${(mouthW * 0.78).toFixed(1)}" ry="${(mouthH * 0.6).toFixed(1)}" fill="#8a3838" stroke="#c06660" stroke-width="2.5"/>`
             : `<path d="M${cx - 18} ${headY + 47} Q${cx} ${headY + 59} ${cx + 18} ${headY + 47}" fill="none" stroke="#b05a54" stroke-width="4.5" stroke-linecap="round"/>`
           }
-          <path d="M${cx - 80} ${headY - 10}
-                   C${cx - 88} ${headY - 96} ${cx - 28} ${headY - 118} ${cx + 20} ${headY - 108}
-                   C${cx + 80} ${headY - 98} ${cx + 86} ${headY - 40} ${cx + 77} ${headY - 6}
-                   L${cx + 72} ${headY - 24}
-                   C${cx + 52} ${headY - 62} ${cx + 16} ${headY - 66} ${cx - 14} ${headY - 54}
-                   C${cx - 42} ${headY - 42} ${cx - 64} ${headY - 42} ${cx - 72} ${headY - 16} Z"
-                fill="url(#hairGrad)"/>
+          <path d="M${cx - 80} ${headY - 10} C${cx - 88} ${headY - 96} ${cx - 28} ${headY - 118} ${cx + 20} ${headY - 108} C${cx + 80} ${headY - 98} ${cx + 86} ${headY - 40} ${cx + 77} ${headY - 6} L${cx + 72} ${headY - 24} C${cx + 52} ${headY - 62} ${cx + 16} ${headY - 66} ${cx - 14} ${headY - 54} C${cx - 42} ${headY - 42} ${cx - 64} ${headY - 42} ${cx - 72} ${headY - 16} Z" fill="url(#hairGrad)"/>
         </g>
       </g>
     `;
   }
 
-  function drawShoeBox(x, y, glowAmt) {
-    return `
-      <g transform="translate(${x}, ${y})">
-        ${glowAmt > 0 ? `<ellipse cx="0" cy="-24" rx="180" ry="64" fill="#56c2ff" opacity="${(glowAmt * 0.24).toFixed(2)}" filter="url(#softGlow)"/>` : ""}
-        <rect x="-122" y="-40" width="244" height="78" rx="11" fill="url(#boxGrad)" stroke="#7dd3fc" stroke-width="3"/>
-        <rect x="-130" y="-48" width="260" height="23" rx="7" fill="#1385e0" stroke="#93c5fd" stroke-width="2.5"/>
-        <text x="0" y="14" text-anchor="middle" font-size="23" font-weight="900" fill="#f0f9ff" letter-spacing="4">SKECHERS</text>
-      </g>
-    `;
-  }
+  function drawPerson(opts) {
+    const x = opts.x, scale = opts.scale || 0.85, style = opts.style || "male";
+    const shirtCol = opts.color || "#f59e0b", label = opts.label || "";
+    const isSpeaking = Boolean(opts.isSpeaking);
+    const mouthOpen = isSpeaking ? clamp(opts.mouthOpen || 0, 0, 1) : 0;
+    const blink = getBlink(opts.ms || 0, Math.round(x * 3));
+    const eyeScaleY = lerp(1.0, 0.08, blink);
+    const badgeOk = Boolean(opts.badgeOk);
+    const activeLift = isSpeaking ? -6 : 0;
+    const isHijab = style === "hijab", isBun = style === "bun", isStaff = style === "staff", isKid = style === "kid";
+    const skin = isHijab ? "#e4b693" : (isBun ? "#f1cab0" : "#dfa982");
 
-  function drawCustomer(x, scale, style, shirtCol, label, badgeOk) {
-    const isHijab = style === "hijab";
-    const isBun = style === "bun";
-    const isStaff = style === "staff";
-    const skin = isHijab ? "#e3b38f" : (isBun ? "#f0c9a8" : "#dfab84");
     const hairBack = isHijab
       ? `<path d="M-56 -32 C-66 18 -64 78 -36 112 L36 112 C64 78 66 18 56 -32 C42 -78 -42 -78 -56 -32 Z" fill="${shirtCol}" stroke="#0f172a" stroke-width="2.5"/>`
-      : (isBun ? `<circle cx="38" cy="-42" r="22" fill="#2c201e"/>` : "");
+      : (isBun ? `<circle cx="38" cy="-42" r="22" fill="#2b1f1e"/>` : "");
     const hairTop = isHijab
       ? `<path d="M-48 -24 C-44 -70 44 -70 48 -24 C26 -42 -26 -42 -48 -24 Z" fill="${shirtCol}"/>`
       : (isBun
-        ? `<path d="M-48 -14 C-50 -70 50 -70 48 -14 C28 -44 -28 -44 -48 -14 Z" fill="#2c201e"/>`
-        : `<path d="M-48 -16 C-50 -68 50 -68 48 -16 C32 -42 -32 -42 -48 -16 Z" fill="#1e222e"/>`);
+        ? `<path d="M-48 -14 C-50 -70 50 -70 48 -14 C28 -44 -28 -44 -48 -14 Z" fill="#2b1f1e"/>`
+        : `<path d="M-48 -16 C-50 -68 50 -68 48 -16 C32 -42 -32 -42 -48 -16 Z" fill="${isKid ? '#3b2f2f' : '#1e222e'}"/>`);
 
-    const labelW = label ? Math.max(128, label.length * 12 + 34) : 0;
+    const labelW = label ? Math.max(122, label.length * 12 + 34) : 0;
     const tagSvg = label ? `
-      <rect x="${(-labelW / 2).toFixed(0)}" y="-108" width="${labelW.toFixed(0)}" height="36" rx="18" fill="#0f172a" fill-opacity="0.92" stroke="${badgeOk ? '#34d399' : '#56c2ff'}" stroke-width="2.2"/>
-      <text x="0" y="-84" text-anchor="middle" font-size="18" font-weight="800" fill="${badgeOk ? '#a7f3d0' : '#e0f2fe'}">${esc(label)}</text>
+      <rect x="${(-labelW / 2).toFixed(0)}" y="-110" width="${labelW.toFixed(0)}" height="36" rx="18" fill="#0f172a" fill-opacity="0.92" stroke="${badgeOk ? '#34d399' : (isSpeaking ? '#f7c259' : '#56c2ff')}" stroke-width="2.2"/>
+      <text x="0" y="-86" text-anchor="middle" font-size="18" font-weight="800" fill="${badgeOk ? '#a7f3d0' : '#e0f2fe'}">${esc(label)}</text>
     ` : "";
-
-    const staffBadge = isStaff ? `<rect x="-36" y="88" width="44" height="18" rx="4" fill="#fef3c7" stroke="#c98a3b" stroke-width="1.5"/>` : "";
+    const staffTag = isStaff ? `<rect x="-38" y="88" width="46" height="19" rx="4" fill="#fef3c7" stroke="#c98a3b" stroke-width="1.5"/>` : "";
+    const speakRing = isSpeaking ? `<circle cx="0" cy="-12" r="64" fill="none" stroke="#a7f3d0" stroke-width="3.5" opacity="0.45"/>` : "";
 
     return `
-      <g clip-path="url(#counterClip)">
-        <g transform="translate(${x.toFixed(1)}, ${COUNTER_Y}) scale(${scale}) translate(0, -${COUNTER_Y})">
+      <g clip-path="url(#groundClip)">
+        <g transform="translate(${x.toFixed(1)}, ${(GROUND_Y + activeLift).toFixed(1)}) scale(${scale}) translate(0, -${GROUND_Y})">
           <g transform="translate(0, 1110)">
+            ${speakRing}
             ${hairBack}
-            <path d="M-92 235 C-92 108 -68 48 0 48 C68 48 92 108 92 235 Z" fill="${isStaff ? 'url(#staffNavy)' : shirtCol}" stroke="#0f172a" stroke-width="3"/>
-            ${staffBadge}
+            <path d="M-92 235 C-92 108 -68 48 0 48 C68 48 92 108 92 235 Z" fill="${isStaff ? 'url(#crewTee)' : shirtCol}" stroke="#0f172a" stroke-width="3"/>
+            ${staffTag}
             <circle cx="0" cy="-12" r="46" fill="${skin}" stroke="#0f172a" stroke-width="2"/>
             ${hairTop}
-            <circle cx="-15" cy="-10" r="4.5" fill="#1a1514"/>
-            <circle cx="15" cy="-10" r="4.5" fill="#1a1514"/>
-            <path d="M-11 10 Q0 19 11 10" fill="none" stroke="#9f4e48" stroke-width="3.5" stroke-linecap="round"/>
+            <g transform="translate(-15, -10) scale(1, ${eyeScaleY.toFixed(3)})"><circle cx="0" cy="0" r="4.5" fill="#1a1514"/></g>
+            <g transform="translate(15, -10) scale(1, ${eyeScaleY.toFixed(3)})"><circle cx="0" cy="0" r="4.5" fill="#1a1514"/></g>
+            ${mouthOpen > 0.16
+              ? `<ellipse cx="0" cy="14" rx="10" ry="${lerp(3, 10, mouthOpen).toFixed(1)}" fill="#8a3838"/>`
+              : `<path d="M-11 10 Q0 19 11 10" fill="none" stroke="#9f4e48" stroke-width="3.5" stroke-linecap="round"/>`
+            }
             ${badgeOk ? `<circle cx="52" cy="-54" r="20" fill="#10b981" stroke="#ecfdf5" stroke-width="3"/><text x="52" y="-47" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">&#10003;</text>` : ""}
             ${tagSvg}
           </g>
@@ -567,48 +772,70 @@
     `;
   }
 
-  function drawSpeechBubble(cx, cy, text, prog, tailX) {
-    const p = easeOut(prog);
-    if (p <= 0.01) return "";
-    const w = clamp(text.length * 16.5 + 88, 460, 920);
-    const tx = clamp((tailX != null ? tailX : cx) - cx, -w / 2 + 56, w / 2 - 56);
+  function drawShoeBox(x, y, glowAmt) {
     return `
-      <g transform="translate(${cx}, ${cy}) scale(${p.toFixed(3)})">
-        <path d="M${tx - 16} 40 L${tx + 2} 66 L${tx + 18} 40 Z" fill="#fff8eb" stroke="#f7c259" stroke-width="4" stroke-linejoin="round"/>
-        <rect x="${(-w / 2).toFixed(0)}" y="-44" width="${w.toFixed(0)}" height="86" rx="28" fill="#fff8eb" stroke="#f7c259" stroke-width="4.5" filter="url(#softGlow)"/>
-        <rect x="${tx - 18}" y="35" width="38" height="10" fill="#fff8eb"/>
-        <text x="0" y="9" text-anchor="middle" font-size="26" font-weight="800" fill="#1e293b">${esc(text)}</text>
+      <g transform="translate(${x}, ${y})">
+        ${glowAmt > 0 ? `<ellipse cx="0" cy="-22" rx="165" ry="56" fill="#56c2ff" opacity="${(glowAmt * 0.24).toFixed(2)}" filter="url(#softGlow)"/>` : ""}
+        <rect x="-112" y="-38" width="224" height="74" rx="10" fill="url(#boxGrad)" stroke="#7dd3fc" stroke-width="3"/>
+        <rect x="-120" y="-46" width="240" height="22" rx="7" fill="#1385e0" stroke="#93c5fd" stroke-width="2.5"/>
+        <text x="0" y="12" text-anchor="middle" font-size="21" font-weight="900" fill="#f0f9ff" letter-spacing="4">SKECHERS</text>
       </g>
     `;
   }
 
   function drawPillBadge(cx, cy, text, prog) {
     const p = easeOut(prog);
-    if (p <= 0.01) return "";
-    const w = clamp(text.length * 22 + 96, 460, 920);
+    if (p <= 0.01 || !text) return "";
+    const w = clamp(text.length * 21 + 92, 420, 920);
     return `
-      <g transform="translate(${cx}, ${(cy + lerp(20, 0, p)).toFixed(1)})" opacity="${p.toFixed(2)}">
-        <rect x="${(-w / 2).toFixed(0)}" y="-36" width="${w.toFixed(0)}" height="72" rx="36"
-              fill="#0f172a" fill-opacity="0.93" stroke="#f7c259" stroke-width="3.2" filter="url(#softGlow)"/>
-        <text x="0" y="10" text-anchor="middle" font-size="28" font-weight="800" fill="#ffd67c" letter-spacing="2.2">${esc(text)}</text>
+      <g transform="translate(${cx}, ${(cy + lerp(18, 0, p)).toFixed(1)})" opacity="${p.toFixed(2)}">
+        <rect x="${(-w / 2).toFixed(0)}" y="-34" width="${w.toFixed(0)}" height="68" rx="34"
+              fill="#0f172a" fill-opacity="0.93" stroke="#f7c259" stroke-width="3" filter="url(#softGlow)"/>
+        <text x="0" y="10" text-anchor="middle" font-size="26" font-weight="800" fill="#ffd67c" letter-spacing="2.2">${esc(text)}</text>
+      </g>
+    `;
+  }
+
+  function drawSpeechBubble(cx, cy, speakerName, text, tailX, accentCol, prog) {
+    const p = easeOut(prog);
+    if (p <= 0.01 || !text) return "";
+    const lines = wrapLines(text, 34).slice(0, 2);
+    const maxLen = Math.max(...lines.map(l => l.length), speakerName.length + 4);
+    const w = clamp(maxLen * 15.8 + 86, 420, 910);
+    const h = lines.length === 1 ? 94 : 128;
+    const tx = clamp((tailX != null ? tailX : cx) - cx, -w / 2 + 54, w / 2 - 54);
+    const borderCol = accentCol || "#f7c259";
+
+    const textSvg = lines.map((l, i) => {
+      const ly = lines.length === 1 ? 16 : (i === 0 ? 4 : 40);
+      return `<text x="0" y="${ly}" text-anchor="middle" font-size="25" font-weight="800" fill="#1e293b">${esc(l)}</text>`;
+    }).join("");
+
+    return `
+      <g transform="translate(${cx}, ${cy}) scale(${p.toFixed(3)})">
+        <path d="M${tx - 15} ${h / 2 - 2} L${tx + 2} ${h / 2 + 26} L${tx + 19} ${h / 2 - 2} Z" fill="#fffaf0" stroke="${borderCol}" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="${(-w / 2).toFixed(0)}" y="${(-h / 2).toFixed(0)}" width="${w.toFixed(0)}" height="${h}" rx="26" fill="#fffaf0" stroke="${borderCol}" stroke-width="4.5" filter="url(#softGlow)"/>
+        <rect x="${tx - 18}" y="${h / 2 - 6}" width="38" height="10" fill="#fffaf0"/>
+        <text x="0" y="${(-h / 2 + 28).toFixed(0)}" text-anchor="middle" font-size="16" font-weight="900" fill="${borderCol === '#f7c259' ? '#b45309' : (borderCol === '#38bdf8' ? '#0369a1' : '#047857')}" letter-spacing="2.2">${esc(speakerName)}</text>
+        ${textSvg}
       </g>
     `;
   }
 
   function drawIntroOverlay(meta, p) {
-    const op = p < 0.80 ? easeOut(p / 0.20) : 1 - easeInOut((p - 0.80) / 0.20);
+    const op = p < 0.85 ? easeOut(p / 0.18) : 1 - easeInOut((p - 0.85) / 0.15);
     return `
-      <g opacity="${clamp(op, 0, 1).toFixed(2)}" transform="translate(0, ${lerp(20, 0, easeOut(p / 0.28)).toFixed(1)})">
-        <rect x="85" y="360" width="910" height="252" rx="30" fill="#0b1120" fill-opacity="0.78" stroke="#38bdf8" stroke-width="2.5" stroke-opacity="0.48"/>
-        <rect x="340" y="394" width="400" height="52" rx="26" fill="#13223b" stroke="#f7c259" stroke-width="2.5"/>
-        <text x="540" y="428" text-anchor="middle" font-size="23" font-weight="800" fill="#ffd67c" letter-spacing="4">${esc(meta.tag)}</text>
-        <text x="540" y="518" text-anchor="middle" font-size="48" font-weight="900" fill="#f8fafc" letter-spacing="1.2">${esc(meta.title)}</text>
-        <text x="540" y="572" text-anchor="middle" font-size="29" font-weight="700" fill="#7dd3fc">${esc(meta.subtitle)}</text>
+      <g opacity="${clamp(op, 0, 1).toFixed(2)}" transform="translate(0, ${lerp(18, 0, easeOut(p / 0.25)).toFixed(1)})">
+        <rect x="85" y="405" width="910" height="238" rx="30" fill="#0b1120" fill-opacity="0.80" stroke="#38bdf8" stroke-width="2.5" stroke-opacity="0.5"/>
+        <rect x="340" y="436" width="400" height="48" rx="24" fill="#13223b" stroke="#f7c259" stroke-width="2.5"/>
+        <text x="540" y="468" text-anchor="middle" font-size="22" font-weight="800" fill="#ffd67c" letter-spacing="4">${esc(meta.tag)}</text>
+        <text x="540" y="554" text-anchor="middle" font-size="48" font-weight="900" fill="#f8fafc" letter-spacing="1.2">${esc(meta.title)}</text>
+        <text x="540" y="606" text-anchor="middle" font-size="28" font-weight="700" fill="#7dd3fc">${esc(meta.subtitle)}</text>
       </g>
     `;
   }
 
-  function getMagicActiveIndex(ms, p) {
+  function getMagicActiveIndex(ms) {
     const line = findActiveLine(ms);
     if (line && line.words.length) {
       const aw = getActiveWord(line, ms);
@@ -626,7 +853,7 @@
     return -1;
   }
 
-  function drawMagicCards(ms, p) {
+  function drawMagicCards(ms) {
     const items = [
       ["M", "Meet & Greet", "Senyum tulus & antusias"],
       ["A", "Ask", "Pertanyaan bangun koneksi"],
@@ -634,12 +861,10 @@
       ["I", "Inform", "Teknologi kenyamanan Skechers"],
       ["C", "Close", "Terima kasih tulus & senyum"]
     ];
-    const act = getMagicActiveIndex(ms, p);
+    const act = getMagicActiveIndex(ms);
     let out = `<g transform="translate(115, 345)">`;
     items.forEach((it, i) => {
-      const y = i * 86;
-      const isOn = i === act;
-      const isDone = i < act;
+      const y = i * 86, isOn = i === act, isDone = i < act;
       out += `<g transform="translate(0, ${y})">
         <rect x="0" y="0" width="850" height="74" rx="18" fill="${isOn ? '#0c4a6e' : '#0f172a'}" fill-opacity="${isOn ? '0.96' : '0.80'}" stroke="${isOn ? '#f7c259' : (isDone ? '#38bdf8' : '#334155')}" stroke-width="${isOn ? '3.5' : '2'}"/>
         <text x="48" y="49" text-anchor="middle" font-size="38" font-weight="900" fill="${isOn ? '#ffd67c' : '#56c2ff'}">${it[0]}</text>
@@ -648,14 +873,13 @@
         ${isDone ? `<circle cx="806" cy="37" r="15" fill="#10b981"/><text x="806" y="43" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">&#10003;</text>` : ""}
       </g>`;
     });
-    out += `</g>`;
-    return out;
+    return out + `</g>`;
   }
 
   function drawOutroCard(meta, p) {
     const op = easeOut(p / 0.24);
     const parts = String(meta.quote || "").split("\n").filter(Boolean);
-    let y = 710;
+    let y = 695;
     const quoteSvg = parts.map((seg, idx) => {
       const lines = wrapLines(seg, 32);
       const fill = idx === 0 ? "#f8fafc" : "#f7c259";
@@ -669,116 +893,133 @@
     }).join("");
 
     return `
-      <rect width="${W}" height="${H}" fill="#080c16" opacity="${(0.64 * op).toFixed(2)}"/>
-      <g opacity="${op.toFixed(2)}" transform="translate(0, ${lerp(24, 0, op).toFixed(1)})">
-        <rect x="86" y="510" width="908" height="665" rx="34" fill="url(#outroCardGrad)" stroke="url(#goldBorderGrad)" stroke-width="4.5"/>
-        <rect x="350" y="566" width="380" height="50" rx="25" fill="#17243d" stroke="#f7c259" stroke-width="2"/>
-        <text x="540" y="600" text-anchor="middle" font-size="24" font-weight="800" fill="#ffd67c" letter-spacing="3.5">${esc(meta.tag)}</text>
+      <rect width="${W}" height="${H}" fill="#070b14" opacity="${(0.62 * op).toFixed(2)}"/>
+      <g opacity="${op.toFixed(2)}" transform="translate(0, ${lerp(22, 0, op).toFixed(1)})">
+        <rect x="86" y="495" width="908" height="665" rx="34" fill="url(#outroCardGrad)" stroke="url(#goldBorderGrad)" stroke-width="4.5"/>
+        <rect x="350" y="550" width="380" height="50" rx="25" fill="#17243d" stroke="#f7c259" stroke-width="2"/>
+        <text x="540" y="584" text-anchor="middle" font-size="24" font-weight="800" fill="#ffd67c" letter-spacing="3.5">${esc(meta.tag)}</text>
         ${quoteSvg}
-        <line x1="390" y1="1015" x2="690" y2="1015" stroke="#56c2ff" stroke-width="2" opacity="0.55"/>
-        <text x="540" y="1068" text-anchor="middle" font-size="28" font-style="italic" fill="#cbd5e1">${esc(meta.author)}</text>
-        <text x="540" y="1118" text-anchor="middle" font-size="26" font-weight="700" fill="#f7c259" letter-spacing="1.5">${esc(meta.credit)}</text>
+        <line x1="390" y1="1000" x2="690" y2="1000" stroke="#56c2ff" stroke-width="2" opacity="0.55"/>
+        <text x="540" y="1054" text-anchor="middle" font-size="28" font-style="italic" fill="#cbd5e1">${esc(meta.author)}</text>
+        <text x="540" y="1104" text-anchor="middle" font-size="26" font-weight="700" fill="#f7c259" letter-spacing="1.5">${esc(meta.credit)}</text>
       </g>
     `;
   }
 
   function getCameraTransform(camera, p) {
     let sc = 1.0, tx = 0;
-    if (camera === "zoom_in") sc = lerp(1.0, 1.05, easeInOut(p));
-    else if (camera === "zoom_out") sc = lerp(1.05, 1.0, easeInOut(p));
-    else if (camera === "pan_right") { sc = 1.03; tx = lerp(16, -16, easeInOut(p)); }
-    else if (camera === "pan_left") { sc = 1.03; tx = lerp(-16, 16, easeInOut(p)); }
+    if (camera === "zoom_in") sc = lerp(1.0, 1.045, easeInOut(p));
+    else if (camera === "zoom_out") sc = lerp(1.045, 1.0, easeInOut(p));
+    else if (camera === "pan_right") { sc = 1.03; tx = lerp(14, -14, easeInOut(p)); }
+    else if (camera === "pan_left") { sc = 1.03; tx = lerp(-14, 14, easeInOut(p)); }
     return `translate(${(540 + tx).toFixed(1)}, 960) scale(${sc.toFixed(4)}) translate(-540, -960)`;
   }
 
-  function renderScene(sc, ms) {
-    if (!sc) return;
+  function buildSceneMarkup(sc, ms) {
     const dur = Math.max(1, sc.end_ms - sc.start_ms);
     const p = clamp((ms - sc.start_ms) / dur, 0, 1);
-    const blink = getBlink(ms);
-    const mouthOpen = getMouthOpen(findActiveLine(ms), ms);
-    const showSign = sc.effect !== "intro_card" && sc.effect !== "magic_pillars" && sc.effect !== "outro_closing";
+    const segInfo = findActiveSegment(sc, ms);
+    const seg = segInfo ? segInfo.seg : null;
+    const spk = seg ? seg.speaker : "host";
+    const action = (seg && seg.action) || "";
+    const line = findActiveLine(ms);
+    const mouth = getMouthOpen(line, ms);
+    const blink = getBlink(ms, 0);
 
-    let camContent = drawStoreBackdrop(sc.mood, ms, showSign);
-    let overlayContent = "";
-    let fadeOp = 0;
+    let bg = drawBackground(sc.location, ms);
+    let actors = "";
+    let ov = "";
 
-    if (sc.effect === "intro_card") {
-      camContent += drawBilly({ x: 540, headY: 940, scale: 1.0, pose: "wave_right", mouthOpen, blink, ms })
-                  + drawShoeBox(540, 1320, 0.9);
-      overlayContent = drawIntroOverlay(sc.meta, p);
-    } else if (sc.effect === "overview_split") {
-      camContent += drawCustomer(195, 0.86, "male", "#e67e22", "Cust 1", false)
-                  + drawCustomer(885, 0.86, "hijab", "#0ea5e9", "Cust 2", false)
-                  + drawBilly({ x: 540, headY: 950, scale: 0.94, pose: "open_both", mouthOpen, blink, ms })
-                  + drawShoeBox(540, 1320, 0.35);
-      if (p > 0.16) overlayContent = drawPillBadge(540, 472, sc.badge, (p - 0.16) / 0.2);
-    } else if (sc.effect === "identify_groups") {
-      const adv = easeOut(clamp(p / 0.38, 0, 1));
-      camContent += drawCustomer(lerp(30, 135, adv), 0.78, "male", "#2563eb", "", false)
-                  + drawCustomer(lerp(120, 248, adv), 0.76, "hijab", "#0284c7", "Keluarga", false)
-                  + drawCustomer(lerp(75, 192, adv), 0.56, "bun", "#f59e0b", "", false)
-                  + drawCustomer(lerp(1000, 865, adv), 0.84, "bun", "#ec4899", "Sendiri", false)
-                  + drawBilly({ x: 540, headY: 955, scale: 0.92, pose: "open_both", mouthOpen, blink, ms });
-      overlayContent = drawPillBadge(540, 472, "KELUARGA  •  SENDIRI", p / 0.22);
-    } else if (sc.effect === "step_engage") {
-      const custBIn = easeOut(clamp((p - 0.55) / 0.35, 0, 1));
-      camContent += drawCustomer(190, 0.88, "male", "#f59e0b", "Cust A", false)
-                  + (custBIn > 0.02 ? drawCustomer(lerp(1160, 900, custBIn), 0.82, "hijab", "#0ea5e9", "Cust B", false) : "")
-                  + drawBilly({ x: 505, headY: 945, scale: 0.95, pose: "wave_left", mouthOpen, blink, ms })
-                  + drawShoeBox(505, 1320, 0.7);
-      overlayContent = drawPillBadge(540, 472, sc.badge, p / 0.18)
-                     + (p > 0.22 ? drawSpeechBubble(540, 605, sc.bubble, (p - 0.22) / 0.20, 505) : "");
-    } else if (sc.effect === "step_disengage") {
-      const mv = easeInOut(clamp((p - 0.25) / 0.55, 0, 1));
-      const billyX = lerp(495, 680, mv);
-      camContent += `<path d="M495 1030 Q588 940 680 1030" fill="none" stroke="#f7c259" stroke-width="4" stroke-dasharray="10 10" opacity="${(0.55 * Math.sin(clamp(mv, 0, 1) * Math.PI)).toFixed(2)}"/>`
-                  + drawCustomer(185, 0.86, "male", "#f59e0b", "Cust A", false)
-                  + drawCustomer(900, 0.86, "hijab", "#0ea5e9", "Cust B", false)
-                  + drawBilly({ x: billyX, headY: 948, scale: 0.94, pose: "wave_left", mouthOpen, blink, ms });
-      overlayContent = drawPillBadge(540, 472, sc.badge, p / 0.18)
-                     + (p > 0.20 ? drawSpeechBubble(540, 605, sc.bubble, (p - 0.20) / 0.20, billyX) : "");
-    } else if (sc.effect === "step_reengage") {
-      const mv = easeInOut(clamp((p - 0.15) / 0.45, 0, 1));
-      const billyX = lerp(670, 495, mv);
-      camContent += drawCustomer(195, 0.88, "male", "#f59e0b", "Cust A", p > 0.52)
-                  + drawCustomer(900, 0.80, "hijab", "#0ea5e9", "Cust B", false)
-                  + drawBilly({ x: billyX, headY: 945, scale: 0.95, pose: "wave_left", mouthOpen, blink, ms })
-                  + drawShoeBox(360, 1320, p > 0.45 ? 0.95 : 0.35);
-      overlayContent = drawPillBadge(540, 472, sc.badge, p / 0.18)
-                     + (p > 0.24 ? drawSpeechBubble(540, 605, sc.bubble, (p - 0.24) / 0.20, billyX) : "");
-    } else if (sc.effect === "reluctant_tips") {
-      const teamIn = easeOut(clamp((p - 0.35) / 0.35, 0, 1));
-      camContent += `<line x1="255" y1="1080" x2="495" y2="1020" stroke="#f7c259" stroke-width="3" stroke-dasharray="8 8" opacity="0.45"/>`
-                  + drawCustomer(190, 0.86, "bun", "#ef4444", "Ragu", false)
-                  + drawShoeBox(190, 1320, 0.55)
-                  + drawCustomer(lerp(1140, 885, teamIn), 0.86, "staff", "#1d4ed8", "Rekan Tim", true)
-                  + drawBilly({ x: 540, headY: 948, scale: 0.94, pose: "open_both", mouthOpen, blink, ms });
-      overlayContent = drawPillBadge(540, 472, sc.badge, p / 0.20);
-    } else if (sc.effect === "magic_pillars") {
-      camContent += drawBilly({ x: 540, headY: 940, scale: 0.84, pose: "wave_right", mouthOpen, blink, ms })
-                  + drawShoeBox(540, 1325, 0.5);
-      overlayContent = drawMagicCards(ms, p);
-    } else if (sc.effect === "outro_closing") {
-      camContent += drawBilly({ x: 540, headY: 940, scale: 1.0, pose: "wave_right", mouthOpen: 0, blink, ms })
-                  + drawShoeBox(540, 1320, 0.25);
-      overlayContent = drawOutroCard(sc.meta, p);
-      if (p > 0.88) fadeOp = (p - 0.88) / 0.12;
+    const billyPose = (sc.mode === "host")
+      ? (p < 0.35 ? "wave_right" : "open_both")
+      : (action === "to_cust_a" || action === "check_fitting" ? "wave_left" : "open_both");
+
+    if (sc.id === "sc_01_intro") {
+      actors = drawBilly({ x: 540, scale: 1.0, outfit: "host", pose: "wave_right", mouthOpen: spk === "host" ? mouth : 0, isSpeaking: true, blink, ms });
+      ov = drawIntroOverlay(sc.meta, p);
+    } else if (sc.id === "sc_02_definisi") {
+      actors = drawBilly({ x: 540, scale: 1.0, outfit: "host", pose: "open_both", mouthOpen: mouth, isSpeaking: true, blink, ms });
+      ov = drawPillBadge(540, 465, sc.badge, p / 0.22);
+    } else if (sc.id === "sc_03_pola") {
+      const adv = easeOut(clamp(p / 0.45, 0, 1));
+      actors = drawPerson({ x: lerp(960, 880, adv), scale: 0.80, style: "male", color: "#f97316", label: "Sendiri", ms })
+             + drawPerson({ x: lerp(510, 505, adv), scale: 0.77, style: "male", color: "#64748b", label: "", ms })
+             + drawPerson({ x: lerp(615, 600, adv), scale: 0.74, style: "bun", color: "#ec4899", label: "Berdua", ms })
+             + drawPerson({ x: lerp(40, 128, adv), scale: 0.80, style: "male", color: "#2563eb", label: "", ms })
+             + drawPerson({ x: lerp(140, 260, adv), scale: 0.76, style: "hijab", color: "#0284c7", label: "Sekeluarga", ms })
+             + drawPerson({ x: lerp(95, 195, adv), scale: 0.56, style: "kid", color: "#f59e0b", label: "", ms });
+      ov = drawPillBadge(540, 445, sc.badge, p / 0.2);
+    } else if (sc.location === "host_studio" && sc.id !== "sc_13_outro") {
+      actors = drawBilly({ x: 540, scale: 1.0, outfit: "host", pose: billyPose, mouthOpen: mouth, isSpeaking: true, blink, ms });
+      ov = drawPillBadge(540, 465, sc.badge, p / 0.2);
+    } else if (sc.id === "sc_05_rp_engage") {
+      const billyTalk = spk === "billy_rp", custTalk = spk === "cust_man";
+      actors = drawPerson({ x: 245, scale: 0.90, style: "male", color: "#f59e0b", label: "Customer A", isSpeaking: custTalk, mouthOpen: mouth, ms })
+             + drawBilly({ x: 640, scale: 0.96, outfit: "crew", pose: "wave_left", mouthOpen: billyTalk ? mouth : 0, isSpeaking: billyTalk, blink, ms })
+             + drawShoeBox(440, 1320, 0.72);
+      ov = drawPillBadge(540, 430, sc.badge, p / 0.18);
+      if (seg && seg.bubble) {
+        const tailX = billyTalk ? 640 : 245;
+        const col = billyTalk ? "#38bdf8" : "#34d399";
+        ov += drawSpeechBubble(540, 560, seg.speaker_label || (billyTalk ? "BILLY" : "CUSTOMER A"), seg.bubble, tailX, col, (ms - seg.start_ms) / 220);
+      }
+    } else if (sc.id === "sc_07_rp_disengage") {
+      const segIdx = segInfo ? segInfo.idx : 0;
+      const moveT = segIdx === 0 ? 0 : (segIdx === 1 ? easeInOut(clamp((ms - seg.start_ms) / 650, 0, 1)) : 1);
+      const billyX = lerp(475, 625, moveT);
+      const billyTalk = spk === "billy_rp", custBTalk = spk === "cust_woman";
+      actors = `<path d="M475 1030 Q550 940 625 1030" fill="none" stroke="#f7c259" stroke-width="4" stroke-dasharray="10 10" opacity="${(segIdx === 1 ? 0.55 : 0.0).toFixed(2)}"/>`
+             + drawPerson({ x: 175, scale: 0.84, style: "male", color: "#f59e0b", label: "Cust A", ms })
+             + drawPerson({ x: 895, scale: 0.86, style: "hijab", color: "#0ea5e9", label: "Cust B", isSpeaking: custBTalk, mouthOpen: mouth, ms })
+             + drawBilly({ x: billyX, scale: 0.94, outfit: "crew", pose: segIdx === 0 ? "wave_left" : "wave_right", mouthOpen: billyTalk ? mouth : 0, isSpeaking: billyTalk, blink, ms });
+      ov = drawPillBadge(540, 430, sc.badge, p / 0.18);
+      if (seg && seg.bubble) {
+        const tailX = billyTalk ? billyX : 895;
+        const col = billyTalk ? "#38bdf8" : "#34d399";
+        ov += drawSpeechBubble(540, 560, seg.speaker_label || spk.toUpperCase(), seg.bubble, tailX, col, (ms - seg.start_ms) / 220);
+      }
+    } else if (sc.id === "sc_09_rp_reengage") {
+      const billyTalk = spk === "billy_rp", custTalk = spk === "cust_man";
+      actors = drawPerson({ x: 255, scale: 0.88, style: "male", color: "#f59e0b", label: "Cust A", badgeOk: !billyTalk, isSpeaking: custTalk, mouthOpen: mouth, ms })
+             + drawBilly({ x: 645, scale: 0.96, outfit: "crew", pose: "wave_left", mouthOpen: billyTalk ? mouth : 0, isSpeaking: billyTalk, blink, ms })
+             + drawShoeBox(440, 1320, !billyTalk ? 0.96 : 0.50);
+      ov = drawPillBadge(540, 430, sc.badge, p / 0.18);
+      if (seg && seg.bubble) {
+        const tailX = billyTalk ? 645 : 255;
+        const col = billyTalk ? "#38bdf8" : "#34d399";
+        ov += drawSpeechBubble(540, 560, seg.speaker_label || spk.toUpperCase(), seg.bubble, tailX, col, (ms - seg.start_ms) / 220);
+      }
+    } else if (sc.id === "sc_11_rp_reluctant") {
+      const segIdx = segInfo ? segInfo.idx : 0;
+      const teamT = segIdx >= 2 ? easeOut(clamp((ms - seg.start_ms) / 480, 0, 1)) : (segIdx === 1 ? 0.25 : 0);
+      const famTalk = spk === "cust_family", billyTalk = spk === "billy_rp", teamTalk = spk === "teammate";
+      actors = drawPerson({ x: 118, scale: 0.78, style: "male", color: "#2563eb", label: "", isSpeaking: famTalk, mouthOpen: mouth, ms })
+             + drawPerson({ x: 245, scale: 0.74, style: "hijab", color: "#0284c7", label: "Sekeluarga", ms })
+             + drawPerson({ x: 185, scale: 0.56, style: "kid", color: "#f59e0b", label: "", ms })
+             + drawShoeBox(250, 1320, 0.55)
+             + drawBilly({ x: 540, scale: 0.92, outfit: "crew", pose: segIdx === 1 ? "open_both" : "wave_left", mouthOpen: billyTalk ? mouth : 0, isSpeaking: billyTalk, blink, ms })
+             + (teamT > 0.02 ? drawPerson({ x: lerp(1140, 885, teamT), scale: 0.86, style: "staff", label: "Rekan Tim", badgeOk: segIdx >= 2, isSpeaking: teamTalk, mouthOpen: mouth, ms }) : "");
+      ov = drawPillBadge(540, 430, sc.badge, p / 0.18);
+      if (seg && seg.bubble) {
+        const tailX = famTalk ? 185 : (billyTalk ? 540 : 885);
+        const col = billyTalk ? "#38bdf8" : (teamTalk ? "#f7c259" : "#34d399");
+        ov += drawSpeechBubble(540, 560, seg.speaker_label || spk.toUpperCase(), seg.bubble, tailX, col, (ms - seg.start_ms) / 220);
+      }
+    } else if (sc.location === "magic_stage") {
+      actors = drawBilly({ x: 540, scale: 0.82, outfit: "host", pose: "wave_right", mouthOpen: mouth, isSpeaking: true, blink, ms });
+      ov = drawMagicCards(ms);
+    } else if (sc.id === "sc_13_outro") {
+      actors = drawBilly({ x: 540, scale: 0.95, outfit: "host", pose: "wave_right", mouthOpen: 0, isSpeaking: false, blink, ms });
+      ov = drawOutroCard(sc.meta, p);
     }
 
-    if (p < 0.05) fadeOp = Math.max(fadeOp, (1 - p / 0.05) * 0.62);
-    svgCam.setAttribute("transform", getCameraTransform(sc.camera, p));
-    svgCam.innerHTML = camContent;
-    svgOverlay.innerHTML = overlayContent;
-    fadeEl.style.opacity = clamp(fadeOp, 0, 1).toFixed(2);
+    const camT = getCameraTransform(sc.camera, p);
+    return `<g transform="${camT}">${bg}${actors}</g>${ov}`;
   }
 
   function updateSubtitle(ms, sc) {
     footEl.textContent = (sc && sc.footnote) || "";
-    if (!sc || sc.effect === "intro_card" || sc.effect === "outro_closing") {
-      subBox.style.opacity = "0";
-      return;
-    }
+    if (!sc || sc.id === "sc_13_outro") { subBox.style.opacity = "0"; return; }
     const line = findActiveLine(ms);
     if (!line || !line.words.length) { subBox.style.opacity = "0"; return; }
 
@@ -786,18 +1027,21 @@
     const chunkIdx = Math.floor(Math.max(0, aw.idx) / SUB_CHUNK);
     const startI = chunkIdx * SUB_CHUNK;
     const slice = line.words.slice(startI, startI + SUB_CHUNK);
-    const key = `${line.scene_id}:${line.start_ms}:${line.end_ms}:${chunkIdx}`;
+    const key = `${line.scene_id}:${line.start_ms}:${chunkIdx}`;
 
-    if (key !== lastLineKey) {
-      lastLineKey = key;
+    if (key !== lastSubKey) {
+      lastSubKey = key;
+      const spkId = line.speaker || "host";
+      subSpeaker.textContent = line.speaker_label || (spkId === "host" ? "BILLY • PEMBAWA ACARA" : spkId.toUpperCase());
+      subSpeaker.className = spkId === "host" ? "" : (spkId === "billy_rp" ? "rp" : "cust");
       subText.innerHTML = slice.map((wd, i) => {
         const cls = wd.highlight === "gold" ? "hl-gold" : (wd.highlight === "blue" ? "hl-blue" : (wd.highlight === "red" ? "hl-red" : ""));
         return `<span class="w ${cls}" id="wd_${startI + i}">${esc(wd.text)}</span>`;
       }).join("");
     }
-    const fadeIn = clamp((ms - (line.start_ms - 50)) / 120, 0, 1);
-    const fadeOut = ms > line.end_ms ? clamp(1 - (ms - line.end_ms) / 260, 0, 1) : 1;
-    subBox.style.opacity = Math.min(fadeIn, fadeOut).toFixed(2);
+    const fi = clamp((ms - (line.start_ms - 40)) / 110, 0, 1);
+    const fo = ms > line.end_ms ? clamp(1 - (ms - line.end_ms) / 220, 0, 1) : 1;
+    subBox.style.opacity = Math.min(fi, fo).toFixed(2);
 
     for (let i = 0; i < slice.length; i++) {
       const idx = startI + i;
@@ -812,15 +1056,47 @@
 
   window.initTimeline = function(timeline) {
     TL = timeline || null;
-    lastLineKey = "";
+    lastSubKey = "";
     window.renderAtTime(0);
   };
 
   window.renderAtTime = function(ms) {
-    if (!TL) return;
-    const t = clamp(ms, 0, TL.meta.total_ms);
-    const sc = findScene(t);
-    renderScene(sc, t);
+    if (!TL || !TL.scenes || !TL.scenes.length) return;
+    const total = (TL.meta && TL.meta.total_ms) || 1;
+    const t = clamp(ms, 0, total);
+    const idx = findSceneIndex(t);
+    const sc = TL.scenes[idx];
+    const prevSc = idx > 0 ? TL.scenes[idx - 1] : null;
+    const transMs = (TL.meta && TL.meta.transition_ms) || 550;
+    const elapsed = t - sc.start_ms;
+    const transType = sc.transition || "fade";
+
+    const isRP = sc.mode === "roleplay";
+    modePill.className = isRP ? "roleplay" : "";
+    modeLabel.textContent = (isRP ? "ROLEPLAY • " : "PEMBAWA ACARA • ") + (sc.location_label || "TOKO");
+
+    let fadeOp = 0;
+    if (prevSc && elapsed < transMs && (transType === "slide_left" || transType === "slide_right")) {
+      const k = easeInOut(elapsed / transMs);
+      const dir = transType === "slide_left" ? -1 : 1;
+      const prevX = dir * W * k;
+      const curX = prevX - dir * W;
+      slideLayer.innerHTML =
+        `<g transform="translate(${prevX.toFixed(1)}, 0)">${buildSceneMarkup(prevSc, prevSc.end_ms - 1)}</g>` +
+        `<g transform="translate(${curX.toFixed(1)}, 0)">${buildSceneMarkup(sc, t)}</g>`;
+    } else {
+      slideLayer.innerHTML = buildSceneMarkup(sc, t);
+      if (elapsed < 320 && (transType === "fade" || transType === "cut_soft")) {
+        fadeOp = (1 - elapsed / 320) * (transType === "fade" ? 0.85 : 0.35);
+      }
+    }
+
+    if (idx === TL.scenes.length - 1) {
+      const scP = clamp(elapsed / Math.max(1, sc.end_ms - sc.start_ms), 0, 1);
+      if (scP > 0.88) fadeOp = Math.max(fadeOp, (scP - 0.88) / 0.12);
+    }
+    overlayLayer.innerHTML = "";
+    fadeEl.style.opacity = clamp(fadeOp, 0, 1).toFixed(2);
     updateSubtitle(t, sc);
   };
 })();

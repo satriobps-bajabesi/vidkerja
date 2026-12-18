@@ -252,7 +252,7 @@
   }
 
   function findScene(ms) {
-    if (!TL || !TL.scenes.length) return null;
+    if (!TL || !TL.scenes || !TL.scenes.length) return null;
     for (let i = 0; i < TL.scenes.length; i++) {
       const s = TL.scenes[i];
       if (ms >= s.start_ms && ms < s.end_ms) return s;
@@ -260,11 +260,28 @@
     return TL.scenes[TL.scenes.length - 1];
   }
 
+  // Fixed: supports both TL.lines and TL.subtitles safely
   function findActiveLine(ms) {
-    if (!TL || !TL.lines.length) return null;
-    for (let i = 0; i < TL.lines.length; i++) {
-      const l = TL.lines[i];
-      if (ms >= l.start_ms - 60 && ms <= l.end_ms + 280) return l;
+    const arr = (TL && (TL.lines || TL.subtitles)) || [];
+    if (!arr.length) return null;
+    for (let i = 0; i < arr.length; i++) {
+      const l = arr[i];
+      if (ms >= l.start_ms - 60 && ms <= l.end_ms + 280) {
+        if (l.words && l.words.length) return l;
+        const ws = String(l.text || "").split(/\s+/).filter(Boolean);
+        const wDur = (l.end_ms - l.start_ms) / Math.max(1, ws.length);
+        return {
+          scene_id: l.scene_id,
+          start_ms: l.start_ms,
+          end_ms: l.end_ms,
+          words: ws.map((t, idx) => ({
+            text: t,
+            start_ms: l.start_ms + idx * wDur,
+            end_ms: l.start_ms + (idx + 1) * wDur,
+            highlight: ""
+          }))
+        };
+      }
     }
     return null;
   }

@@ -1,4 +1,4 @@
-name: Render HMC Skechers Video (16:9)
+name: Render HMC Skechers Video (16:9 + Auto TTS)
 
 on:
   workflow_dispatch:
@@ -6,13 +6,20 @@ on:
       fps:
         description: "Frame rate (FPS)"
         required: false
-        default: "30"
+        default: "24"
+      voice:
+        description: "Suara TTS (id-ID-ArdiNeural = pria, id-ID-GadisNeural = wanita)"
+        required: false
+        default: "id-ID-ArdiNeural"
+      rate:
+        description: "Kecepatan bicara (contoh: +0%, +5%, -5%)"
+        required: false
+        default: "+0%"
   push:
     paths:
       - "hmc_skechers_timeline.json"
       - "hmc_skechers_template.html"
       - "render_hmc_video.py"
-      - "voiceover_billy.mp3"
 
 jobs:
   render:
@@ -33,19 +40,19 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg
 
-      - name: Install Playwright & Chromium
+      - name: Install Playwright, Chromium & edge-tts
         run: |
-          pip install playwright
+          pip install playwright edge-tts
           playwright install chromium
           playwright install-deps chromium
 
-      - name: Render Video
+      - name: Render Video with Auto Voiceover
         run: |
-          if [ -f "voiceover_billy.mp3" ]; then
-            python render_hmc_video.py --fps "${{ github.event.inputs.fps || '30' }}" --audio voiceover_billy.mp3 --output hmc_skechers_16x9.mp4
-          else
-            python render_hmc_video.py --fps "${{ github.event.inputs.fps || '30' }}" --output hmc_skechers_16x9.mp4
-          fi
+          python render_hmc_video.py \
+            --fps "${{ github.event.inputs.fps || '24' }}" \
+            --voice "${{ github.event.inputs.voice || 'id-ID-ArdiNeural' }}" \
+            --rate "${{ github.event.inputs.rate || '+0%' }}" \
+            --output hmc_skechers_16x9.mp4
 
       - name: Upload MP4 Artifact
         uses: actions/upload-artifact@v4
@@ -53,4 +60,3 @@ jobs:
           name: hmc-skechers-16x9
           path: hmc_skechers_16x9.mp4
           retention-days: 14
-

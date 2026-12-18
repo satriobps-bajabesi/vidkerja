@@ -20,7 +20,8 @@
         "title": "HMC & MAGIC SKECHERS",
         "subtitle": "bersama Billy"
       },
-      "vo_text": "Halo, gue Billy dari Skechers. Kali ini gue mau bahas cara menangani banyak customer sekaligus dengan teknik Handling Multiple Customers, atau HMC.",
+      "vo_text": "Halo teman-teman, saya Billy dari Skechers. Kali ini, kita bahas cara melayani banyak customer sekaligus lewat teknik Handling Multiple Customers, atau HMC.",
+      "tts_text": "Halo teman-teman, saya Billy dari Skecers. Kali ini, kita bahas cara melayani banyak kastemer sekaligus... lewat teknik Handling Multiple Customers, atau Ha Em Ce.",
       "highlights": {
         "Billy": "gold",
         "Skechers": "blue",
@@ -38,14 +39,15 @@
       "mood": "store_warm",
       "camera": "zoom_out",
       "footnote": "Ilustrasi • Situasi Lantai Toko Skechers",
-      "badge": "JEDA SOPAN • BUKAN CUEKIN",
-      "vo_text": "Intinya, HMC itu teknik buat melayani semua customer yang datang barengan di toko. Tujuannya simpel: jeda obrolan awal secara sopan, lalu sambut customer berikutnya tanpa ada yang dicuekin.",
+      "badge": "JEDA SOPAN • BUKAN DIABAIKAN",
+      "vo_text": "Intinya, HMC adalah cara melayani semua customer yang datang bersamaan. Tujuannya sederhana. Jeda obrolan awal dengan sopan, lalu sambut customer berikutnya, supaya tidak ada yang merasa diabaikan.",
+      "tts_text": "Intinya, Ha Em Ce adalah cara melayani semua kastemer yang datang bersamaan. Tujuannya sederhana. Jeda obrolan awal dengan sopan, lalu sambut kastemer berikutnya... supaya tidak ada yang merasa diabaikan.",
       "highlights": {
         "HMC": "gold",
-        "barengan": "blue",
-        "jeda": "gold",
+        "bersamaan": "blue",
+        "Jeda": "gold",
         "sopan": "gold",
-        "dicuekin": "red"
+        "diabaikan": "red"
       }
     },
     {
@@ -56,12 +58,13 @@
       "mood": "store_evening",
       "camera": "pan_right",
       "footnote": "Ilustrasi • Pola Kedatangan Customer",
-      "vo_text": "Sebelum gerak, baca dulu polanya. Ada customer yang datang barengan seperti keluarga, teman, atau pasangan, dan ada juga yang datang sendiri-sendiri.",
+      "vo_text": "Sebelum mulai, baca dulu polanya. Ada customer yang datang berkelompok, seperti keluarga, teman, atau pasangan. Ada juga yang datang sendiri.",
+      "tts_text": "Sebelum mulai, baca dulu polanya. Ada kastemer yang datang berkelompok... seperti keluarga, teman, atau pasangan. Ada juga yang datang sendiri.",
       "highlights": {
         "polanya": "gold",
-        "barengan": "blue",
+        "berkelompok": "blue",
         "keluarga": "gold",
-        "sendiri-sendiri": "blue"
+        "sendiri": "blue"
       }
     },
     {
@@ -74,7 +77,8 @@
       "footnote": "Langkah 1 dari 3 • Wajib Berurutan",
       "badge": "1. ENGAGE",
       "bubble": "Cari sepatu buat aktivitas apa, Kak?",
-      "vo_text": "Langkah wajib pertama: Engage. Buka obrolan dengan pertanyaan terbuka, misalnya: Selamat pagi Kak, hari ini lagi cari sepatu buat aktivitas apa?",
+      "vo_text": "Langkah pertama, Engage. Buka obrolan dengan pertanyaan terbuka. Contohnya: Halo Kak, selamat datang di Skechers. Hari ini lagi cari sepatu buat aktivitas apa?",
+      "tts_text": "Langkah pertama... Engeij. Buka obrolan dengan pertanyaan terbuka. Contohnya... Halo Kak, selamat datang di Skecers. Hari ini, lagi cari sepatu buat aktivitas apa?",
       "highlights": {
         "pertama": "gold",
         "Engage": "blue",
@@ -91,10 +95,11 @@
       "camera": "pan_left",
       "footnote": "Langkah 2 dari 3 • Pamit Sopan",
       "badge": "2. DISENGAGE",
-      "bubble": "Permisi sebentar ya Kak, saya Billy!",
-      "vo_text": "Kedua: Disengage. Pamit sebentar dengan sopan sambil sebut nama lo. Saya permisi sebentar ya Kak, nama saya Billy, saya bantu sebelah dulu lalu segera kembali.",
+      "bubble": "Permisi sebentar ya Kak, saya Billy. Segera kembali!",
+      "vo_text": "Langkah kedua, Disengage. Pamit sebentar dengan sopan, sambil sebutkan nama kita. Contohnya: Permisi sebentar ya Kak, saya Billy. Saya sambut customer sebelah sebentar, nanti langsung kembali lagi.",
+      "tts_text": "Langkah kedua... Dis-engeij. Pamit sebentar dengan sopan, sambil sebutkan nama kita. Contohnya... Permisi sebentar ya Kak, saya Billy. Saya sambut kastemer sebelah sebentar... nanti langsung kembali lagi.",
       "highlights": {
-        "Kedua": "gold",
+        "kedua": "gold",
         "Disengage": "blue",
         "sopan": "gold",
         "Billy": "gold",
@@ -110,14 +115,15 @@
       "camera": "zoom_in",
       "footnote": "Langkah 3 dari 3 • Kembali Konfirmasi",
       "badge": "3. RE-ENGAGE",
-      "bubble": "Gimana fitting-nya? Nyaman ya!",
-      "vo_text": "Ketiga: Re-engage. Balik lagi ke customer awal buat konfirmasi. Gimana Kak fitting-nya? Nyaman banget kan sepatunya?",
+      "bubble": "Gimana fitting-nya, Kak? Pas dan nyaman?",
+      "vo_text": "Langkah ketiga, Re-engage. Kembali lagi ke customer awal untuk konfirmasi. Tanyakan dengan hangat: Gimana Kak fitting-nya? Sudah pas dan nyaman di kaki?",
+      "tts_text": "Langkah ketiga... Ri-engeij. Kembali lagi ke kastemer awal untuk konfirmasi. Tanyakan dengan hangat... Gimana Kak fitingnya? Sudah pas dan nyaman di kaki?",
       "highlights": {
-        "Ketiga": "gold",
+        "ketiga": "gold",
         "Re-engage": "blue",
         "konfirmasi": "gold",
         "fitting-nya": "gold",
-        "Nyaman": "blue"
+        "nyaman": "blue"
       }
     },
     {
@@ -129,14 +135,15 @@
       "camera": "zoom_out",
       "footnote": "Penanganan Saat Customer Tidak Mau Ditinggal",
       "badge": "TETAP RAMAH & DEKAT",
-      "vo_text": "Kalau customer nggak mau ditinggal, tetap ramah, libatkan mereka dengan mencoba sepatu, tetap di jarak pandang, minta bantuan rekan tim, atau prioritaskan yang minat belinya sudah kuat.",
+      "vo_text": "Kalau customer belum mau ditinggal, tetap bersikap ramah. Libatkan mereka untuk mencoba sepatu, dan jaga jarak pandang. Jika perlu, minta bantuan rekan tim. Prioritaskan customer yang minat belinya sudah kuat.",
+      "tts_text": "Kalau kastemer belum mau ditinggal, tetap bersikap ramah. Libatkan mereka untuk mencoba sepatu, dan jaga jarak pandang. Jika perlu, minta bantuan rekan tim. Prioritaskan kastemer yang minat belinya sudah kuat.",
       "highlights": {
         "ramah": "gold",
-        "libatkan": "blue",
+        "Libatkan": "blue",
         "jarak": "gold",
         "pandang": "gold",
         "rekan": "blue",
-        "prioritaskan": "red"
+        "Prioritaskan": "red"
       }
     },
     {
@@ -148,7 +155,8 @@
       "camera": "zoom_in",
       "footnote": "Standar Layanan Skechers Concept Store",
       "badge": "MAGIC WITH A SMILE",
-      "vo_text": "Meski toko ramai, tetap jalankan MAGIC: Meet and Greet dengan senyum, Ask untuk koneksi, Get Customer sesuai kebutuhan, Inform teknologi kenyamanan Skechers, dan Close dengan terima kasih tulus.",
+      "vo_text": "Meski toko ramai, tetap jalankan MAGIC. Meet and Greet dengan senyum tulus. Ask untuk membangun koneksi. Get Customer, pahami dan penuhi kebutuhannya. Inform teknologi kenyamanan Skechers. Dan Close dengan terima kasih yang hangat.",
+      "tts_text": "Meski toko ramai, tetap jalankan Mejik. Mit en Grit, dengan senyum tulus. Ask, untuk membangun koneksi. Get Kastemer, pahami dan penuhi kebutuhannya. Inform, teknologi kenyamanan Skecers. Dan Klous, dengan terima kasih yang hangat.",
       "highlights": {
         "MAGIC": "gold",
         "Meet": "blue",
@@ -170,11 +178,12 @@
       "footnote": "Skechers Store Operations • Training Internal",
       "meta": {
         "tag": "PESAN PENUTUP",
-        "quote": "Bahasa ramah, jangan pergi terlalu lama, dan manfaatkan tim.\nTetap sigap dan peka untuk setiap customer.",
+        "quote": "Bahasa ramah, jangan pergi terlalu lama, dan libatkan tim.\nTetap sigap dan peka untuk setiap customer.",
         "author": "— Billy, Skechers",
         "credit": "Handling Multiple Customers (HMC)"
       },
-      "vo_text": "Pegang tiga kunci ini: bahasa ramah, jangan pergi kelamaan, dan manfaatkan tim. Tetap sigap dan peka untuk setiap customer. Gue Billy, terima kasih udah nonton!",
+      "vo_text": "Ingat tiga kunci ini. Gunakan bahasa yang ramah, jangan pergi terlalu lama, dan selalu libatkan tim. Tetap sigap dan peka untuk setiap customer. Saya Billy, terima kasih sudah menyimak, dan semangat praktik di toko!",
+      "tts_text": "Ingat tiga kunci ini. Gunakan bahasa yang ramah, jangan pergi terlalu lama... dan selalu libatkan tim. Tetap sigap dan peka untuk setiap kastemer. Saya Billy. Terima kasih sudah menyimak, dan semangat praktik di toko!",
       "highlights": {
         "ramah": "gold",
         "tim": "blue",

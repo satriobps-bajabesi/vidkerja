@@ -1,0 +1,62 @@
+name: Render HMC Skechers Video (16:9 + Auto TTS)
+
+on:
+  workflow_dispatch:
+    inputs:
+      fps:
+        description: "Frame rate (FPS)"
+        required: false
+        default: "24"
+      voice:
+        description: "Suara TTS (id-ID-ArdiNeural = pria, id-ID-GadisNeural = wanita)"
+        required: false
+        default: "id-ID-ArdiNeural"
+      rate:
+        description: "Kecepatan bicara (contoh: +0%, +5%, -5%)"
+        required: false
+        default: "+0%"
+  push:
+    paths:
+      - "hmc_skechers_timeline.json"
+      - "hmc_skechers_template.html"
+      - "render_hmc_video.py"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install Playwright, Chromium & edge-tts
+        run: |
+          pip install playwright edge-tts
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Render Video with Auto Voiceover
+        run: |
+          python render_hmc_video.py \
+            --fps "${{ github.event.inputs.fps || '24' }}" \
+            --voice "${{ github.event.inputs.voice || 'id-ID-ArdiNeural' }}" \
+            --rate "${{ github.event.inputs.rate || '+0%' }}" \
+            --output hmc_skechers_16x9.mp4
+
+      - name: Upload MP4 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hmc-skechers-16x9
+          path: hmc_skechers_16x9.mp4
+          retention-days: 14

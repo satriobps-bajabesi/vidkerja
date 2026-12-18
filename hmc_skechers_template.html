@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HMC Skechers — 16:9 Landscape Renderer</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d1117;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+  #stageWrap {
+    width: 100vw;
+    max-width: 1280px;
+    aspect-ratio: 16 / 9;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.65);
+    background: #141923;
+    overflow: hidden;
+  }
+  body.render-mode #stageWrap {
+    width: 1920px;
+    height: 1080px;
+    max-width: none;
+    box-shadow: none;
+  }
+  body.render-mode #controls { display: none !important; }
+  svg#sceneSvg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  #subtitleBar {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    bottom: 4.5%;
+    padding: 14px 28px;
+    border-radius: 14px;
+    background: rgba(10, 14, 22, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    text-align: center;
+    font-size: clamp(14px, 1.85vw, 30px);
+    font-weight: 600;
+    line-height: 1.35;
+    color: #f8fafc;
+    letter-spacing: 0.2px;
+    pointer-events: none;
+  }
+  body.render-mode #subtitleBar {
+    font-size: 32px;
+    padding: 18px 36px;
+  }
+  #fadeEl {
+    position: absolute;
+    inset: 0;
+    background: #090d14;
+    opacity: 0;
+    pointer-events: none;
+  }
+  #controls {
+    margin-top: 12px;
+    width: 100%;
+    max-width: 1280px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px;
+    background: #161b26;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+  #controls button {
+    background: #0077cc;
+    color: #fff;
+    border: none;
+    padding: 7px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  #controls input[type=range] { flex: 1; }
+</style>
+</head>
+<body>
+<div id="stageWrap">
+  <svg id="sceneSvg" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bgWall" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1b2230"/>
+        <stop offset="100%" stop-color="#252f42"/>
+      </linearGradient>
+      <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#3c4454"/>
+        <stop offset="100%" stop-color="#232a36"/>
+      </linearGradient>
+      <linearGradient id="shelfGlow" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e8f4ff" stop-opacity="0.95"/>
+        <stop offset="100%" stop-color="#b8dcff" stop-opacity="0.35"/>
+      </linearGradient>
+      <linearGradient id="accentBlue" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0088ee"/>
+        <stop offset="100%" stop-color="#0055aa"/>
+      </linearGradient>
+    </defs>
+    <g id="camLayer">
+      <g id="storeBg"></g>
+      <g id="actorsLayer"></g>
+    </g>
+    <g id="uiOverlay"></g>
+  </svg>
+  <div id="subtitleBar"></div>
+  <div id="fadeEl"></div>
+</div>
+
+<div id="controls">
+  <button id="playBtn">Play</button>
+  <input id="scrub" type="range" min="0" max="196000" value="0" step="33" />
+  <span id="timeLabel">0:00 / 3:16</span>
+</div>
+
+<script>
+let TIMELINE = null;
+let isPlaying = false;
+let currentMs = 0;
+let rafId = null;
+let lastTs = 0;
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"]/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"
+  }[c]));
+}
+
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+function drawStoreBackground() {
+  let s = '';
+  // Ceiling & wall
+  s += `<rect x="0" y="0" width="1920" height="740" fill="url(#bgWall)"/>`;
+  // Track lights
+  s += `<rect x="80" y="34" width="1760" height="10" fill="#0f141e"/>`;
+  [260, 580, 960, 1340, 1660].forEach(lx => {
+    s += `<rect x="${lx-18}" y="44" width="36" height="22" rx="4" fill="#10151f"/>`;
+    s += `<polygon points="${lx-16},66 ${lx+16},66 ${lx+150},740 ${lx-150},740" fill="#fffbe6" opacity="0.045"/>`;
+  });
+  // Left wall: WALK / RUN shoe display
+  s += `<rect x="70" y="150" width="470" height="530" rx="10" fill="#141923" stroke="#364259" stroke-width="3"/>`;
+  s += `<text x="95" y="195" fill="#7dd3fc" font-size="24" font-weight="800" letter-spacing="2">GO WALK  •  GO RUN</text>`;
+  for (let row = 0; row < 4; row++) {
+    const sy = 230 + row * 108;
+    s += `<rect x="92" y="${sy}" width="426" height="10" rx="3" fill="url(#shelfGlow)"/>`;
+    for (let col = 0; col < 5; col++) {
+      const sx = 112 + col * 80;
+      const shoeCol = ["#f1f5f9","#38bdf8","#fb7185","#94a3b8","#0f172a"][(row+col)%5];
+      s += `<path d="M${sx},${sy-10} h54 q8,0 10,-8 l-12,-14 q-8,-6 -18,-2 l-22,10 q-10,4 -12,14 z" fill="${shoeCol}"/>`;
+      s += `<rect x="${sx}" y="${sy-10}" width="64" height="6" rx="2" fill="#ffffff" opacity="0.85"/>`;
+    }
+  }
+  // Center back: Skechers concept header + TV monitor + Kids glow
+  s += `<rect x="610" y="120" width="700" height="100" rx="12" fill="url(#accentBlue)"/>`;
+  s += `<text x="960" y="182" text-anchor="middle" fill="#ffffff" font-size="44" font-weight="900" letter-spacing="4">SKECHERS</text>`;
+  s += `<rect x="640" y="250" width="300" height="170" rx="8" fill="#0b1018" stroke="#475569" stroke-width="4"/>`;
+  s += `<rect x="652" y="262" width="276" height="146" fill="#0ea5e9" opacity="0.28"/>`;
+  s += `<text x="790" y="342" text-anchor="middle" fill="#e0f2fe" font-size="22" font-weight="700">COMFORT TECH</text>`;
+  s += `<rect x="990" y="250" width="280" height="170" rx="8" fill="#182235" stroke="#334155" stroke-width="3"/>`;
+  s += `<text x="1130" y="315" text-anchor="middle" fill="#4ade80" font-size="30" font-weight="900">KIDS</text>`;
+  s += `<text x="1130" y="352" text-anchor="middle" fill="#cbd5e1" font-size="16">LIGHT-UP • SLIP-INS</text>`;
+  // Right wall: SOCKS & Apparel slatwall
+  s += `<rect x="1380" y="150" width="470" height="530" rx="10" fill="#141923" stroke="#364259" stroke-width="3"/>`;
+  s += `<text x="1410" y="195" fill="#7dd3fc" font-size="24" font-weight="800" letter-spacing="2">SOCKS  •  APPAREL</text>`;
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 6; c++) {
+      const px = 1412 + c * 70;
+      const py = 230 + r * 140;
+      const pc = ["#f8fafc","#334155","#60a5fa","#f472b6","#94a3b8","#22c55e"][(r*2+c)%6];
+      s += `<rect x="${px}" y="${py}" width="42" height="92" rx="6" fill="${pc}" opacity="0.9"/>`;
+      s += `<rect x="${px+10}" y="${py-8}" width="22" height="10" rx="2" fill="#e2e8f0"/>`;
+    }
+  }
+  // Store floor
+  s += `<rect x="0" y="740" width="1920" height="340" fill="url(#floorGrad)"/>`;
+  for (let i = 0; i <= 10; i++) {
+    const x1 = i * 192;
+    const x2 = 960 + (x1 - 960) * 1.45;
+    s += `<line x1="${x1}" y1="740" x2="${x2}" y2="1080" stroke="#1e2430" stroke-width="2" opacity="0.5"/>`;
+  }
+  // Cashier counter foreground right corner accent
+  s += `<rect x="1500" y="700" width="380" height="110" rx="8" fill="#11161f" stroke="#334155" stroke-width="3"/>`;
+  s += `<rect x="1630" y="620" width="120" height="80" rx="6" fill="#0f172a" stroke="#64748b" stroke-width="3"/>`;
+  return s;
+}
+
+function drawBilly(cfg, ms) {
+  const talk = Math.sin(ms / 95) * 0.5 + 0.5;
+  const mouthH = cfg.expr === "neutral" ? 4 : 6 + talk * 11;
+  const armWave = cfg.pose === "wave" ? Math.sin(ms / 160) * 20 : 0;
+  let rightArm = '';
+  if (cfg.pose === "hold_box") {
+    rightArm = `<g transform="translate(86, 175)">
+      <path d="M0,0 L48,-35" stroke="#1e293b" stroke-width="34" stroke-linecap="round"/>
+      <rect x="24" y="-76" width="88" height="58" rx="6" fill="#0066b2" stroke="#93c5fd" stroke-width="2"/>
+      <text x="68" y="-42" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">SKECHERS</text>
+    </g>`;
+  } else if (cfg.pose === "point") {
+    rightArm = `<path d="M84,165 L155,110" stroke="#1e293b" stroke-width="32" stroke-linecap="round"/>
+                <circle cx="162" cy="104" r="14" fill="#d9a077"/>`;
+  } else if (cfg.pose === "wave" || cfg.pose === "greet") {
+    rightArm = `<g transform="rotate(${armWave}, 86, 160)">
+      <path d="M84,165 L138,75" stroke="#1e293b" stroke-width="32" stroke-linecap="round"/>
+      <circle cx="142" cy="66" r="15" fill="#d9a077"/>
+    </g>`;
+  } else {
+    rightArm = `<path d="M84,165 L125,215" stroke="#1e293b" stroke-width="32" stroke-linecap="round"/>
+                <circle cx="130" cy="222" r="13" fill="#d9a077"/>`;
+  }
+
+  return `<g id="billyRig" transform="translate(${cfg.x}, ${cfg.y}) scale(${cfg.scale})">
+    <ellipse cx="0" cy="410" rx="115" ry="18" fill="#000" opacity="0.32"/>
+    <!-- Legs -->
+    <rect x="-56" y="295" width="44" height="110" rx="12" fill="#0f172a"/>
+    <rect x="12" y="295" width="44" height="110" rx="12" fill="#0f172a"/>
+    <!-- Shoes -->
+    <path d="M-66,400 h62 q8,0 10,12 h-78 q0,-12 6,-12 z" fill="#e2e8f0"/>
+    <path d="M6,400 h62 q8,0 10,12 h-78 q0,-12 6,-12 z" fill="#e2e8f0"/>
+    <!-- Left Arm -->
+    <path d="M-84,165 L-116,255" stroke="#1e293b" stroke-width="32" stroke-linecap="round"/>
+    <circle cx="-118" cy="264" r="13" fill="#d9a077"/>
+    <!-- Torso (heavier-set black tee) -->
+    <path d="M-98,132 Q-98,108 0,108 Q98,108 98,132 L112,300 Q0,322 -112,300 Z" fill="#1e2430" stroke="#334155" stroke-width="2"/>
+    <!-- Name tag -->
+    <rect x="-64" y="164" width="46" height="22" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
+    <text x="-41" y="179" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="800">BILLY</text>
+    ${rightArm}
+    <!-- Neck & Head -->
+    <rect x="-24" y="84" width="48" height="32" rx="10" fill="#c98e64"/>
+    <ellipse cx="0" cy="42" rx="64" ry="70" fill="#d9a077"/>
+    <!-- Hair -->
+    <path d="M-66,34 Q-68,-34 0,-36 Q68,-34 66,34 Q54,-8 0,-10 Q-54,-8 -66,34 Z" fill="#111827"/>
+    <!-- Glasses -->
+    <circle cx="-24" cy="36" r="18" fill="none" stroke="#1f2937" stroke-width="5"/>
+    <circle cx="24" cy="36" r="18" fill="none" stroke="#1f2937" stroke-width="5"/>
+    <line x1="-6" y1="36" x2="6" y2="36" stroke="#1f2937" stroke-width="4"/>
+    <circle cx="-24" cy="36" r="4" fill="#0f172a"/>
+    <circle cx="24" cy="36" r="4" fill="#0f172a"/>
+    <!-- Mouth -->
+    <ellipse cx="0" cy="76" rx="14" ry="${mouthH/2}" fill="#7f1d1d"/>
+  </g>`;
+}
+
+function drawCustomer(c, idx, p) {
+  const slide = (1 - Math.min(1, p * 2.2)) * (idx % 2 === 0 ? -90 : 90);
+  const bx = c.x + slide;
+  let g = `<g transform="translate(${bx}, ${c.y}) scale(${c.scale})">`;
+  g += `<ellipse cx="0" cy="320" rx="70" ry="12" fill="#000" opacity="0.28"/>`;
+  if (c.type === "group") {
+    [-42, 42].forEach((ox, i) => {
+      const col = i === 0 ? "#3a86ff" : "#fb7185";
+      g += `<g transform="translate(${ox}, ${i*8})">
+        <rect x="-26" y="120" width="52" height="190" rx="14" fill="${col}"/>
+        <circle cx="0" cy="74" r="34" fill="#e5b18c"/>
+        <path d="M-34,70 Q0,22 34,70 Z" fill="#1e293b"/>
+      </g>`;
+    });
+  } else {
+    g += `<rect x="-36" y="120" width="72" height="195" rx="18" fill="${c.color}"/>
+          <circle cx="0" cy="72" r="38" fill="#e5b18c"/>
+          <path d="M-38,68 Q0,18 38,68 Z" fill="#1e293b"/>`;
+  }
+  if (c.label) {
+    g += `<rect x="-82" y="-12" width="164" height="36" rx="18" fill="#0f172a" opacity="0.9"/>
+          <text x="0" y="12" text-anchor="middle" fill="#e0f2fe" font-size="18" font-weight="700">${esc(c.label)}</text>`;
+  }
+  g += `</g>`;
+  return g;
+}
+
+function drawUI(sc, p) {
+  let u = '';
+  // Top header badge + title
+  u += `<g transform="translate(70, 48)">
+    <rect x="0" y="0" width="170" height="38" rx="19" fill="#0088ee"/>
+    <text x="85" y="26" text-anchor="middle" fill="#fff" font-size="18" font-weight="800" letter-spacing="1.5">${esc(sc.badge)}</text>
+    <text x="0" y="88" fill="#ffffff" font-size="48" font-weight="900">${esc(sc.title)}</text>
+    <text x="0" y="126" fill="#93c5fd" font-size="24" font-weight="600">${esc(sc.subtitle)}</text>
+  </g>`;
+
+  // Scene-specific panels
+  if (sc.callout) {
+    u += `<g transform="translate(960, 210)">
+      <rect x="0" y="0" width="840" height="92" rx="16" fill="#0f172a" fill-opacity="0.9" stroke="#38bdf8" stroke-width="2"/>
+      <text x="420" y="55" text-anchor="middle" fill="#e0f2fe" font-size="28" font-weight="700">${esc(sc.callout)}</text>
+    </g>`;
+  }
+  if (sc.cards) {
+    sc.cards.forEach((cd, i) => {
+      const cy = 220 + i * 115;
+      u += `<g transform="translate(760, ${cy})">
+        <rect x="0" y="0" width="980" height="92" rx="14" fill="#0f172a" fill-opacity="0.88" stroke="#38bdf8" stroke-width="2"/>
+        <text x="30" y="42" fill="#38bdf8" font-size="26" font-weight="800">${esc(cd.title)}</text>
+        <text x="30" y="74" fill="#f1f5f9" font-size="21">${esc(cd.desc)}</text>
+      </g>`;
+    });
+  }
+  if (sc.steps) {
+    const activeIdx = Math.min(2, Math.floor(p * 3));
+    sc.steps.forEach((st, i) => {
+      const sx = 120 + i * 570;
+      const isAct = i === activeIdx;
+      u += `<g transform="translate(${sx}, 215)">
+        <rect x="0" y="0" width="540" height="128" rx="16" fill="${isAct ? '#0055aa' : '#0f172a'}" fill-opacity="0.92" stroke="${isAct ? '#7dd3fc' : '#334155'}" stroke-width="3"/>
+        <circle cx="54" cy="64" r="30" fill="${isAct ? '#38bdf8' : '#1e293b'}"/>
+        <text x="54" y="74" text-anchor="middle" fill="#fff" font-size="30" font-weight="900">${esc(st.num)}</text>
+        <text x="104" y="48" fill="#7dd3fc" font-size="24" font-weight="900">${esc(st.name)}</text>
+        <text x="104" y="84" fill="#f8fafc" font-size="18">${esc(st.desc)}</text>
+      </g>`;
+    });
+  }
+  if (sc.cues) {
+    const act = Math.floor(p * sc.cues.length);
+    sc.cues.forEach((q, i) => {
+      const cy = 220 + i * 102;
+      const on = i <= act;
+      u += `<g transform="translate(680, ${cy})">
+        <rect x="0" y="0" width="1100" height="82" rx="14" fill="${on ? '#0c4a6e' : '#0f172a'}" fill-opacity="0.9" stroke="${on ? '#38bdf8' : '#334155'}" stroke-width="2"/>
+        <text x="32" y="50" fill="${on ? '#fff' : '#94a3b8'}" font-size="26" font-weight="700">✓  ${esc(q)}</text>
+      </g>`;
+    });
+  }
+  if (sc.strategies) {
+    const act = Math.floor(p * sc.strategies.length);
+    sc.strategies.forEach((q, i) => {
+      const cy = 220 + i * 102;
+      const on = i <= act;
+      u += `<g transform="translate(660, ${cy})">
+        <rect x="0" y="0" width="760" height="82" rx="14" fill="${on ? '#065f46' : '#0f172a'}" fill-opacity="0.9" stroke="${on ? '#34d399' : '#334155'}" stroke-width="2"/>
+        <text x="32" y="50" fill="${on ? '#fff' : '#94a3b8'}" font-size="24" font-weight="700">${esc(q)}</text>
+      </g>`;
+    });
+  }
+  if (sc.magic) {
+    const act = Math.floor(p * sc.magic.length);
+    sc.magic.forEach((m, i) => {
+      const cy = 205 + i * 112;
+      const on = i === act;
+      u += `<g transform="translate(740, ${cy})">
+        <rect x="0" y="0" width="1020" height="94" rx="14" fill="${on ? '#0066b2' : '#0f172a'}" fill-opacity="0.92" stroke="${on ? '#7dd3fc' : '#334155'}" stroke-width="3"/>
+        <text x="48" y="64" text-anchor="middle" fill="#38bdf8" font-size="48" font-weight="900">${esc(m.l)}</text>
+        <text x="104" y="42" fill="#fff" font-size="26" font-weight="800">${esc(m.t)}</text>
+        <text x="104" y="74" fill="#cbd5e1" font-size="21">${esc(m.d)}</text>
+      </g>`;
+    });
+  }
+  if (sc.tips) {
+    sc.tips.forEach((t, i) => {
+      const cy = 260 + i * 118;
+      u += `<g transform="translate(940, ${cy})">
+        <rect x="0" y="0" width="860" height="94" rx="16" fill="#0f172a" fill-opacity="0.92" stroke="#38bdf8" stroke-width="2"/>
+        <text x="36" y="56" fill="#f8fafc" font-size="28" font-weight="800">★  ${esc(t)}</text>
+      </g>`;
+    });
+  }
+  return u;
+}
+
+function renderAtTime(ms) {
+  if (!TIMELINE) return;
+  ms = clamp(ms, 0, TIMELINE.meta.total_ms);
+  currentMs = ms;
+
+  const sc = TIMELINE.scenes.find(s => ms >= s.start_ms && ms < s.end_ms) || TIMELINE.scenes[TIMELINE.scenes.length - 1];
+  const p = clamp((ms - sc.start_ms) / Math.max(1, sc.end_ms - sc.start_ms), 0, 1);
+
+  const cam = sc.camera || { x: 0, y: 0, zoom: 1 };
+  document.getElementById("camLayer").setAttribute(
+    "transform",
+    `translate(${960 + cam.x}, ${540 + cam.y}) scale(${cam.zoom}) translate(-960, -540)`
+  );
+
+  let actors = '';
+  if (sc.customers) {
+    sc.customers.forEach((c, i) => actors += drawCustomer(c, i, p));
+  }
+  actors += drawBilly(sc.billy, ms);
+  document.getElementById("actorsLayer").innerHTML = actors;
+  document.getElementById("uiOverlay").innerHTML = drawUI(sc, p);
+
+  // Subtitle
+  const sub = TIMELINE.subtitles.find(l => ms >= l.start_ms && ms < l.end_ms);
+  document.getElementById("subtitleBar").textContent = sub ? sub.text : "";
+
+  // Smooth fade on scene boundaries
+  let fade = 0;
+  if (p < 0.06) fade = 1 - p / 0.06;
+  else if (p > 0.94) fade = (p - 0.94) / 0.06;
+  document.getElementById("fadeEl").style.opacity = clamp(fade * 0.75, 0, 1);
+
+  // Update preview UI
+  const sec = Math.floor(ms / 1000);
+  const tot = Math.floor(TIMELINE.meta.total_ms / 1000);
+  document.getElementById("timeLabel").textContent =
+    `${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')} / ${Math.floor(tot/60)}:${String(tot%60).padStart(2,'0')}`;
+  document.getElementById("scrub").value = ms;
+}
+
+window.initTimeline = function(data) {
+  TIMELINE = data;
+  document.getElementById("storeBg").innerHTML = drawStoreBackground();
+  renderAtTime(0);
+};
+window.renderAtTime = renderAtTime;
+
+function tick(ts) {
+  if (!isPlaying) return;
+  if (!lastTs) lastTs = ts;
+  currentMs += (ts - lastTs);
+  lastTs = ts;
+  if (currentMs >= TIMELINE.meta.total_ms) { currentMs = 0; isPlaying = false; document.getElementById("playBtn").textContent = "Play"; }
+  renderAtTime(currentMs);
+  rafId = requestAnimationFrame(tick);
+}
+
+document.getElementById("playBtn").addEventListener("click", () => {
+  if (!TIMELINE) return;
+  isPlaying = !isPlaying;
+  document.getElementById("playBtn").textContent = isPlaying ? "Pause" : "Play";
+  if (isPlaying) { lastTs = 0; rafId = requestAnimationFrame(tick); }
+  else if (rafId) cancelAnimationFrame(rafId);
+});
+document.getElementById("scrub").addEventListener("input", e => {
+  renderAtTime(Number(e.target.value));
+});
+
+// Auto-load JSON if served over local HTTP server
+fetch("hmc_skechers_timeline.json")
+  .then(r => r.json())
+  .then(d => window.initTimeline(d))
+  .catch(() => {});
+</script>
+</body>
+</html>

@@ -2,448 +2,642 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>HMC Skechers — 16:9 Landscape Renderer</title>
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>HMC &amp; MAGIC Skechers — Billy</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: #0d1117;
-    color: #fff;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #0c1220;
+    font-family: "Liberation Sans", "DejaVu Sans", -apple-system, Arial, sans-serif;
+  }
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #0c1220;
+  }
+  svg#sceneSvg {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    display: block;
+  }
+  #subtitleLayer {
+    position: absolute;
+    top: 155px;
+    left: 68px;
+    right: 68px;
+    text-align: center;
+    pointer-events: none;
+    z-index: 20;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 100vh;
-    overflow: hidden;
+    min-height: 190px;
   }
-  #stageWrap {
-    width: 100vw;
-    max-width: 1280px;
-    aspect-ratio: 16 / 9;
-    position: relative;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.65);
-    background: #141923;
-    overflow: hidden;
+  #subtitleBox {
+    max-width: 930px;
+    padding: 20px 30px;
+    border-radius: 24px;
+    background: rgba(11, 16, 28, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    opacity: 0;
   }
-  body.render-mode #stageWrap {
-    width: 1920px;
-    height: 1080px;
-    max-width: none;
-    box-shadow: none;
-  }
-  body.render-mode #controls { display: none !important; }
-  svg#sceneSvg {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-  #subtitleBar {
-    position: absolute;
-    left: 6%;
-    right: 6%;
-    bottom: 4.5%;
-    padding: 14px 28px;
-    border-radius: 14px;
-    background: rgba(10, 14, 22, 0.86);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    text-align: center;
-    font-size: clamp(14px, 1.85vw, 30px);
-    font-weight: 600;
+  #subtitleText {
+    font-size: 46px;
     line-height: 1.35;
-    color: #f8fafc;
-    letter-spacing: 0.2px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: #f4efe6;
+    text-shadow: 0 3px 14px rgba(0, 0, 0, 0.75);
+  }
+  .w {
+    display: inline-block;
+    margin: 0 6px;
+    opacity: 0.40;
+    color: #f2ece2;
+    transform: translateY(0px) scale(1);
+    transition: opacity 0.08s linear;
+  }
+  .w.spoken { opacity: 1; }
+  .w.active { opacity: 1; transform: translateY(-2px) scale(1.05); }
+  .w.hl-gold.spoken, .w.hl-gold.active {
+    color: #f7c259;
+    text-shadow: 0 0 18px rgba(245, 180, 65, 0.50), 0 3px 12px rgba(0, 0, 0, 0.85);
+  }
+  .w.hl-blue.spoken, .w.hl-blue.active {
+    color: #56c2ff;
+    text-shadow: 0 0 18px rgba(56, 189, 248, 0.50), 0 3px 12px rgba(0, 0, 0, 0.85);
+  }
+  .w.hl-red.spoken, .w.hl-red.active {
+    color: #ff6e61;
+    text-shadow: 0 0 18px rgba(255, 92, 78, 0.50), 0 3px 12px rgba(0, 0, 0, 0.85);
+  }
+  #footnote {
+    position: absolute;
+    bottom: 138px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 24px;
+    letter-spacing: 0.6px;
+    color: rgba(240, 234, 224, 0.56);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.78);
+    z-index: 20;
     pointer-events: none;
   }
-  body.render-mode #subtitleBar {
-    font-size: 32px;
-    padding: 18px 36px;
-  }
-  #fadeEl {
+  #vignette {
     position: absolute;
     inset: 0;
-    background: #090d14;
+    pointer-events: none;
+    z-index: 15;
+    background: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 52%, rgba(6,9,18,0.58) 100%);
+  }
+  #filmGrain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 16;
+    opacity: 0.035;
+    background-image: repeating-radial-gradient(circle at 20% 30%, #fff 0, #fff 1px, transparent 1px, transparent 4px);
+  }
+  #fadeOverlay {
+    position: absolute;
+    inset: 0;
+    background: #0a0f1c;
     opacity: 0;
     pointer-events: none;
+    z-index: 30;
   }
-  #controls {
-    margin-top: 12px;
-    width: 100%;
-    max-width: 1280px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 14px;
-    background: #161b26;
-    border-radius: 10px;
-    font-size: 13px;
-  }
-  #controls button {
-    background: #0077cc;
-    color: #fff;
-    border: none;
-    padding: 7px 16px;
-    border-radius: 6px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  #controls input[type=range] { flex: 1; }
 </style>
 </head>
 <body>
-<div id="stageWrap">
-  <svg id="sceneSvg" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+<div id="stage">
+  <svg id="sceneSvg" viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="bgWall" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#1b2230"/>
-        <stop offset="100%" stop-color="#252f42"/>
-      </linearGradient>
-      <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#3c4454"/>
-        <stop offset="100%" stop-color="#232a36"/>
-      </linearGradient>
-      <linearGradient id="shelfGlow" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#e8f4ff" stop-opacity="0.95"/>
-        <stop offset="100%" stop-color="#b8dcff" stop-opacity="0.35"/>
-      </linearGradient>
-      <linearGradient id="accentBlue" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#0088ee"/>
-        <stop offset="100%" stop-color="#0055aa"/>
-      </linearGradient>
-    </defs>
-    <g id="camLayer">
-      <g id="storeBg"></g>
-      <g id="actorsLayer"></g>
-    </g>
-    <g id="uiOverlay"></g>
-  </svg>
-  <div id="subtitleBar"></div>
-  <div id="fadeEl"></div>
-</div>
+      <clipPath id="counterClip">
+        <rect x="0" y="0" width="1080" height="1290" />
+      </clipPath>
 
-<div id="controls">
-  <button id="playBtn">Play</button>
-  <input id="scrub" type="range" min="0" max="196000" value="0" step="33" />
-  <span id="timeLabel">0:00 / 3:16</span>
+      <linearGradient id="wallNight" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#10182b"/>
+        <stop offset="60%" stop-color="#1a253d"/>
+        <stop offset="100%" stop-color="#0f1524"/>
+      </linearGradient>
+      <linearGradient id="wallWarm" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#221e33"/>
+        <stop offset="55%" stop-color="#332c45"/>
+        <stop offset="100%" stop-color="#1a1726"/>
+      </linearGradient>
+      <linearGradient id="wallEvening" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#162238"/>
+        <stop offset="55%" stop-color="#243a5e"/>
+        <stop offset="100%" stop-color="#121c2e"/>
+      </linearGradient>
+      <linearGradient id="wallDusk" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1f172b"/>
+        <stop offset="60%" stop-color="#36223a"/>
+        <stop offset="100%" stop-color="#16111f"/>
+      </linearGradient>
+
+      <radialGradient id="spotGlow" cx="50%" cy="48%" r="52%">
+        <stop offset="0%" stop-color="#ffdfa0" stop-opacity="0.46"/>
+        <stop offset="48%" stop-color="#f2a65a" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#f2a65a" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="lampCone" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffe4a8" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#f5b055" stop-opacity="0.02"/>
+      </linearGradient>
+      <linearGradient id="counterGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#2c3547"/>
+        <stop offset="12%" stop-color="#1f2634"/>
+        <stop offset="100%" stop-color="#0f141e"/>
+      </linearGradient>
+
+      <linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ecc09e"/>
+        <stop offset="68%" stop-color="#dfa982"/>
+        <stop offset="100%" stop-color="#c48a62"/>
+      </linearGradient>
+      <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#29242e"/>
+        <stop offset="55%" stop-color="#19161d"/>
+        <stop offset="100%" stop-color="#0e0c12"/>
+      </linearGradient>
+      <linearGradient id="teeGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#2b313d"/>
+        <stop offset="60%" stop-color="#1c2029"/>
+        <stop offset="100%" stop-color="#12151c"/>
+      </linearGradient>
+      <linearGradient id="boxGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0d74c7"/>
+        <stop offset="100%" stop-color="#074480"/>
+      </linearGradient>
+
+      <linearGradient id="outroCardGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1b2338" stop-opacity="0.95"/>
+        <stop offset="100%" stop-color="#0f1421" stop-opacity="0.97"/>
+      </linearGradient>
+      <linearGradient id="goldBorderGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#f7cc70"/>
+        <stop offset="50%" stop-color="#4fb9ff"/>
+        <stop offset="100%" stop-color="#f7c259"/>
+      </linearGradient>
+
+      <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="8" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+
+    <g id="cameraGroup"></g>
+    <g id="overlaySvgGroup"></g>
+  </svg>
+
+  <div id="vignette"></div>
+  <div id="filmGrain"></div>
+  <div id="subtitleLayer">
+    <div id="subtitleBox"><div id="subtitleText"></div></div>
+  </div>
+  <div id="footnote"></div>
+  <div id="fadeOverlay"></div>
 </div>
 
 <script>
-let TIMELINE = null;
-let isPlaying = false;
-let currentMs = 0;
-let rafId = null;
-let lastTs = 0;
+(function() {
+  const W = 1080, H = 1920;
+  let TL = null;
+  let lastLineKey = "";
 
-function esc(s) {
-  return String(s || "").replace(/[&<>"]/g, c => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"
-  }[c]));
-}
+  const svgCam = document.getElementById("cameraGroup");
+  const svgOverlay = document.getElementById("overlaySvgGroup");
+  const subBox = document.getElementById("subtitleBox");
+  const subText = document.getElementById("subtitleText");
+  const footEl = document.getElementById("footnote");
+  const fadeEl = document.getElementById("fadeOverlay");
 
-function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * clamp(t, 0, 1);
+  const easeOut = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+  const easeInOut = t => {
+    const x = clamp(t, 0, 1);
+    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  };
+  const esc = s => String(s || "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-function drawStoreBackground() {
-  let s = '';
-  // Ceiling & wall
-  s += `<rect x="0" y="0" width="1920" height="740" fill="url(#bgWall)"/>`;
-  // Track lights
-  s += `<rect x="80" y="34" width="1760" height="10" fill="#0f141e"/>`;
-  [260, 580, 960, 1340, 1660].forEach(lx => {
-    s += `<rect x="${lx-18}" y="44" width="36" height="22" rx="4" fill="#10151f"/>`;
-    s += `<polygon points="${lx-16},66 ${lx+16},66 ${lx+150},740 ${lx-150},740" fill="#fffbe6" opacity="0.045"/>`;
-  });
-  // Left wall: WALK / RUN shoe display
-  s += `<rect x="70" y="150" width="470" height="530" rx="10" fill="#141923" stroke="#364259" stroke-width="3"/>`;
-  s += `<text x="95" y="195" fill="#7dd3fc" font-size="24" font-weight="800" letter-spacing="2">GO WALK  •  GO RUN</text>`;
-  for (let row = 0; row < 4; row++) {
-    const sy = 230 + row * 108;
-    s += `<rect x="92" y="${sy}" width="426" height="10" rx="3" fill="url(#shelfGlow)"/>`;
-    for (let col = 0; col < 5; col++) {
-      const sx = 112 + col * 80;
-      const shoeCol = ["#f1f5f9","#38bdf8","#fb7185","#94a3b8","#0f172a"][(row+col)%5];
-      s += `<path d="M${sx},${sy-10} h54 q8,0 10,-8 l-12,-14 q-8,-6 -18,-2 l-22,10 q-10,4 -12,14 z" fill="${shoeCol}"/>`;
-      s += `<rect x="${sx}" y="${sy-10}" width="64" height="6" rx="2" fill="#ffffff" opacity="0.85"/>`;
+  function wrapLines(text, maxChars) {
+    const out = [];
+    String(text || "").split("\n").forEach(seg => {
+      let cur = "";
+      seg.split(/\s+/).filter(Boolean).forEach(w => {
+        if (!cur) cur = w;
+        else if (cur.length + 1 + w.length <= maxChars) cur += " " + w;
+        else { out.push(cur); cur = w; }
+      });
+      if (cur) out.push(cur);
+    });
+    return out;
+  }
+
+  function findScene(ms) {
+    if (!TL || !TL.scenes.length) return null;
+    for (let i = 0; i < TL.scenes.length; i++) {
+      const s = TL.scenes[i];
+      if (ms >= s.start_ms && ms < s.end_ms) return s;
+    }
+    return TL.scenes[TL.scenes.length - 1];
+  }
+
+  function findActiveLine(ms) {
+    if (!TL || !TL.lines.length) return null;
+    for (let i = 0; i < TL.lines.length; i++) {
+      const l = TL.lines[i];
+      if (ms >= l.start_ms - 60 && ms <= l.end_ms + 280) return l;
+    }
+    return null;
+  }
+
+  function getMouthOpen(line, ms) {
+    if (!line || ms < line.start_ms || ms > line.end_ms) return 0;
+    for (let i = 0; i < line.words.length; i++) {
+      const wd = line.words[i];
+      if (ms >= wd.start_ms && ms <= wd.end_ms) {
+        const p = (ms - wd.start_ms) / Math.max(1, wd.end_ms - wd.start_ms);
+        const syll = 0.55 + 0.45 * Math.abs(Math.sin(p * Math.PI * 2.4));
+        return clamp(syll * Math.sin(p * Math.PI) * 1.15, 0.14, 1.0);
+      }
+    }
+    return 0.06;
+  }
+
+  function getBlink(ms) {
+    const cycle = ms % 3700;
+    return cycle > 3520 ? Math.sin(((cycle - 3520) / 180) * Math.PI) : 0;
+  }
+
+  function drawStoreBackdrop(mood, ms) {
+    const t = ms / 1000;
+    const wallMap = {
+      store_night: "url(#wallNight)",
+      store_warm: "url(#wallWarm)",
+      store_evening: "url(#wallEvening)",
+      store_dusk: "url(#wallDusk)"
+    };
+    const wallFill = wallMap[mood] || wallMap.store_night;
+
+    let motes = "";
+    for (let i = 0; i < 14; i++) {
+      const mx = ((i * 93 + t * (12 + (i % 4) * 5)) % 1120) - 20;
+      const my = 420 + ((i * 127 + Math.sin(t * 0.9 + i) * 28) % 800);
+      motes += `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="${2 + (i % 3) * 1.2}" fill="#ffe2a8" opacity="${(0.14 + (i % 3) * 0.08).toFixed(2)}"/>`;
+    }
+
+    let leftRack = `<g transform="translate(46, 565)" opacity="0.88">
+      <rect x="0" y="0" width="215" height="535" rx="14" fill="#101522" stroke="#2d3b54" stroke-width="3"/>`;
+    [120, 250, 380].forEach((sy, r) => {
+      leftRack += `<rect x="18" y="${sy}" width="179" height="6" rx="3" fill="#68b4ff" opacity="0.55"/>`;
+      [34, 118].forEach((sx, c) => {
+        const col = ["#e2e8f0", "#38bdf8", "#f7c259", "#94a3b8"][(r + c) % 4];
+        leftRack += `<path d="M${sx},${sy-10} h54 q8,0 10,-8 l-12,-14 q-8,-6 -18,-2 l-22,10 q-10,4 -12,14 z" fill="${col}" opacity="0.9"/>`;
+      });
+    });
+    leftRack += `</g>`;
+
+    let rightPanel = `<g transform="translate(820, 565)" opacity="0.86">
+      <rect x="0" y="0" width="215" height="535" rx="14" fill="#101522" stroke="#2d3b54" stroke-width="3"/>`;
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        const px = 28 + c * 58;
+        const py = 58 + r * 145;
+        const pc = ["#cbd5e1", "#334155", "#56c2ff", "#f7c259", "#64748b"][(r * 2 + c) % 5];
+        rightPanel += `<rect x="${px}" y="${py}" width="40" height="92" rx="8" fill="${pc}" opacity="0.72"/>`;
+      }
+    }
+    rightPanel += `</g>`;
+
+    return `
+      <rect width="${W}" height="${H}" fill="${wallFill}"/>
+      <g opacity="0.055">
+        ${[120, 240, 360, 480, 600, 720, 840, 960].map(x =>
+          `<line x1="${x}" y1="0" x2="${x}" y2="1290" stroke="#e5eefc" stroke-width="2"/>`
+        ).join("")}
+      </g>
+      <polygon points="320,0 760,0 920,1290 160,1290" fill="url(#lampCone)" opacity="0.55"/>
+      <circle cx="540" cy="960" r="490" fill="url(#spotGlow)" opacity="0.72"/>
+      <g transform="translate(335, 500)" opacity="0.65">
+        <rect x="0" y="0" width="410" height="86" rx="16" fill="#0d1b33" stroke="#38bdf8" stroke-width="2.5"/>
+        <text x="205" y="56" text-anchor="middle" font-size="38" font-weight="900" fill="#e0f2fe" letter-spacing="8">SKECHERS</text>
+      </g>
+      ${leftRack}
+      ${rightPanel}
+      <g>${motes}</g>
+      <rect x="0" y="1290" width="${W}" height="630" fill="url(#counterGrad)"/>
+      <rect x="0" y="1290" width="${W}" height="8" fill="#4f6482" opacity="0.8"/>
+    `;
+  }
+
+  function drawBilly(opts) {
+    const cx = opts.x || 540;
+    const headY = opts.headY || 935;
+    const scale = opts.scale || 1.0;
+    const mouthOpen = clamp(opts.mouthOpen || 0, 0, 1);
+    const blink = clamp(opts.blink || 0, 0, 1);
+    const breathe = Math.sin((opts.ms || 0) / 880) * 3.5;
+    const eyeScaleY = lerp(1.0, 0.08, blink);
+    const mouthW = lerp(16, 13, mouthOpen);
+    const mouthH = lerp(3, 18, mouthOpen);
+
+    return `
+      <g clip-path="url(#counterClip)">
+        <g transform="translate(${cx}, ${breathe.toFixed(1)}) scale(${scale}) translate(${-cx}, 0)">
+          <path d="M${cx - 86} ${headY - 22} C${cx - 98} ${headY + 45} ${cx - 82} ${headY + 86} ${cx - 56} ${headY + 94} L${cx + 56} ${headY + 94} C${cx + 82} ${headY + 86} ${cx + 98} ${headY + 45} ${cx + 86} ${headY - 22} Z" fill="#131117"/>
+          <path d="M${cx - 196} 1318
+                   C${cx - 196} 1168 ${cx - 166} 1082 ${cx - 64} 1058
+                   L${cx + 64} 1058
+                   C${cx + 166} 1082 ${cx + 196} 1168 ${cx + 196} 1318 Z"
+                fill="url(#teeGrad)" stroke="#3b4454" stroke-width="2.5"/>
+          <path d="M${cx - 48} 1058 Q${cx} 1106 ${cx + 48} 1058" fill="none" stroke="#101319" stroke-width="10"/>
+          <path d="M${cx - 46} 1062 Q${cx} 1108 ${cx + 46} 1062" fill="none" stroke="#475569" stroke-width="2.5"/>
+          <rect x="${cx - 122}" y="1142" width="78" height="34" rx="6" fill="#fef3c7" stroke="#c98a3b" stroke-width="2.5"/>
+          <text x="${cx - 83}" y="1165" text-anchor="middle" font-size="16" font-weight="900" fill="#1e293b" letter-spacing="1.2">BILLY</text>
+          <rect x="${cx - 32}" y="${headY + 54}" width="64" height="78" rx="22" fill="url(#skinGrad)"/>
+          <path d="M${cx - 32} ${headY + 78} Q${cx} ${headY + 108} ${cx + 32} ${headY + 78} L${cx + 32} ${headY + 56} L${cx - 32} ${headY + 56} Z" fill="#b87e58" opacity="0.5"/>
+          <ellipse cx="${cx - 78}" cy="${headY + 10}" rx="15" ry="22" fill="#d59d76"/>
+          <ellipse cx="${cx + 78}" cy="${headY + 10}" rx="15" ry="22" fill="#d59d76"/>
+          <ellipse cx="${cx}" cy="${headY + 4}" rx="78" ry="88" fill="url(#skinGrad)"/>
+          <ellipse cx="${cx - 44}" cy="${headY + 26}" rx="17" ry="9" fill="#d97b77" opacity="0.22"/>
+          <ellipse cx="${cx + 44}" cy="${headY + 26}" rx="17" ry="9" fill="#d97b77" opacity="0.22"/>
+          <path d="M${cx - 50} ${headY - 26} Q${cx - 32} ${headY - 35} ${cx - 14} ${headY - 26}" fill="none" stroke="#1e191e" stroke-width="5" stroke-linecap="round"/>
+          <path d="M${cx + 14} ${headY - 26} Q${cx + 32} ${headY - 35} ${cx + 50} ${headY - 26}" fill="none" stroke="#1e191e" stroke-width="5" stroke-linecap="round"/>
+          <g transform="translate(${cx - 32}, ${headY - 4}) scale(1, ${eyeScaleY.toFixed(3)})">
+            <ellipse cx="0" cy="0" rx="12" ry="10" fill="#fffaf3"/>
+            <circle cx="0" cy="0" r="6.8" fill="#1e1615"/>
+            <circle cx="2.2" cy="-2.4" r="2.2" fill="#fff"/>
+          </g>
+          <g transform="translate(${cx + 32}, ${headY - 4}) scale(1, ${eyeScaleY.toFixed(3)})">
+            <ellipse cx="0" cy="0" rx="12" ry="10" fill="#fffaf3"/>
+            <circle cx="0" cy="0" r="6.8" fill="#1e1615"/>
+            <circle cx="2.2" cy="-2.4" r="2.2" fill="#fff"/>
+          </g>
+          <g fill="none" stroke="#1b1d24" stroke-width="5.5">
+            <circle cx="${cx - 32}" cy="${headY - 4}" r="22"/>
+            <circle cx="${cx + 32}" cy="${headY - 4}" r="22"/>
+            <line x1="${cx - 10}" y1="${headY - 6}" x2="${cx + 10}" y2="${headY - 6}"/>
+            <line x1="${cx - 54}" y1="${headY - 8}" x2="${cx - 75}" y2="${headY - 4}"/>
+            <line x1="${cx + 54}" y1="${headY - 8}" x2="${cx + 75}" y2="${headY - 4}"/>
+          </g>
+          <path d="M${cx - 42} ${headY - 14} L${cx - 28} ${headY - 2}" stroke="#fff" stroke-width="2.5" opacity="0.32" stroke-linecap="round"/>
+          <path d="M${cx + 22} ${headY - 14} L${cx + 36} ${headY - 2}" stroke="#fff" stroke-width="2.5" opacity="0.32" stroke-linecap="round"/>
+          <path d="M${cx} ${headY + 12} Q${cx + 7} ${headY + 26} ${cx - 2} ${headY + 30}" fill="none" stroke="#b87e58" stroke-width="3.2" stroke-linecap="round"/>
+          ${mouthOpen > 0.16
+            ? `<ellipse cx="${cx}" cy="${headY + 52}" rx="${(mouthW * 0.78).toFixed(1)}" ry="${(mouthH * 0.6).toFixed(1)}" fill="#8a3838" stroke="#c06660" stroke-width="2.5"/>`
+            : `<path d="M${cx - 18} ${headY + 49} Q${cx} ${headY + 60} ${cx + 18} ${headY + 49}" fill="none" stroke="#b05a54" stroke-width="4.5" stroke-linecap="round"/>`
+          }
+          <path d="M${cx - 82} ${headY - 14}
+                   C${cx - 90} ${headY - 96} ${cx - 32} ${headY - 118} ${cx + 18} ${headY - 110}
+                   C${cx + 80} ${headY - 102} ${cx + 90} ${headY - 42} ${cx + 78} ${headY - 8}
+                   C${cx + 58} ${headY - 62} ${cx + 20} ${headY - 68} ${cx - 10} ${headY - 56}
+                   C${cx - 38} ${headY - 46} ${cx - 64} ${headY - 48} ${cx - 82} ${headY - 14} Z"
+                fill="url(#hairGrad)"/>
+        </g>
+      </g>
+    `;
+  }
+
+  function drawShoeBox(x, y, glowAmt) {
+    return `
+      <g transform="translate(${x}, ${y})">
+        ${glowAmt > 0 ? `<ellipse cx="0" cy="-24" rx="190" ry="70" fill="#56c2ff" opacity="${(glowAmt * 0.25).toFixed(2)}" filter="url(#softGlow)"/>` : ""}
+        <rect x="-126" y="-42" width="252" height="82" rx="12" fill="url(#boxGrad)" stroke="#7dd3fc" stroke-width="3"/>
+        <rect x="-134" y="-50" width="268" height="24" rx="8" fill="#1385e0" stroke="#93c5fd" stroke-width="2.5"/>
+        <text x="0" y="14" text-anchor="middle" font-size="24" font-weight="900" fill="#f0f9ff" letter-spacing="4">SKECHERS</text>
+      </g>
+    `;
+  }
+
+  function drawCustomerBust(x, y, scale, shirtCol, label) {
+    return `
+      <g transform="translate(${x}, ${y}) scale(${scale})">
+        <path d="M-84 180 C-84 90 -62 42 0 42 C62 42 84 90 84 180 Z" fill="${shirtCol}" stroke="#101828" stroke-width="3"/>
+        <circle cx="0" cy="-12" r="46" fill="#e5b592" stroke="#101828" stroke-width="2.5"/>
+        <path d="M-46 -18 C-48 -68 48 -68 46 -18 C32 -42 -32 -42 -46 -18 Z" fill="#1e2430"/>
+        <circle cx="-15" cy="-10" r="4.5" fill="#1a1514"/>
+        <circle cx="15" cy="-10" r="4.5" fill="#1a1514"/>
+        <path d="M-11 10 Q0 18 11 10" fill="none" stroke="#9f4e48" stroke-width="3.5" stroke-linecap="round"/>
+        ${label ? `<rect x="-78" y="-102" width="156" height="36" rx="18" fill="#0f172a" fill-opacity="0.92" stroke="#56c2ff" stroke-width="2"/>
+          <text x="0" y="-78" text-anchor="middle" font-size="18" font-weight="800" fill="#e0f2fe">${esc(label)}</text>` : ""}
+      </g>
+    `;
+  }
+
+  function drawSpeechBubble(x, y, text, scale) {
+    const s = easeOut(scale);
+    return `
+      <g transform="translate(${x}, ${y}) scale(${s.toFixed(3)})">
+        <rect x="-255" y="-44" width="510" height="84" rx="26" fill="#fff8eb" stroke="#f7c259" stroke-width="4.5" filter="url(#softGlow)"/>
+        <text x="0" y="9" text-anchor="middle" font-size="26" font-weight="800" fill="#1e293b">${esc(text)}</text>
+      </g>
+    `;
+  }
+
+  function drawPillBadge(cx, cy, text, prog) {
+    const p = easeOut(prog);
+    if (p <= 0.01) return "";
+    return `
+      <g transform="translate(${cx}, ${(cy + lerp(24, 0, p)).toFixed(1)})" opacity="${p.toFixed(2)}">
+        <rect x="-340" y="-40" width="680" height="80" rx="40"
+              fill="#0f172a" fill-opacity="0.92" stroke="#f7c259" stroke-width="3.5" filter="url(#softGlow)"/>
+        <text x="0" y="10" text-anchor="middle" font-size="29" font-weight="800" fill="#ffd67c" letter-spacing="2.2">${esc(text)}</text>
+      </g>
+    `;
+  }
+
+  function drawIntroOverlay(meta, p) {
+    const op = p < 0.78 ? easeOut(p / 0.22) : 1 - easeInOut((p - 0.78) / 0.22);
+    return `
+      <g opacity="${clamp(op, 0, 1).toFixed(2)}" transform="translate(0, ${lerp(20, 0, easeOut(p / 0.28)).toFixed(1)})">
+        <rect x="85" y="310" width="910" height="236" rx="30" fill="#0b1120" fill-opacity="0.72" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.4"/>
+        <rect x="340" y="340" width="400" height="54" rx="27" fill="#13223b" stroke="#f7c259" stroke-width="2.5"/>
+        <text x="540" y="376" text-anchor="middle" font-size="24" font-weight="800" fill="#ffd67c" letter-spacing="4">${esc(meta.tag)}</text>
+        <text x="540" y="468" text-anchor="middle" font-size="50" font-weight="900" fill="#f8fafc" letter-spacing="1.2">${esc(meta.title)}</text>
+        <text x="540" y="516" text-anchor="middle" font-size="28" font-weight="700" fill="#7dd3fc">${esc(meta.subtitle)}</text>
+      </g>
+    `;
+  }
+
+  function drawMagicCards(p) {
+    const items = [
+      ["M", "Meet & Greet", "Senyum tulus & antusias"],
+      ["A", "Ask", "Pertanyaan bangun koneksi"],
+      ["G", "Get Customer", "Penuhi kebutuhan & lebih"],
+      ["I", "Inform", "Teknologi kenyamanan Skechers"],
+      ["C", "Close", "Terima kasih tulus & senyum"]
+    ];
+    const act = Math.min(4, Math.floor(p * 5));
+    let out = `<g transform="translate(115, 420)">`;
+    items.forEach((it, i) => {
+      const y = i * 94;
+      const isOn = i === act;
+      out += `<g transform="translate(0, ${y})">
+        <rect x="0" y="0" width="850" height="78" rx="18" fill="${isOn ? '#0c4a6e' : '#0f172a'}" fill-opacity="${isOn ? '0.95' : '0.78'}" stroke="${isOn ? '#f7c259' : '#334155'}" stroke-width="${isOn ? '3' : '2'}"/>
+        <text x="48" y="52" text-anchor="middle" font-size="40" font-weight="900" fill="${isOn ? '#ffd67c' : '#56c2ff'}">${it[0]}</text>
+        <text x="104" y="34" font-size="24" font-weight="800" fill="#f8fafc">${it[1]}</text>
+        <text x="104" y="61" font-size="20" fill="#cbd5e1">${it[2]}</text>
+      </g>`;
+    });
+    out += `</g>`;
+    return out;
+  }
+
+  function drawOutroCard(meta, p) {
+    const op = easeOut(p / 0.24);
+    const parts = String(meta.quote || "").split("\n").filter(Boolean);
+    let y = 785;
+    const quoteSvg = parts.map((seg, idx) => {
+      const lines = wrapLines(seg, 32);
+      const fill = idx === 0 ? "#f8fafc" : "#f7c259";
+      const s = lines.map(l => {
+        const t = `<text x="540" y="${y}" text-anchor="middle" font-size="38" font-weight="700" fill="${fill}">${esc(l)}</text>`;
+        y += 52;
+        return t;
+      }).join("");
+      y += 22;
+      return s;
+    }).join("");
+
+    return `
+      <rect width="${W}" height="${H}" fill="#080c16" opacity="${(0.62 * op).toFixed(2)}"/>
+      <g opacity="${op.toFixed(2)}" transform="translate(0, ${lerp(28, 0, op).toFixed(1)})">
+        <rect x="86" y="590" width="908" height="665" rx="34" fill="url(#outroCardGrad)" stroke="url(#goldBorderGrad)" stroke-width="4.5"/>
+        <rect x="350" y="646" width="380" height="50" rx="25" fill="#17243d" stroke="#f7c259" stroke-width="2"/>
+        <text x="540" y="680" text-anchor="middle" font-size="24" font-weight="800" fill="#ffd67c" letter-spacing="3.5">${esc(meta.tag)}</text>
+        ${quoteSvg}
+        <line x1="390" y1="1095" x2="690" y2="1095" stroke="#56c2ff" stroke-width="2" opacity="0.55"/>
+        <text x="540" y="1148" text-anchor="middle" font-size="28" font-style="italic" fill="#cbd5e1">${esc(meta.author)}</text>
+        <text x="540" y="1198" text-anchor="middle" font-size="26" font-weight="700" fill="#f7c259" letter-spacing="1.5">${esc(meta.credit)}</text>
+      </g>
+    `;
+  }
+
+  function getCameraTransform(camera, p) {
+    let sc = 1.0, tx = 0;
+    if (camera === "zoom_in") sc = lerp(1.0, 1.06, easeInOut(p));
+    else if (camera === "zoom_out") sc = lerp(1.06, 1.0, easeInOut(p));
+    else if (camera === "pan_right") { sc = 1.04; tx = lerp(18, -18, easeInOut(p)); }
+    else if (camera === "pan_left") { sc = 1.04; tx = lerp(-18, 18, easeInOut(p)); }
+    return `translate(${(540 + tx).toFixed(1)}, 960) scale(${sc.toFixed(4)}) translate(-540, -960)`;
+  }
+
+  function renderScene(sc, ms) {
+    if (!sc) return;
+    const dur = Math.max(1, sc.end_ms - sc.start_ms);
+    const p = clamp((ms - sc.start_ms) / dur, 0, 1);
+    const blink = getBlink(ms);
+    const mouthOpen = getMouthOpen(findActiveLine(ms), ms);
+
+    let camContent = drawStoreBackdrop(sc.mood, ms);
+    let overlayContent = "";
+    let fadeOp = 0;
+
+    if (sc.effect === "intro_card") {
+      camContent += drawBilly({ x: 540, headY: 940, mouthOpen, blink, ms }) + drawShoeBox(540, 1320, 0.9);
+      overlayContent = drawIntroOverlay(sc.meta, p);
+    } else if (sc.effect === "overview_split") {
+      camContent += drawCustomerBust(210, 1110, 0.88, "#e67e22", "Cust 1")
+                  + drawCustomerBust(870, 1110, 0.88, "#0ea5e9", "Cust 2")
+                  + drawBilly({ x: 540, headY: 935, mouthOpen, blink, ms })
+                  + drawShoeBox(540, 1320, 0.4);
+      if (p > 0.22) overlayContent = drawPillBadge(540, 565, sc.badge, (p - 0.22) / 0.22);
+    } else if (sc.effect === "identify_groups") {
+      const adv = easeOut(clamp(p / 0.4, 0, 1));
+      camContent += drawCustomerBust(lerp(90, 225, adv), 1115, 0.82, "#3b82f6", "Keluarga")
+                  + drawCustomerBust(lerp(990, 855, adv), 1115, 0.82, "#ec4899", "Sendiri")
+                  + drawBilly({ x: 540, headY: 940, mouthOpen, blink, ms });
+      overlayContent = drawPillBadge(540, 565, "BERSAMA  •  SENDIRI-SENDIRI", p / 0.25);
+    } else if (sc.effect === "step_engage" || sc.effect === "step_disengage" || sc.effect === "step_reengage") {
+      camContent += drawCustomerBust(225, 1110, 0.92, "#f59e0b", "Customer A")
+                  + drawBilly({ x: 615, headY: 935, mouthOpen, blink, ms })
+                  + drawShoeBox(615, 1320, 0.85);
+      overlayContent = drawPillBadge(540, 480, sc.badge, p / 0.2);
+      if (p > 0.26) overlayContent += drawSpeechBubble(540, 620, sc.bubble, (p - 0.26) / 0.22);
+    } else if (sc.effect === "reluctant_tips") {
+      camContent += drawCustomerBust(210, 1115, 0.86, "#ef4444", "Ragu")
+                  + drawCustomerBust(870, 1115, 0.86, "#10b981", "Rekan Tim")
+                  + drawBilly({ x: 540, headY: 935, mouthOpen, blink, ms })
+                  + drawShoeBox(540, 1320, 0.6);
+      overlayContent = drawPillBadge(540, 560, sc.badge, p / 0.22);
+    } else if (sc.effect === "magic_pillars") {
+      camContent += drawBilly({ x: 540, headY: 985, scale: 0.92, mouthOpen, blink, ms });
+      overlayContent = drawMagicCards(p);
+    } else if (sc.effect === "outro_closing") {
+      camContent += drawBilly({ x: 540, headY: 940, mouthOpen: 0, blink, ms }) + drawShoeBox(540, 1320, 0.2);
+      overlayContent = drawOutroCard(sc.meta, p);
+      if (p > 0.88) fadeOp = (p - 0.88) / 0.12;
+    }
+
+    if (p < 0.05) fadeOp = Math.max(fadeOp, (1 - p / 0.05) * 0.65);
+    svgCam.setAttribute("transform", getCameraTransform(sc.camera, p));
+    svgCam.innerHTML = camContent;
+    svgOverlay.innerHTML = overlayContent;
+    fadeEl.style.opacity = clamp(fadeOp, 0, 1).toFixed(2);
+  }
+
+  function updateSubtitle(ms, sc) {
+    footEl.textContent = (sc && sc.footnote) || "";
+    if (!sc || sc.effect === "intro_card" || sc.effect === "outro_closing") {
+      subBox.style.opacity = "0";
+      return;
+    }
+    const line = findActiveLine(ms);
+    if (!line || !line.words.length) { subBox.style.opacity = "0"; return; }
+    const key = `${line.scene_id}:${line.start_ms}:${line.end_ms}`;
+    if (key !== lastLineKey) {
+      lastLineKey = key;
+      subText.innerHTML = line.words.map((wd, idx) => {
+        const cls = wd.highlight === "gold" ? "hl-gold" : (wd.highlight === "blue" ? "hl-blue" : (wd.highlight === "red" ? "hl-red" : ""));
+        return `<span class="w ${cls}" id="wd_${idx}">${esc(wd.text)}</span>`;
+      }).join("");
+    }
+    const fadeIn = clamp((ms - (line.start_ms - 50)) / 120, 0, 1);
+    const fadeOut = ms > line.end_ms ? clamp(1 - (ms - line.end_ms) / 260, 0, 1) : 1;
+    subBox.style.opacity = Math.min(fadeIn, fadeOut).toFixed(2);
+
+    for (let i = 0; i < line.words.length; i++) {
+      const wd = line.words[i];
+      const el = document.getElementById("wd_" + i);
+      if (!el) continue;
+      if (ms >= wd.start_ms && ms <= wd.end_ms) el.classList.add("spoken", "active");
+      else if (ms > wd.end_ms) { el.classList.add("spoken"); el.classList.remove("active"); }
+      else el.classList.remove("spoken", "active");
     }
   }
-  // Center back: Skechers concept header + TV monitor + Kids glow
-  s += `<rect x="610" y="120" width="700" height="100" rx="12" fill="url(#accentBlue)"/>`;
-  s += `<text x="960" y="182" text-anchor="middle" fill="#ffffff" font-size="44" font-weight="900" letter-spacing="4">SKECHERS</text>`;
-  s += `<rect x="640" y="250" width="300" height="170" rx="8" fill="#0b1018" stroke="#475569" stroke-width="4"/>`;
-  s += `<rect x="652" y="262" width="276" height="146" fill="#0ea5e9" opacity="0.28"/>`;
-  s += `<text x="790" y="342" text-anchor="middle" fill="#e0f2fe" font-size="22" font-weight="700">COMFORT TECH</text>`;
-  s += `<rect x="990" y="250" width="280" height="170" rx="8" fill="#182235" stroke="#334155" stroke-width="3"/>`;
-  s += `<text x="1130" y="315" text-anchor="middle" fill="#4ade80" font-size="30" font-weight="900">KIDS</text>`;
-  s += `<text x="1130" y="352" text-anchor="middle" fill="#cbd5e1" font-size="16">LIGHT-UP • SLIP-INS</text>`;
-  // Right wall: SOCKS & Apparel slatwall
-  s += `<rect x="1380" y="150" width="470" height="530" rx="10" fill="#141923" stroke="#364259" stroke-width="3"/>`;
-  s += `<text x="1410" y="195" fill="#7dd3fc" font-size="24" font-weight="800" letter-spacing="2">SOCKS  •  APPAREL</text>`;
-  for (let r = 0; r < 3; r++) {
-    for (let c = 0; c < 6; c++) {
-      const px = 1412 + c * 70;
-      const py = 230 + r * 140;
-      const pc = ["#f8fafc","#334155","#60a5fa","#f472b6","#94a3b8","#22c55e"][(r*2+c)%6];
-      s += `<rect x="${px}" y="${py}" width="42" height="92" rx="6" fill="${pc}" opacity="0.9"/>`;
-      s += `<rect x="${px+10}" y="${py-8}" width="22" height="10" rx="2" fill="#e2e8f0"/>`;
-    }
-  }
-  // Store floor
-  s += `<rect x="0" y="740" width="1920" height="340" fill="url(#floorGrad)"/>`;
-  for (let i = 0; i <= 10; i++) {
-    const x1 = i * 192;
-    const x2 = 960 + (x1 - 960) * 1.45;
-    s += `<line x1="${x1}" y1="740" x2="${x2}" y2="1080" stroke="#1e2430" stroke-width="2" opacity="0.5"/>`;
-  }
-  // Cashier counter foreground right corner accent
-  s += `<rect x="1500" y="700" width="380" height="110" rx="8" fill="#11161f" stroke="#334155" stroke-width="3"/>`;
-  s += `<rect x="1630" y="620" width="120" height="80" rx="6" fill="#0f172a" stroke="#64748b" stroke-width="3"/>`;
-  return s;
-}
 
-function drawBilly(cfg, ms) {
-  const talk = Math.sin(ms / 95) * 0.5 + 0.5;
-  const mouthH = cfg.expr === "neutral" ? 4 : 6 + talk * 11;
-  const armWave = cfg.pose === "wave" ? Math.sin(ms / 160) * 20 : 0;
-  let rightArm = '';
-  if (cfg.pose === "hold_box") {
-    rightArm = `<g transform="translate(86, 175)">
-      <path d="M0,0 L48,-35" stroke="#1e293b" stroke-width="34" stroke-linecap="round"/>
-      <rect x="24" y="-76" width="88" height="58" rx="6" fill="#0066b2" stroke="#93c5fd" stroke-width="2"/>
-      <text x="68" y="-42" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">SKECHERS</text>
-    </g>`;
-  } else if (cfg.pose === "point") {
-    rightArm = `<path d="M84,165 L155,110" stroke="#1e293b" stroke-width="32" stroke-linecap="round"/>
-                <circle cx="162" cy="104" r="14" fill="#d9a077"/>`;
-  } else if (cfg.pose === "wave" || cfg.pose === "greet") {
-    rightArm = `<g transform="rotate(${armWave}, 86, 160)">
-      <path d="M84,165 L138,75" stroke="#1e293b" stroke-width="32" stroke-linecap="round"/>
-      <circle cx="142" cy="66" r="15" fill="#d9a077"/>
-    </g>`;
-  } else {
-    rightArm = `<path d="M84,165 L125,215" stroke="#1e293b" stroke-width="32" stroke-linecap="round"/>
-                <circle cx="130" cy="222" r="13" fill="#d9a077"/>`;
-  }
+  window.initTimeline = function(timeline) {
+    TL = timeline || null;
+    lastLineKey = "";
+    window.renderAtTime(0);
+  };
 
-  return `<g id="billyRig" transform="translate(${cfg.x}, ${cfg.y}) scale(${cfg.scale})">
-    <ellipse cx="0" cy="410" rx="115" ry="18" fill="#000" opacity="0.32"/>
-    <!-- Legs -->
-    <rect x="-56" y="295" width="44" height="110" rx="12" fill="#0f172a"/>
-    <rect x="12" y="295" width="44" height="110" rx="12" fill="#0f172a"/>
-    <!-- Shoes -->
-    <path d="M-66,400 h62 q8,0 10,12 h-78 q0,-12 6,-12 z" fill="#e2e8f0"/>
-    <path d="M6,400 h62 q8,0 10,12 h-78 q0,-12 6,-12 z" fill="#e2e8f0"/>
-    <!-- Left Arm -->
-    <path d="M-84,165 L-116,255" stroke="#1e293b" stroke-width="32" stroke-linecap="round"/>
-    <circle cx="-118" cy="264" r="13" fill="#d9a077"/>
-    <!-- Torso (heavier-set black tee) -->
-    <path d="M-98,132 Q-98,108 0,108 Q98,108 98,132 L112,300 Q0,322 -112,300 Z" fill="#1e2430" stroke="#334155" stroke-width="2"/>
-    <!-- Name tag -->
-    <rect x="-64" y="164" width="46" height="22" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
-    <text x="-41" y="179" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="800">BILLY</text>
-    ${rightArm}
-    <!-- Neck & Head -->
-    <rect x="-24" y="84" width="48" height="32" rx="10" fill="#c98e64"/>
-    <ellipse cx="0" cy="42" rx="64" ry="70" fill="#d9a077"/>
-    <!-- Hair -->
-    <path d="M-66,34 Q-68,-34 0,-36 Q68,-34 66,34 Q54,-8 0,-10 Q-54,-8 -66,34 Z" fill="#111827"/>
-    <!-- Glasses -->
-    <circle cx="-24" cy="36" r="18" fill="none" stroke="#1f2937" stroke-width="5"/>
-    <circle cx="24" cy="36" r="18" fill="none" stroke="#1f2937" stroke-width="5"/>
-    <line x1="-6" y1="36" x2="6" y2="36" stroke="#1f2937" stroke-width="4"/>
-    <circle cx="-24" cy="36" r="4" fill="#0f172a"/>
-    <circle cx="24" cy="36" r="4" fill="#0f172a"/>
-    <!-- Mouth -->
-    <ellipse cx="0" cy="76" rx="14" ry="${mouthH/2}" fill="#7f1d1d"/>
-  </g>`;
-}
-
-function drawCustomer(c, idx, p) {
-  const slide = (1 - Math.min(1, p * 2.2)) * (idx % 2 === 0 ? -90 : 90);
-  const bx = c.x + slide;
-  let g = `<g transform="translate(${bx}, ${c.y}) scale(${c.scale})">`;
-  g += `<ellipse cx="0" cy="320" rx="70" ry="12" fill="#000" opacity="0.28"/>`;
-  if (c.type === "group") {
-    [-42, 42].forEach((ox, i) => {
-      const col = i === 0 ? "#3a86ff" : "#fb7185";
-      g += `<g transform="translate(${ox}, ${i*8})">
-        <rect x="-26" y="120" width="52" height="190" rx="14" fill="${col}"/>
-        <circle cx="0" cy="74" r="34" fill="#e5b18c"/>
-        <path d="M-34,70 Q0,22 34,70 Z" fill="#1e293b"/>
-      </g>`;
-    });
-  } else {
-    g += `<rect x="-36" y="120" width="72" height="195" rx="18" fill="${c.color}"/>
-          <circle cx="0" cy="72" r="38" fill="#e5b18c"/>
-          <path d="M-38,68 Q0,18 38,68 Z" fill="#1e293b"/>`;
-  }
-  if (c.label) {
-    g += `<rect x="-82" y="-12" width="164" height="36" rx="18" fill="#0f172a" opacity="0.9"/>
-          <text x="0" y="12" text-anchor="middle" fill="#e0f2fe" font-size="18" font-weight="700">${esc(c.label)}</text>`;
-  }
-  g += `</g>`;
-  return g;
-}
-
-function drawUI(sc, p) {
-  let u = '';
-  // Top header badge + title
-  u += `<g transform="translate(70, 48)">
-    <rect x="0" y="0" width="170" height="38" rx="19" fill="#0088ee"/>
-    <text x="85" y="26" text-anchor="middle" fill="#fff" font-size="18" font-weight="800" letter-spacing="1.5">${esc(sc.badge)}</text>
-    <text x="0" y="88" fill="#ffffff" font-size="48" font-weight="900">${esc(sc.title)}</text>
-    <text x="0" y="126" fill="#93c5fd" font-size="24" font-weight="600">${esc(sc.subtitle)}</text>
-  </g>`;
-
-  // Scene-specific panels
-  if (sc.callout) {
-    u += `<g transform="translate(960, 210)">
-      <rect x="0" y="0" width="840" height="92" rx="16" fill="#0f172a" fill-opacity="0.9" stroke="#38bdf8" stroke-width="2"/>
-      <text x="420" y="55" text-anchor="middle" fill="#e0f2fe" font-size="28" font-weight="700">${esc(sc.callout)}</text>
-    </g>`;
-  }
-  if (sc.cards) {
-    sc.cards.forEach((cd, i) => {
-      const cy = 220 + i * 115;
-      u += `<g transform="translate(760, ${cy})">
-        <rect x="0" y="0" width="980" height="92" rx="14" fill="#0f172a" fill-opacity="0.88" stroke="#38bdf8" stroke-width="2"/>
-        <text x="30" y="42" fill="#38bdf8" font-size="26" font-weight="800">${esc(cd.title)}</text>
-        <text x="30" y="74" fill="#f1f5f9" font-size="21">${esc(cd.desc)}</text>
-      </g>`;
-    });
-  }
-  if (sc.steps) {
-    const activeIdx = Math.min(2, Math.floor(p * 3));
-    sc.steps.forEach((st, i) => {
-      const sx = 120 + i * 570;
-      const isAct = i === activeIdx;
-      u += `<g transform="translate(${sx}, 215)">
-        <rect x="0" y="0" width="540" height="128" rx="16" fill="${isAct ? '#0055aa' : '#0f172a'}" fill-opacity="0.92" stroke="${isAct ? '#7dd3fc' : '#334155'}" stroke-width="3"/>
-        <circle cx="54" cy="64" r="30" fill="${isAct ? '#38bdf8' : '#1e293b'}"/>
-        <text x="54" y="74" text-anchor="middle" fill="#fff" font-size="30" font-weight="900">${esc(st.num)}</text>
-        <text x="104" y="48" fill="#7dd3fc" font-size="24" font-weight="900">${esc(st.name)}</text>
-        <text x="104" y="84" fill="#f8fafc" font-size="18">${esc(st.desc)}</text>
-      </g>`;
-    });
-  }
-  if (sc.cues) {
-    const act = Math.floor(p * sc.cues.length);
-    sc.cues.forEach((q, i) => {
-      const cy = 220 + i * 102;
-      const on = i <= act;
-      u += `<g transform="translate(680, ${cy})">
-        <rect x="0" y="0" width="1100" height="82" rx="14" fill="${on ? '#0c4a6e' : '#0f172a'}" fill-opacity="0.9" stroke="${on ? '#38bdf8' : '#334155'}" stroke-width="2"/>
-        <text x="32" y="50" fill="${on ? '#fff' : '#94a3b8'}" font-size="26" font-weight="700">✓  ${esc(q)}</text>
-      </g>`;
-    });
-  }
-  if (sc.strategies) {
-    const act = Math.floor(p * sc.strategies.length);
-    sc.strategies.forEach((q, i) => {
-      const cy = 220 + i * 102;
-      const on = i <= act;
-      u += `<g transform="translate(660, ${cy})">
-        <rect x="0" y="0" width="760" height="82" rx="14" fill="${on ? '#065f46' : '#0f172a'}" fill-opacity="0.9" stroke="${on ? '#34d399' : '#334155'}" stroke-width="2"/>
-        <text x="32" y="50" fill="${on ? '#fff' : '#94a3b8'}" font-size="24" font-weight="700">${esc(q)}</text>
-      </g>`;
-    });
-  }
-  if (sc.magic) {
-    const act = Math.floor(p * sc.magic.length);
-    sc.magic.forEach((m, i) => {
-      const cy = 205 + i * 112;
-      const on = i === act;
-      u += `<g transform="translate(740, ${cy})">
-        <rect x="0" y="0" width="1020" height="94" rx="14" fill="${on ? '#0066b2' : '#0f172a'}" fill-opacity="0.92" stroke="${on ? '#7dd3fc' : '#334155'}" stroke-width="3"/>
-        <text x="48" y="64" text-anchor="middle" fill="#38bdf8" font-size="48" font-weight="900">${esc(m.l)}</text>
-        <text x="104" y="42" fill="#fff" font-size="26" font-weight="800">${esc(m.t)}</text>
-        <text x="104" y="74" fill="#cbd5e1" font-size="21">${esc(m.d)}</text>
-      </g>`;
-    });
-  }
-  if (sc.tips) {
-    sc.tips.forEach((t, i) => {
-      const cy = 260 + i * 118;
-      u += `<g transform="translate(940, ${cy})">
-        <rect x="0" y="0" width="860" height="94" rx="16" fill="#0f172a" fill-opacity="0.92" stroke="#38bdf8" stroke-width="2"/>
-        <text x="36" y="56" fill="#f8fafc" font-size="28" font-weight="800">★  ${esc(t)}</text>
-      </g>`;
-    });
-  }
-  return u;
-}
-
-function renderAtTime(ms) {
-  if (!TIMELINE) return;
-  ms = clamp(ms, 0, TIMELINE.meta.total_ms);
-  currentMs = ms;
-
-  const sc = TIMELINE.scenes.find(s => ms >= s.start_ms && ms < s.end_ms) || TIMELINE.scenes[TIMELINE.scenes.length - 1];
-  const p = clamp((ms - sc.start_ms) / Math.max(1, sc.end_ms - sc.start_ms), 0, 1);
-
-  const cam = sc.camera || { x: 0, y: 0, zoom: 1 };
-  document.getElementById("camLayer").setAttribute(
-    "transform",
-    `translate(${960 + cam.x}, ${540 + cam.y}) scale(${cam.zoom}) translate(-960, -540)`
-  );
-
-  let actors = '';
-  if (sc.customers) {
-    sc.customers.forEach((c, i) => actors += drawCustomer(c, i, p));
-  }
-  actors += drawBilly(sc.billy, ms);
-  document.getElementById("actorsLayer").innerHTML = actors;
-  document.getElementById("uiOverlay").innerHTML = drawUI(sc, p);
-
-  // Subtitle
-  const sub = TIMELINE.subtitles.find(l => ms >= l.start_ms && ms < l.end_ms);
-  document.getElementById("subtitleBar").textContent = sub ? sub.text : "";
-
-  // Smooth fade on scene boundaries
-  let fade = 0;
-  if (p < 0.06) fade = 1 - p / 0.06;
-  else if (p > 0.94) fade = (p - 0.94) / 0.06;
-  document.getElementById("fadeEl").style.opacity = clamp(fade * 0.75, 0, 1);
-
-  // Update preview UI
-  const sec = Math.floor(ms / 1000);
-  const tot = Math.floor(TIMELINE.meta.total_ms / 1000);
-  document.getElementById("timeLabel").textContent =
-    `${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')} / ${Math.floor(tot/60)}:${String(tot%60).padStart(2,'0')}`;
-  document.getElementById("scrub").value = ms;
-}
-
-window.initTimeline = function(data) {
-  TIMELINE = data;
-  document.getElementById("storeBg").innerHTML = drawStoreBackground();
-  renderAtTime(0);
-};
-window.renderAtTime = renderAtTime;
-
-function tick(ts) {
-  if (!isPlaying) return;
-  if (!lastTs) lastTs = ts;
-  currentMs += (ts - lastTs);
-  lastTs = ts;
-  if (currentMs >= TIMELINE.meta.total_ms) { currentMs = 0; isPlaying = false; document.getElementById("playBtn").textContent = "Play"; }
-  renderAtTime(currentMs);
-  rafId = requestAnimationFrame(tick);
-}
-
-document.getElementById("playBtn").addEventListener("click", () => {
-  if (!TIMELINE) return;
-  isPlaying = !isPlaying;
-  document.getElementById("playBtn").textContent = isPlaying ? "Pause" : "Play";
-  if (isPlaying) { lastTs = 0; rafId = requestAnimationFrame(tick); }
-  else if (rafId) cancelAnimationFrame(rafId);
-});
-document.getElementById("scrub").addEventListener("input", e => {
-  renderAtTime(Number(e.target.value));
-});
-
-// Auto-load JSON if served over local HTTP server
-fetch("hmc_skechers_timeline.json")
-  .then(r => r.json())
-  .then(d => window.initTimeline(d))
-  .catch(() => {});
+  window.renderAtTime = function(ms) {
+    if (!TL) return;
+    const t = clamp(ms, 0, TL.meta.total_ms);
+    const sc = findScene(t);
+    renderScene(sc, t);
+    updateSubtitle(t, sc);
+  };
+})();
 </script>
 </body>
 </html>

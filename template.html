@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>Try-On Product Skechers</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #ffffff;
+    background: #0f1c2e;
+    position: relative;
+  }
+
+  /* Backgrounds */
+  .bg-studio {
+    background:
+      radial-gradient(circle at 50% 22%, rgba(255, 209, 102, 0.22), transparent 55%),
+      repeating-linear-gradient(
+        90deg,
+        #16263b 0px,
+        #16263b 54px,
+        #1c3049 54px,
+        #1c3049 108px
+      );
+  }
+  .bg-store {
+    background:
+      linear-gradient(180deg, #1b2838 0%, #243b55 55%, #101924 100%);
+  }
+
+  .top-pill {
+    position: absolute;
+    top: 70px;
+    left: 64px;
+    background: rgba(10, 20, 35, 0.78);
+    border: 2px solid rgba(255, 211, 77, 0.55);
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #ffd34d;
+  }
+
+  .header-card {
+    position: absolute;
+    top: 170px;
+    left: 64px;
+    right: 64px;
+    background: rgba(12, 24, 42, 0.82);
+    border: 2px solid rgba(255, 255, 255, 0.16);
+    border-radius: 36px;
+    padding: 42px 44px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+  .badge {
+    display: inline-block;
+    border: 2px solid #ffd34d;
+    color: #ffd34d;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 8px 24px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+  .headline {
+    font-size: 54px;
+    font-weight: 800;
+    line-height: 1.15;
+    color: #ffffff;
+  }
+  .highlight {
+    margin-top: 20px;
+    display: inline-block;
+    background: #ffd34d;
+    color: #0f1c2e;
+    font-size: 32px;
+    font-weight: 800;
+    padding: 12px 28px;
+    border-radius: 18px;
+  }
+
+  .bullets {
+    position: absolute;
+    top: 520px;
+    left: 84px;
+    right: 84px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .bullet-item {
+    background: rgba(15, 28, 46, 0.86);
+    border-left: 8px solid #ffd34d;
+    padding: 20px 28px;
+    border-radius: 18px;
+    font-size: 30px;
+    font-weight: 600;
+    color: #f4f7fb;
+  }
+
+  /* Store shelf decoration */
+  .shelf {
+    position: absolute;
+    top: 760px;
+    left: 70px;
+    right: 70px;
+    height: 14px;
+    background: #e5e9f0;
+    border-radius: 8px;
+    box-shadow: 0 14px 30px rgba(0,0,0,0.4);
+  }
+  .shelf.two { top: 960px; }
+
+  /* Characters stage */
+  .stage {
+    position: absolute;
+    bottom: 430px;
+    left: 0;
+    right: 0;
+    height: 620px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 110px;
+  }
+  .char {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+  .char.inactive {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  .char.active {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  .nametag {
+    margin-top: 14px;
+    background: #ffd34d;
+    color: #0f1c2e;
+    font-size: 24px;
+    font-weight: 800;
+    padding: 6px 20px;
+    border-radius: 999px;
+  }
+  .nametag.cust {
+    background: #4cc9f0;
+  }
+
+  /* Dialog box */
+  .dialog-box {
+    position: absolute;
+    bottom: 120px;
+    left: 64px;
+    right: 64px;
+    background: rgba(9, 18, 32, 0.92);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    padding: 32px 38px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+  .speaker-label {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #ffd34d;
+    margin-bottom: 12px;
+  }
+  .speaker-label.cust { color: #4cc9f0; }
+  .dialog-text {
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.38;
+    color: #ffffff;
+  }
+
+  .footer-credit {
+    position: absolute;
+    bottom: 48px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.72);
+    letter-spacing: 1px;
+  }
+  .footer-credit.big {
+    color: #ffd34d;
+    font-size: 30px;
+    font-weight: 800;
+  }
+</style>
+</head>
+<body class="bg-studio" id="body">
+
+  <div class="top-pill" id="topPill">● TRY-ON PRODUCT • SKECHERS</div>
+
+  <div class="header-card">
+    <div class="badge" id="badge">TRAINING RETAIL</div>
+    <div class="headline" id="headline">TRY-ON PRODUCT SKECHERS</div>
+    <div class="highlight" id="highlight" style="display:none;"></div>
+  </div>
+
+  <div class="bullets" id="bullets"></div>
+
+  <div class="shelf" id="shelf1" style="display:none;"></div>
+  <div class="shelf two" id="shelf2" style="display:none;"></div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="dialog-box">
+    <div class="speaker-label" id="speakerLabel">NABIL • STAFF</div>
+    <div class="dialog-text" id="dialogText"></div>
+  </div>
+
+  <div class="footer-credit" id="footerCredit">Skechers Store Training • Try-On Product</div>
+
+<script>
+  function avatarSVG(colorShirt, skinColor, hairColor, isFemale) {
+    const hairPath = isFemale
+      ? `<path d="M55,105 C55,40 165,40 165,105 L178,195 L42,195 Z" fill="${hairColor}"/>`
+      : `<path d="M62,92 C62,48 158,48 158,92 C145,78 75,78 62,92 Z" fill="${hairColor}"/>`;
+    return `
+      <svg width="260" height="390" viewBox="0 0 220 330" xmlns="http://www.w3.org/2000/svg">
+        <rect x="46" y="180" width="128" height="145" rx="34" fill="${colorShirt}"/>
+        ${hairPath}
+        <circle cx="110" cy="116" r="46" fill="${skinColor}"/>
+        <circle cx="94" cy="112" r="5" fill="#1a1a1a"/>
+        <circle cx="126" cy="112" r="5" fill="#1a1a1a"/>
+        <path d="M94,132 Q110,146 126,132" stroke="#1a1a1a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </svg>
+    `;
+  }
+
+  window.renderFrame = function(data) {
+    const body = document.getElementById('body');
+    body.className = data.bg === 'store' ? 'bg-store' : 'bg-studio';
+
+    document.getElementById('badge').textContent = data.badge || 'TRAINING';
+    document.getElementById('headline').textContent = data.headline || '';
+
+    const hl = document.getElementById('highlight');
+    if (data.highlight) {
+      hl.style.display = 'inline-block';
+      hl.textContent = data.highlight;
+    } else {
+      hl.style.display = 'none';
+    }
+
+    const bulletsEl = document.getElementById('bullets');
+    bulletsEl.innerHTML = '';
+    (data.bullets || []).forEach(b => {
+      const div = document.createElement('div');
+      div.className = 'bullet-item';
+      div.textContent = b;
+      bulletsEl.appendChild(div);
+    });
+
+    const isStore = data.bg === 'store';
+    document.getElementById('shelf1').style.display = isStore ? 'block' : 'none';
+    document.getElementById('shelf2').style.display = isStore ? 'block' : 'none';
+
+    const stage = document.getElementById('stage');
+    const sp = data.speaker;
+    const isNabil = sp === 'nabil';
+
+    let html = '';
+    if (data.mode === 'roleplay_female' || data.mode === 'roleplay_male') {
+      const custLabel = 'CUSTOMER';
+      const custShirt = data.mode === 'roleplay_female' ? '#3a86ff' : '#457b9d';
+      const custHair = data.mode === 'roleplay_female' ? '#3b2416' : '#1f242d';
+      const isFem = data.mode === 'roleplay_female';
+      html += `
+        <div class="char ${!isNabil ? 'active' : 'inactive'}">
+          ${avatarSVG(custShirt, '#f1c29b', custHair, isFem)}
+          <div class="nametag cust">${custLabel}</div>
+        </div>
+        <div class="char ${isNabil ? 'active' : 'inactive'}">
+          ${avatarSVG('#1d2432', '#f1c29b', '#1b1d22', false)}
+          <div class="nametag">NABIL</div>
+        </div>
+      `;
+    } else {
+      html += `
+        <div class="char active">
+          ${avatarSVG('#1d2432', '#f1c29b', '#1b1d22', false)}
+          <div class="nametag">NABIL</div>
+        </div>
+      `;
+    }
+    stage.innerHTML = html;
+
+    const spLabel = document.getElementById('speakerLabel');
+    spLabel.textContent = data.speaker_label || 'NABIL • STAFF';
+    spLabel.className = isNabil ? 'speaker-label' : 'speaker-label cust';
+    document.getElementById('dialogText').textContent = data.dialog_text || '';
+
+    const footer = document.getElementById('footerCredit');
+    if (data.mode === 'closing') {
+      footer.textContent = data.credit || 'Dibuat oleh Bajabesi';
+      footer.className = 'footer-credit big';
+    } else {
+      footer.textContent = 'Skechers Store Training • Try-On Product';
+      footer.className = 'footer-credit';
+    }
+  };
+</script>
+</body>
+</html>

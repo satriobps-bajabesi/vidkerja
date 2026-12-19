@@ -6,7 +6,7 @@ Perbaikan utama:
 - Default single-voice konsisten per karakter (mengirim satu kalimat `vo_text` utuh ke voice ID)
   agar timbre suara tidak melompat-lompat di tengah kalimat saat menyebut istilah bahasa Inggris
 - Tetap mendukung mode lama bilingual per potongan lewat flag `--bilingual-split`
-- PRONUNCIATION_MAP ringan khusus audio TTS tanpa mengubah teks subtitle
+- PRONUNCIATION_MAP khusus audio TTS tanpa mengubah teks subtitle (`casual` tetap "kasual")
 - Normalisasi loudness akhir (`loudnorm`), jeda napas natural, & efek transisi whoosh halus (--no-sfx)
 - Flag Chromium aman untuk runner Ubuntu GitHub Actions (`--no-sandbox`, `--disable-dev-shm-usage`)
 """
@@ -54,12 +54,19 @@ EN_TERM_REGEX = re.compile(
     flags=re.IGNORECASE,
 )
 
-# Hanya perbaikan pelafalan ringan khusus audio (tidak mengubah teks subtitle).
-# Jika masih ada istilah bahasa Inggris yang terdengar kurang pas, tambahkan di sini.
+# Perbaikan pelafalan khusus audio TTS (tidak mengubah teks subtitle).
+# Urutan penting: pola majemuk (Re-engage/Disengage, Customers) harus di atas pola dasar.
+# `casual` sengaja dibiarkan agar dibaca "kasual".
 PRONUNCIATION_MAP = [
     (re.compile(r"\bHMC\b"), "ha em ce"),
     (re.compile(r"\bSiap Pak\b"), "Siap, Pak"),
-    # Contoh opsional:
+    (re.compile(r"\bRe-engage\b", re.IGNORECASE), "ri-en-gej"),
+    (re.compile(r"\bDisengage\b", re.IGNORECASE), "dis-en-gej"),
+    (re.compile(r"\bEngage\b", re.IGNORECASE), "en-gej"),
+    (re.compile(r"\bCustomers\b", re.IGNORECASE), "kastemers"),
+    (re.compile(r"\bCustomer\b", re.IGNORECASE), "kastemer"),
+    (re.compile(r"\bClose\b", re.IGNORECASE), "klous"),
+    # Contoh opsional bila ingin menyesuaikan aksen merek:
     # (re.compile(r"\bSkechers\b", re.IGNORECASE), "Skecers"),
 ]
 

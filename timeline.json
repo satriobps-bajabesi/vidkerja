@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "title": "Try-On Product Skechers",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "credit": "Dibuat oleh Bajabesi"
+  },
+  "voices": {
+    "nabil": {
+      "voice": "id-ID-ArdiNeural",
+      "rate": "+6%",
+      "pitch": "+0Hz",
+      "label": "NABIL • STAFF"
+    },
+    "customer_female": {
+      "voice": "id-ID-GadisNeural",
+      "rate": "+4%",
+      "pitch": "+2Hz",
+      "label": "CUSTOMER"
+    },
+    "customer_male": {
+      "voice": "id-ID-ArdiNeural",
+      "rate": "+10%",
+      "pitch": "-18Hz",
+      "label": "CUSTOMER"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s1_hook",
+      "bg": "studio",
+      "badge": "TRAINING RETAIL",
+      "headline": "TRY-ON PRODUCT SKECHERS",
+      "highlight": "Penjualan Naik Hingga +30%!",
+      "mode": "host",
+      "bullets": [],
+      "dialog": [
+        {
+          "speaker": "nabil",
+          "text": "Halo teman-teman, saya Nabil dari Skechers. Tahu nggak? Menawarkan customer untuk mencoba produk atau try-on bisa meningkatkan penjualan hingga 30 persen! Karena customer yang berinteraksi langsung dengan produk, jauh lebih cenderung membeli lebih banyak.",
+          "vo_text": "Halo teman-teman, saya Nabil dari Skechers. Tahu nggak? Menawarkan kastamer untuk mencoba produk atau trai-on, bisa meningkatkan penjualan hingga tiga puluh persen! Karena kastamer yang berinteraksi langsung dengan produk, jauh lebih cenderung membeli lebih banyak."
+        }
+      ]
+    },
+    {
+      "id": "s2_why",
+      "bg": "studio",
+      "badge": "MENGAPA PENTING?",
+      "headline": "Manfaat Try-On untuk Kamu & Toko",
+      "highlight": "",
+      "mode": "host",
+      "bullets": [
+        "1. Mendorong customer mencoba produk",
+        "2. Pengalaman belanja positif & personal",
+        "3. Staff makin percaya diri → Customer loyal"
+      ],
+      "dialog": [
+        {
+          "speaker": "nabil",
+          "text": "Kenapa try-on itu penting? Selain membuat pengalaman belanja jadi positif dan menarik, ini juga meningkatkan konversi penjualan lewat interaksi personal. Buat kita sebagai staff, ini melatih kepercayaan diri sekaligus membangun customer loyal!",
+          "vo_text": "Kenapa trai-on itu penting? Selain membuat pengalaman belanja jadi positif dan menarik, ini juga meningkatkan konversi penjualan lewat interaksi personal. Buat kita sebagai staf, ini melatih kepercayaan diri sekaligus membangun kastamer loyal!"
+        }
+      ]
+    },
+    {
+      "id": "s3_finding_needs",
+      "bg": "store",
+      "badge": "FINDING NEEDS",
+      "headline": "Tanya Terbuka & Observasi",
+      "highlight": "Cek: Warna • Aktivitas • Smartwatch",
+      "mode": "roleplay_female",
+      "bullets": [
+        "Mom & Kids • Couple • Group • Solo"
+      ],
+      "dialog": [
+        {
+          "speaker": "customer_female",
+          "text": "Mas, lagi cari sepatu buat jalan jauh nih.",
+          "vo_text": "Mas, lagi cari sepatu buat jalan jauh nih."
+        },
+        {
+          "speaker": "nabil",
+          "text": "Siap Kak! Biasanya lebih suka bantalan yang empuk lembut atau yang terasa membal?",
+          "vo_text": "Siap Kak! Biasanya lebih suka bantalan yang empuk lembut, atau yang terasa membal?"
+        }
+      ]
+    },
+    {
+      "id": "s4_tryon",
+      "bg": "store",
+      "badge": "EKSEKUSI TRY-ON",
+      "headline": "Gestur Mengajak Mencoba",
+      "highlight": "Hands Free Slip-ins • Glide Step",
+      "mode": "roleplay_female",
+      "bullets": [
+        "Produk Terbaru • FAB • Promo 20% / 2 Item • Berikan ke Tangan"
+      ],
+      "dialog": [
+        {
+          "speaker": "nabil",
+          "text": "Ini best seller kita Kak, Hands Free Slip-ins dengan bantalan Glide Step yang empuk banget. Lagi promo 20% untuk 2 item juga. Coba pegang dan pakai dulu ya Kak, size berapa?",
+          "vo_text": "Ini bes seler kita Kak, Hends Fri Slip-ins dengan bantalan Glaid Step yang empuk banget. Lagi promo dua puluh persen untuk dua aitem juga. Coba pegang dan pakai dulu ya Kak, sais berapa?"
+        }
+      ]
+    },
+    {
+      "id": "s5_sizing",
+      "bg": "store",
+      "badge": "SIZING & ADD-ON",
+      "headline": "Coba Display & Tawarkan Upsell",
+      "highlight": "Add-on: Kaus Kaki / Insole",
+      "mode": "roleplay_female",
+      "bullets": [],
+      "dialog": [
+        {
+          "speaker": "customer_female",
+          "text": "Nyaman banget! Tapi ada warna putih nggak?",
+          "vo_text": "Nyaman banget! Tapi ada warna putih nggak?"
+        },
+        {
+          "speaker": "nabil",
+          "text": "Kakak pakai yang display dulu ya sambil saya ambilkan warna putih di gudang. Sekalian kaus kakinya Kak, biar makin nyaman!",
+          "vo_text": "Kakak pakai yang displei dulu ya sambil saya ambilkan warna putih di gudang. Sekalian kaus kakinya Kak, biar makin nyaman!"
+        }
+      ]
+    },
+    {
+      "id": "s6_objection",
+      "bg": "store",
+      "badge": "HANDLING OBJECTION",
+      "headline": "Jangan Memaksa & Beri Ruang",
+      "highlight": "Hormati Keputusan Customer",
+      "mode": "roleplay_male",
+      "bullets": [],
+      "dialog": [
+        {
+          "speaker": "customer_male",
+          "text": "Nanti dulu deh Mas, saya cuma lihat-lihat aja, agak buru-buru.",
+          "vo_text": "Nanti dulu deh Mas, saya cuma lihat-lihat aja, agak buru-buru."
+        },
+        {
+          "speaker": "nabil",
+          "text": "Tidak apa-apa Kak, silakan dilihat-lihat dulu. Kalau perlu bantuan atau mau coba, panggil saya ya!",
+          "vo_text": "Tidak apa-apa Kak, silakan dilihat-lihat dulu. Kalau perlu bantuan atau mau coba, panggil saya ya!"
+        }
+      ]
+    },
+    {
+      "id": "s7_closing",
+      "bg": "studio",
+      "badge": "HINDARI & PENUTUP",
+      "headline": "THANK YOU • MAP ACTIVE L&D",
+      "highlight": "Dibuat oleh Bajabesi",
+      "mode": "closing",
+      "bullets": [
+        "✕ Jangan memaksa atau agresif",
+        "✕ Jangan abaikan sinyal customer",
+        "✕ Jangan komentar pribadi / bentuk tubuh",
+        "✕ Jangan bandingkan negatif"
+      ],
+      "dialog": [
+        {
+          "speaker": "nabil",
+          "text": "Hindari memaksa, komentar pribadi, atau membandingkan sepatu customer secara negatif ya. Saya Nabil dari Skechers, terima kasih dan selamat mencoba!",
+          "vo_text": "Hindari memaksa, komentar pribadi, atau membandingkan sepatu kastamer secara negatif ya. Saya Nabil dari Skechers, terima kasih dan selamat mencoba!"
+        }
+      ]
+    }
+  ]
+}

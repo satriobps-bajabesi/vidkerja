@@ -1,6 +1,5 @@
 import asyncio
 import json
-import os
 import subprocess
 from pathlib import Path
 import edge_tts
@@ -12,9 +11,15 @@ FRAME_DIR = OUT_DIR / "frames"
 CLIP_DIR = OUT_DIR / "clips"
 
 
-async def generate_tts(text: str, voice: str, rate: str, pitch: str, out_path: Path):
-    communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=pitch)
-    await communicate.save(str(out_path))
+async def generate_all_tts(items):
+    for item in items:
+        communicate = edge_tts.Communicate(
+            text=item["vo_text"],
+            voice=item["voice"],
+            rate=item["rate"],
+            pitch=item["pitch"],
+        )
+        await communicate.save(str(item["audio_path"]))
 
 
 def get_audio_duration(audio_path: Path) -> float:
@@ -40,6 +45,32 @@ def main():
     fps = meta.get("fps", 30)
     credit = meta.get("credit", "Dibuat oleh Bajabesi")
 
+    # 1. Kumpulkan semua dialog & generate TTS dulu (di luar Playwright)
+    items = []
+    idx = 0
+    for scene in data["scenes"]:
+        for line in scene["dialog"]:
+            idx += 1
+            sp_key = line["speaker"]
+            sp_cfg = voices[sp_key]
+            items.append({
+                "idx": idx,
+                "scene": scene,
+                "line": line,
+                "sp_key": sp_key,
+                "sp_cfg": sp_cfg,
+                "voice": sp_cfg["voice"],
+                "rate": sp_cfg["rate"],
+                "pitch": sp_cfg["pitch"],
+                "vo_text": line.get("vo_text") or line["text"],
+                "audio_path": AUDIO_DIR / f"line_{idx:02d}.mp3",
+                "frame_path": FRAME_DIR / f"line_{idx:02d}.png",
+                "clip_path": CLIP_DIR / f"line_{idx:02d}.mp4",
+            })
+
+    asyncio.run(generate_all_tts(items))
+
+    # 2. Baru render frame & gabungkan dengan audio
     clip_paths = []
     template_url = Path("template.html").resolve().as_uri()
 
@@ -48,59 +79,46 @@ def main():
         page = browser.new_page(viewport={"width": meta["width"], "height": meta["height"]})
         page.goto(template_url)
 
-        idx = 0
-        for scene in data["scenes"]:
-            for line in scene["dialog"]:
-                idx += 1
-                sp_key = line["speaker"]
-                sp_cfg = voices[sp_key]
-                audio_path = AUDIO_DIR / f"line_{idx:02d}.mp3"
-                frame_path = FRAME_DIR / f"line_{idx:02d}.png"
-                clip_path = CLIP_DIR / f"line_{idx:02d}.mp4"
+        for item in items:
+            scene = item["scene"]
+            line = item["line"]
+            sp_cfg = item["sp_cfg"]
+            audio_path = item["audio_path"]
+            frame_path = item["frame_path"]
+            clip_path = item["clip_path"]
 
-                vo_text = line.get("vo_text") or line["text"]
-                asyncio.run(
-                    generate_tts(
-                        vo_text,
-                        sp_cfg["voice"],
-                        sp_cfg["rate"],
-                        sp_cfg["pitch"],
-                        audio_path,
-                    )
-                )
+            duration = get_audio_duration(audio_path) + 0.35
 
-                duration = get_audio_duration(audio_path) + 0.35
+            payload = {
+                "bg": scene["bg"],
+                "badge": scene["badge"],
+                "headline": scene["headline"],
+                "highlight": scene.get("highlight", ""),
+                "bullets": scene.get("bullets", []),
+                "mode": scene.get("mode", "host"),
+                "speaker": item["sp_key"],
+                "speaker_label": sp_cfg["label"],
+                "dialog_text": line["text"],
+                "credit": credit,
+            }
+            page.evaluate("payload => window.renderFrame(payload)", payload)
+            page.wait_for_timeout(120)
+            page.screenshot(path=str(frame_path))
 
-                payload = {
-                    "bg": scene["bg"],
-                    "badge": scene["badge"],
-                    "headline": scene["headline"],
-                    "highlight": scene.get("highlight", ""),
-                    "bullets": scene.get("bullets", []),
-                    "mode": scene.get("mode", "host"),
-                    "speaker": sp_key,
-                    "speaker_label": sp_cfg["label"],
-                    "dialog_text": line["text"],
-                    "credit": credit,
-                }
-                page.evaluate("payload => window.renderFrame(payload)", payload)
-                page.wait_for_timeout(120)
-                page.screenshot(path=str(frame_path))
-
-                cmd = [
-                    "ffmpeg", "-y",
-                    "-loop", "1", "-i", str(frame_path),
-                    "-i", str(audio_path),
-                    "-c:v", "libx264", "-tune", "stillimage",
-                    "-c:a", "aac", "-b:a", "192k",
-                    "-pix_fmt", "yuv420p",
-                    "-r", str(fps),
-                    "-t", f"{duration:.3f}",
-                    "-shortest",
-                    str(clip_path),
-                ]
-                subprocess.run(cmd, check=True)
-                clip_paths.append(clip_path)
+            cmd = [
+                "ffmpeg", "-y",
+                "-loop", "1", "-i", str(frame_path),
+                "-i", str(audio_path),
+                "-c:v", "libx264", "-tune", "stillimage",
+                "-c:a", "aac", "-b:a", "192k",
+                "-pix_fmt", "yuv420p",
+                "-r", str(fps),
+                "-t", f"{duration:.3f}",
+                "-shortest",
+                str(clip_path),
+            ]
+            subprocess.run(cmd, check=True)
+            clip_paths.append(clip_path)
 
         browser.close()
 

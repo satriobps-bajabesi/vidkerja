@@ -5,8 +5,8 @@
     "height": 1920,
     "fps": 30,
     "transition_ms": 550,
-    "default_pause_ms": 380,
-    "scene_pause_ms": 520,
+    "default_pause_ms": 360,
+    "scene_pause_ms": 500,
     "outro_pad_ms": 1200,
     "total_ms": 135000
   },
@@ -15,7 +15,10 @@
       "label": "BILLY • PEMBAWA ACARA",
       "voice": "id-ID-ArdiNeural",
       "fallback_voice": "id-ID-ArdiNeural",
-      "rate": "+4%",
+      "en_voice": "en-US-AndrewNeural",
+      "en_fallback_voice": "en-US-GuyNeural",
+      "rate": "+3%",
+      "en_rate": "-2%",
       "pitch": "+0Hz",
       "volume": "+0%"
     },
@@ -23,41 +26,56 @@
       "label": "BILLY",
       "voice": "id-ID-ArdiNeural",
       "fallback_voice": "id-ID-ArdiNeural",
-      "rate": "+10%",
-      "pitch": "+4Hz",
-      "volume": "+6%"
+      "en_voice": "en-US-AndrewNeural",
+      "en_fallback_voice": "en-US-GuyNeural",
+      "rate": "+8%",
+      "en_rate": "+0%",
+      "pitch": "+3Hz",
+      "volume": "+4%"
     },
     "cust_man": {
       "label": "CUSTOMER A",
       "voice": "id-ID-ArdiNeural",
       "fallback_voice": "id-ID-ArdiNeural",
+      "en_voice": "en-US-GuyNeural",
+      "en_fallback_voice": "en-US-AndrewNeural",
       "rate": "-2%",
-      "pitch": "-8Hz",
+      "en_rate": "-4%",
+      "pitch": "-7Hz",
       "volume": "+2%"
     },
     "cust_woman": {
       "label": "CUSTOMER B",
       "voice": "id-ID-GadisNeural",
       "fallback_voice": "id-ID-ArdiNeural",
-      "rate": "+3%",
-      "pitch": "+2Hz",
-      "volume": "+4%"
+      "en_voice": "en-US-AvaNeural",
+      "en_fallback_voice": "en-US-JennyNeural",
+      "rate": "+2%",
+      "en_rate": "-2%",
+      "pitch": "+1Hz",
+      "volume": "+2%"
     },
     "cust_family": {
       "label": "AYAH (KELUARGA)",
       "voice": "id-ID-ArdiNeural",
       "fallback_voice": "id-ID-ArdiNeural",
+      "en_voice": "en-US-GuyNeural",
+      "en_fallback_voice": "en-US-AndrewNeural",
       "rate": "-3%",
-      "pitch": "-10Hz",
+      "en_rate": "-4%",
+      "pitch": "-9Hz",
       "volume": "+0%"
     },
     "teammate": {
       "label": "REKAN TIM",
       "voice": "id-ID-GadisNeural",
       "fallback_voice": "id-ID-ArdiNeural",
-      "rate": "+6%",
-      "pitch": "+4Hz",
-      "volume": "+4%"
+      "en_voice": "en-US-AvaNeural",
+      "en_fallback_voice": "en-US-JennyNeural",
+      "rate": "+5%",
+      "en_rate": "+0%",
+      "pitch": "+3Hz",
+      "volume": "+3%"
     }
   },
   "scenes": [
@@ -79,7 +97,14 @@
           "speaker": "host",
           "mood": "warm",
           "vo_text": "Halo teman-teman, saya Billy dari Skechers. Hari ini kita belajar teknik Handling Multiple Customers, atau HMC.",
-          "tts_text": "Halo teman-teman... saya Billy dari Skecers. Hari ini, kita belajar teknik Hendling Maltipel Kastemers... atau Ha Em Ce.",
+          "tts_parts": [
+            { "lang": "id", "text": "Halo teman-teman, saya Billy dari", "display": "Halo teman-teman, saya Billy dari" },
+            { "lang": "en", "text": "Skechers.", "display": "Skechers." },
+            { "lang": "id", "text": "Hari ini, kita belajar teknik", "display": "Hari ini kita belajar teknik" },
+            { "lang": "en", "text": "Handling Multiple Customers,", "display": "Handling Multiple Customers," },
+            { "lang": "id", "text": "atau", "display": "atau" },
+            { "lang": "en", "text": "H. M. C.", "display": "HMC." }
+          ],
           "pause_after_ms": 500
         }
       ],
@@ -106,8 +131,12 @@
           "speaker": "host",
           "mood": "explain",
           "vo_text": "Intinya sederhana. Saat customer datang bersamaan, kita jeda obrolan dengan sopan, supaya tidak ada yang merasa diabaikan.",
-          "tts_text": "Intinya sederhana. Saat kastemer datang bersamaan... kita jeda obrolan dengan sopan, supaya tidak ada yang merasa diabaikan.",
-          "pause_after_ms": 550
+          "tts_parts": [
+            { "lang": "id", "text": "Intinya sederhana. Saat", "display": "Intinya sederhana. Saat" },
+            { "lang": "en", "text": "customer", "display": "customer" },
+            { "lang": "id", "text": "datang bersamaan, kita jeda obrolan dengan sopan, supaya tidak ada yang merasa diabaikan.", "display": "datang bersamaan, kita jeda obrolan dengan sopan, supaya tidak ada yang merasa diabaikan." }
+          ],
+          "pause_after_ms": 540
         }
       ],
       "highlights": {
@@ -132,8 +161,10 @@
           "speaker": "host",
           "mood": "observe",
           "vo_text": "Sebelum menyapa, lihat dulu situasinya. Ada yang datang sendiri, berdua bersama teman, bahkan sekeluarga sekaligus.",
-          "tts_text": "Sebelum menyapa... lihat dulu situasinya. Ada yang datang sendiri, berdua bersama teman... bahkan sekeluarga sekaligus.",
-          "pause_after_ms": 550
+          "tts_parts": [
+            { "lang": "id", "text": "Sebelum menyapa, lihat dulu situasinya. Ada yang datang sendiri, berdua bersama teman, bahkan sekeluarga sekaligus.", "display": "Sebelum menyapa, lihat dulu situasinya. Ada yang datang sendiri, berdua bersama teman, bahkan sekeluarga sekaligus." }
+          ],
+          "pause_after_ms": 540
         }
       ],
       "highlights": {
@@ -157,7 +188,12 @@
           "speaker": "host",
           "mood": "explain",
           "vo_text": "Langkah pertama adalah Engage. Buka obrolan dengan pertanyaan terbuka. Yuk, kita lihat contohnya di lorong running.",
-          "tts_text": "Langkah pertama adalah Engeij. Buka obrolan dengan pertanyaan terbuka. Yuk... kita lihat contohnya di lorong raning.",
+          "tts_parts": [
+            { "lang": "id", "text": "Langkah pertama adalah", "display": "Langkah pertama adalah" },
+            { "lang": "en", "text": "Engage.", "display": "Engage." },
+            { "lang": "id", "text": "Buka obrolan dengan pertanyaan terbuka. Yuk, kita lihat contohnya di lorong", "display": "Buka obrolan dengan pertanyaan terbuka. Yuk, kita lihat contohnya di lorong" },
+            { "lang": "en", "text": "running.", "display": "running." }
+          ],
           "pause_after_ms": 480
         }
       ],
@@ -184,7 +220,11 @@
           "action": "greet_a",
           "bubble": "Cari sepatu buat aktivitas apa, Kak?",
           "vo_text": "Halo Kak, selamat datang di Skechers. Hari ini lagi cari sepatu buat aktivitas apa?",
-          "tts_text": "Halo Kak! Selamat datang di Skecers. Hari ini lagi cari sepatu buat aktivitas apa?",
+          "tts_parts": [
+            { "lang": "id", "text": "Halo Kak, selamat datang di", "display": "Halo Kak, selamat datang di" },
+            { "lang": "en", "text": "Skechers.", "display": "Skechers." },
+            { "lang": "id", "text": "Hari ini lagi cari sepatu buat aktivitas apa?", "display": "Hari ini lagi cari sepatu buat aktivitas apa?" }
+          ],
           "pause_after_ms": 340
         },
         {
@@ -193,7 +233,9 @@
           "action": "reply_a",
           "bubble": "Lagi cari yang empuk buat lari pagi, Mas.",
           "vo_text": "Lagi cari yang empuk buat lari pagi, Mas.",
-          "tts_text": "Lagi cari yang empuk buat lari pagi, Mas.",
+          "tts_parts": [
+            { "lang": "id", "text": "Lagi cari yang empuk buat lari pagi, Mas.", "display": "Lagi cari yang empuk buat lari pagi, Mas." }
+          ],
           "pause_after_ms": 500
         }
       ],
@@ -218,7 +260,13 @@
           "speaker": "host",
           "mood": "explain",
           "vo_text": "Bagus. Nah, saat ada customer baru masuk, lakukan Disengage. Pamit sopan dan sebutkan nama kita. Mari kita praktikkan.",
-          "tts_text": "Bagus. Nah, saat ada kastemer baru masuk... lakukan Dis-engeij. Pamit sopan dan sebutkan nama kita. Mari kita praktikkan.",
+          "tts_parts": [
+            { "lang": "id", "text": "Bagus. Nah, saat ada", "display": "Bagus. Nah, saat ada" },
+            { "lang": "en", "text": "customer", "display": "customer" },
+            { "lang": "id", "text": "baru masuk, lakukan", "display": "baru masuk, lakukan" },
+            { "lang": "en", "text": "Disengage.", "display": "Disengage." },
+            { "lang": "id", "text": "Pamit sopan dan sebutkan nama kita. Mari kita praktikkan.", "display": "Pamit sopan dan sebutkan nama kita. Mari kita praktikkan." }
+          ],
           "pause_after_ms": 480
         }
       ],
@@ -245,7 +293,9 @@
           "action": "to_cust_a",
           "bubble": "Permisi sebentar ya Kak, saya Billy. Segera kembali!",
           "vo_text": "Permisi sebentar ya Kak, saya Billy. Saya sambut tamu sebelah dulu, nanti langsung kembali.",
-          "tts_text": "Permisi sebentar ya Kak, saya Billy. Saya sambut tamu sebelah dulu, nanti langsung kembali.",
+          "tts_parts": [
+            { "lang": "id", "text": "Permisi sebentar ya Kak, saya Billy. Saya sambut tamu sebelah dulu, nanti langsung kembali.", "display": "Permisi sebentar ya Kak, saya Billy. Saya sambut tamu sebelah dulu, nanti langsung kembali." }
+          ],
           "pause_after_ms": 380
         },
         {
@@ -254,7 +304,9 @@
           "action": "move_to_cust_b",
           "bubble": "Silakan dilihat dulu koleksi terbaru kami, Kak!",
           "vo_text": "Halo Kak, silakan dilihat dulu koleksi terbaru kami.",
-          "tts_text": "Halo Kak! Silakan dilihat dulu koleksi terbaru kami.",
+          "tts_parts": [
+            { "lang": "id", "text": "Halo Kak, silakan dilihat dulu koleksi terbaru kami.", "display": "Halo Kak, silakan dilihat dulu koleksi terbaru kami." }
+          ],
           "pause_after_ms": 300
         },
         {
@@ -263,7 +315,9 @@
           "action": "at_cust_b",
           "bubble": "Iya Mas, lagi cari buat jalan santai.",
           "vo_text": "Iya Mas, makasih. Lagi cari buat jalan santai.",
-          "tts_text": "Iya Mas, makasih. Lagi cari buat jalan santai.",
+          "tts_parts": [
+            { "lang": "id", "text": "Iya Mas, makasih. Lagi cari buat jalan santai.", "display": "Iya Mas, makasih. Lagi cari buat jalan santai." }
+          ],
           "pause_after_ms": 500
         }
       ],
@@ -289,7 +343,13 @@
           "speaker": "host",
           "mood": "explain",
           "vo_text": "Jangan pergi terlalu lama. Setelah menyapa tamu baru, langsung lakukan Re-engage untuk konfirmasi kenyamanan customer awal.",
-          "tts_text": "Jangan pergi terlalu lama. Setelah menyapa tamu baru... langsung lakukan Ri-engeij untuk konfirmasi kenyamanan kastemer awal.",
+          "tts_parts": [
+            { "lang": "id", "text": "Jangan pergi terlalu lama. Setelah menyapa tamu baru, langsung lakukan", "display": "Jangan pergi terlalu lama. Setelah menyapa tamu baru, langsung lakukan" },
+            { "lang": "en", "text": "Re-engage,", "display": "Re-engage" },
+            { "lang": "id", "text": "untuk konfirmasi kenyamanan", "display": "untuk konfirmasi kenyamanan" },
+            { "lang": "en", "text": "customer", "display": "customer" },
+            { "lang": "id", "text": "awal.", "display": "awal." }
+          ],
           "pause_after_ms": 480
         }
       ],
@@ -314,9 +374,13 @@
           "speaker": "billy_rp",
           "mood": "friendly",
           "action": "check_fitting",
-          "bubble": "Gimana fitting-nya, Kak? Pas dan nyaman?",
-          "vo_text": "Gimana Kak fitting-nya? Sudah pas dan nyaman di kaki?",
-          "tts_text": "Gimana Kak fitingnya? Sudah pas dan nyaman di kaki?",
+          "bubble": "Gimana fitting sepatunya, Kak? Pas dan nyaman?",
+          "vo_text": "Gimana Kak, fitting sepatunya? Sudah pas dan nyaman di kaki?",
+          "tts_parts": [
+            { "lang": "id", "text": "Gimana, Kak,", "display": "Gimana Kak," },
+            { "lang": "en", "text": "fitting", "display": "fitting" },
+            { "lang": "id", "text": "sepatunya? Sudah pas dan nyaman di kaki?", "display": "sepatunya? Sudah pas dan nyaman di kaki?" }
+          ],
           "pause_after_ms": 300
         },
         {
@@ -325,12 +389,14 @@
           "action": "satisfied",
           "bubble": "Pas banget Mas, ringan dan empuk!",
           "vo_text": "Pas banget Mas, ringan dan empuk. Saya ambil ini ya.",
-          "tts_text": "Pas banget Mas! Ringan dan empuk. Saya ambil ini ya.",
+          "tts_parts": [
+            { "lang": "id", "text": "Pas banget Mas! Ringan dan empuk. Saya ambil ini ya.", "display": "Pas banget Mas, ringan dan empuk. Saya ambil ini ya." }
+          ],
           "pause_after_ms": 520
         }
       ],
       "highlights": {
-        "fitting-nya": "gold",
+        "fitting": "gold",
         "nyaman": "blue",
         "Pas": "gold",
         "ringan": "blue",
@@ -351,7 +417,9 @@
           "speaker": "host",
           "mood": "serious",
           "vo_text": "Tapi bagaimana kalau satu keluarga datang dan belum mau ditinggal? Tetap tenang, libatkan mereka, dan minta bantuan tim.",
-          "tts_text": "Tapi bagaimana kalau satu keluarga datang... dan belum mau ditinggal? Tetap tenang, libatkan mereka, dan minta bantuan tim.",
+          "tts_parts": [
+            { "lang": "id", "text": "Tapi bagaimana kalau satu keluarga datang, dan belum mau ditinggal? Tetap tenang, libatkan mereka, dan minta bantuan tim.", "display": "Tapi bagaimana kalau satu keluarga datang dan belum mau ditinggal? Tetap tenang, libatkan mereka, dan minta bantuan tim." }
+          ],
           "pause_after_ms": 480
         }
       ],
@@ -378,7 +446,9 @@
           "action": "family_wait",
           "bubble": "Bentar ya Mas, masih bingung pilih ukuran buat anak.",
           "vo_text": "Bentar ya Mas, saya masih bingung pilih ukuran buat anak.",
-          "tts_text": "Bentar ya Mas, saya masih bingung pilih ukuran buat anak.",
+          "tts_parts": [
+            { "lang": "id", "text": "Bentar ya Mas, saya masih bingung pilih ukuran buat anak.", "display": "Bentar ya Mas, saya masih bingung pilih ukuran buat anak." }
+          ],
           "pause_after_ms": 340
         },
         {
@@ -387,7 +457,9 @@
           "action": "call_team",
           "bubble": "Silakan dicoba dulu Pak, rekan saya bantu sebelah ya!",
           "vo_text": "Siap Pak, silakan dicoba dulu. Rekan saya bantu tamu sebelah ya, saya tetap di sini.",
-          "tts_text": "Siap Pak, silakan dicoba dulu. Rekan saya bantu tamu sebelah ya, saya tetap di sini.",
+          "tts_parts": [
+            { "lang": "id", "text": "Siap Pak, silakan dicoba dulu. Rekan saya bantu tamu sebelah ya, saya tetap di sini.", "display": "Siap Pak, silakan dicoba dulu. Rekan saya bantu tamu sebelah ya, saya tetap di sini." }
+          ],
           "pause_after_ms": 280
         },
         {
@@ -396,7 +468,10 @@
           "action": "team_arrive",
           "bubble": "Siap Billy, saya bantu tamu di area casual!",
           "vo_text": "Siap Billy, saya langsung bantu tamu di area casual.",
-          "tts_text": "Siap Billy, saya langsung bantu tamu di area kasual.",
+          "tts_parts": [
+            { "lang": "id", "text": "Siap Billy, saya langsung bantu tamu di area", "display": "Siap Billy, saya langsung bantu tamu di area" },
+            { "lang": "en", "text": "casual.", "display": "casual." }
+          ],
           "pause_after_ms": 500
         }
       ],
@@ -422,7 +497,22 @@
           "speaker": "host",
           "mood": "energetic",
           "vo_text": "Meski toko ramai, tetap jalankan MAGIC. Meet and Greet dengan senyum tulus. Ask untuk membangun koneksi. Get Customer sesuai kebutuhannya. Inform teknologi kenyamanan Skechers. Dan Close dengan terima kasih hangat.",
-          "tts_text": "Meski toko ramai, tetap jalankan Mejik. Mit en Grit, dengan senyum tulus. Ask, untuk membangun koneksi. Get Kastemer, sesuai kebutuhannya. Inform, teknologi kenyamanan Skecers. Dan Klous, dengan terima kasih hangat.",
+          "tts_parts": [
+            { "lang": "id", "text": "Meski toko ramai, tetap jalankan", "display": "Meski toko ramai, tetap jalankan" },
+            { "lang": "en", "text": "Magic.", "display": "MAGIC." },
+            { "lang": "en", "text": "Meet and Greet,", "display": "Meet and Greet" },
+            { "lang": "id", "text": "dengan senyum tulus.", "display": "dengan senyum tulus." },
+            { "lang": "en", "text": "Ask,", "display": "Ask" },
+            { "lang": "id", "text": "untuk membangun koneksi.", "display": "untuk membangun koneksi." },
+            { "lang": "en", "text": "Get Customer,", "display": "Get Customer" },
+            { "lang": "id", "text": "sesuai kebutuhannya.", "display": "sesuai kebutuhannya." },
+            { "lang": "en", "text": "Inform,", "display": "Inform" },
+            { "lang": "id", "text": "teknologi kenyamanan", "display": "teknologi kenyamanan" },
+            { "lang": "en", "text": "Skechers.", "display": "Skechers." },
+            { "lang": "id", "text": "Dan", "display": "Dan" },
+            { "lang": "en", "text": "Close,", "display": "Close" },
+            { "lang": "id", "text": "dengan terima kasih hangat.", "display": "dengan terima kasih hangat." }
+          ],
           "pause_after_ms": 600
         }
       ],
@@ -455,7 +545,11 @@
           "speaker": "host",
           "mood": "warm",
           "vo_text": "Tiga kunci HMC: bahasa ramah, jangan pergi terlalu lama, dan selalu libatkan tim. Saya Billy, terima kasih sudah menyimak, dan semangat praktik di toko!",
-          "tts_text": "Tiga kunci Ha Em Ce... bahasa ramah, jangan pergi terlalu lama, dan selalu libatkan tim. Saya Billy. Terima kasih sudah menyimak... dan semangat praktik di toko!",
+          "tts_parts": [
+            { "lang": "id", "text": "Tiga kunci", "display": "Tiga kunci" },
+            { "lang": "en", "text": "H. M. C.,", "display": "HMC:" },
+            { "lang": "id", "text": "bahasa ramah, jangan pergi terlalu lama, dan selalu libatkan tim. Saya Billy, terima kasih sudah menyimak, dan semangat praktik di toko!", "display": "bahasa ramah, jangan pergi terlalu lama, dan selalu libatkan tim. Saya Billy, terima kasih sudah menyimak, dan semangat praktik di toko!" }
+          ],
           "pause_after_ms": 1200
         }
       ],

@@ -1,0 +1,36 @@
+name: Render Try-On Skechers Video
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install Python dependencies
+        run: |
+          pip install edge-tts playwright
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Render Video
+        run: python build.py
+
+      - name: Upload MP4 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tryon_skechers_nabil
+          path: build/tryon_skechers_nabil.mp4

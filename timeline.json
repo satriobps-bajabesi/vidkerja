@@ -9,25 +9,25 @@
   "voices": {
     "nabil": {
       "voice": "id-ID-ArdiNeural",
-      "rate": "+6%",
+      "rate": "+5%",
       "pitch": "+0Hz",
       "label": "NABIL • STAFF"
     },
     "nabil_host": {
       "voice": "id-ID-ArdiNeural",
-      "rate": "+5%",
+      "rate": "+4%",
       "pitch": "+0Hz",
       "label": "NABIL • PEMBAWA ACARA"
     },
     "customer_female": {
       "voice": "id-ID-GadisNeural",
-      "rate": "+4%",
+      "rate": "+3%",
       "pitch": "+2Hz",
       "label": "CUSTOMER"
     },
     "customer_male": {
       "voice": "id-ID-ArdiNeural",
-      "rate": "+9%",
+      "rate": "+8%",
       "pitch": "-18Hz",
       "label": "CUSTOMER"
     }
@@ -46,16 +46,16 @@
         {
           "speaker": "nabil_host",
           "gesture": "present",
-          "pad_after": 0.45,
+          "pad_after": 0.4,
           "text": "Halo teman-teman, saya Nabil dari Skechers. Menawarkan customer untuk try-on bisa menaikkan penjualan hingga 30 persen!",
-          "vo_text": "Halo teman-teman, saya Nabil dari Skechers. Menawarkan kastamer untuk trai-on bisa menaikkan penjualan hingga tiga puluh persen!"
+          "vo_text": "Halo teman-teman, saya Nabil dari Skechers. Menawarkan customer untuk try on bisa menaikkan penjualan hingga 30 persen!"
         },
         {
           "speaker": "nabil_host",
           "gesture": "open",
-          "pad_after": 0.4,
+          "pad_after": 0.35,
           "text": "Customer yang berinteraksi langsung dengan produk jauh lebih cenderung membeli lebih banyak.",
-          "vo_text": "Kastamer yang berinteraksi langsung dengan produk jauh lebih cenderung membeli lebih banyak."
+          "vo_text": "Customer yang berinteraksi langsung dengan produk jauh lebih cenderung membeli lebih banyak."
         }
       ]
     },
@@ -76,7 +76,7 @@
           "gesture": "point_up",
           "pad_after": 0.2,
           "text": "Pertama, mendorong customer mencoba produk untuk mendongkrak konversi penjualan.",
-          "vo_text": "Pertama, mendorong kastamer mencoba produk untuk mendongkrak konversi penjualan."
+          "vo_text": "Pertama, mendorong customer mencoba produk untuk mendongkrak konversi penjualan."
         },
         {
           "speaker": "nabil_host",
@@ -89,25 +89,33 @@
         {
           "speaker": "nabil_host",
           "active_item": 2,
-          "gesture": "present",
-          "pad_after": 0.45,
+          "gesture": "point_up",
+          "pad_after": 0.4,
           "text": "Ketiga, melatih kepercayaan diri staff sekaligus membangun customer yang loyal!",
-          "vo_text": "Ketiga, melatih kepercayaan diri staf sekaligus membangun kastamer yang loyal!"
+          "vo_text": "Ketiga, melatih kepercayaan diri staff sekaligus membangun customer yang loyal!"
         }
       ]
     },
     {
       "id": "s3_entrance",
       "layout": "entrance",
-      "top_pill": "ROLEPLAY • PINTU MASUK",
+      "top_pill": "PEMBAWA ACARA • PINTU MASUK",
       "badge": "LIHAT POLA KEDATANGAN",
       "dialog": [
         {
           "speaker": "nabil_host",
-          "active_group": "all",
+          "entrance_stage": "greet",
+          "gesture": "wave",
+          "pad_after": 0.2,
+          "text": "Perjalanan dimulai dari pintu masuk. Sambut setiap customer dengan hangat!",
+          "vo_text": "Perjalanan dimulai dari pintu masuk. Sambut setiap customer dengan hangat!"
+        },
+        {
+          "speaker": "nabil_host",
+          "entrance_stage": "groups",
           "pad_after": 0.45,
-          "text": "Perjalanan dimulai dari pintu masuk. Sambut hangat, lalu kenali siapa yang datang: Solo, Couple, Mom & Kids, atau Group.",
-          "vo_text": "Perjalanan dimulai dari pintu masuk. Sambut hangat, lalu kenali siapa yang datang: solo, kapel, mom end kids, atau grup."
+          "text": "Lalu kenali siapa yang datang: Solo, Couple, Mom & Kids, atau Group.",
+          "vo_text": "Lalu kenali siapa yang datang: solo, couple, mom and kids, atau group."
         }
       ]
     },
@@ -116,23 +124,39 @@
       "layout": "store_running_needs",
       "top_pill": "ROLEPLAY • LORONG RUNNING",
       "badge": "FINDING NEEDS",
-      "chips": ["Jenis Sepatu", "Warna", "Smartwatch"],
+      "chips": ["Jenis Sepatu", "Warna Sepatu", "Smartwatch"],
       "dialog": [
         {
           "speaker": "customer_female",
           "gesture_nabil": "listen",
-          "bubble": "Mas, cari sepatu buat jalan jauh nih.",
-          "pad_after": 0.25,
+          "bubble": "Cari sepatu buat jalan jauh nih.",
+          "chip_triggers": [],
+          "pad_after": 0.22,
           "text": "Mas, lagi cari sepatu buat jalan jauh nih.",
           "vo_text": "Mas, lagi cari sepatu buat jalan jauh nih."
         },
         {
           "speaker": "nabil",
           "gesture_nabil": "open",
-          "bubble": "Suka bantalan empuk atau membal, Kak?",
+          "bubble": "Running atau daily? Empuk atau membal?",
+          "chip_triggers": [],
+          "pad_after": 0.28,
+          "text": "Siap Kak! Untuk running atau daily? Lebih suka midsole empuk lembut atau membal?",
+          "vo_text": "Siap Kak! Untuk running atau daily? Lebih suka midsole empuk lembut atau membal?"
+        },
+        {
+          "speaker": "nabil_host",
+          "gesture_nabil": "listen",
+          "bubble": "",
+          "is_tip": true,
+          "chip_triggers": [
+            { "chip": 0, "at": 0.28 },
+            { "chip": 1, "at": 0.50 },
+            { "chip": 2, "at": 0.72 }
+          ],
           "pad_after": 0.45,
-          "text": "Siap Kak! Untuk running atau daily? Lebih suka midsole empuk lembut atau yang terasa membal?",
-          "vo_text": "Siap Kak! Untuk raning atau deili? Lebih suka midsol empuk lembut atau yang terasa membal?"
+          "text": "Sambil ngobrol, observasi juga jenis sepatu, warna sepatu, dan aksesori seperti smartwatch!",
+          "vo_text": "Sambil ngobrol, observasi juga jenis sepatu, warna sepatu, dan aksesori seperti smartwatch!"
         }
       ]
     },
@@ -148,18 +172,28 @@
           "gesture_nabil": "point_shoe",
           "bubble": "Best seller Glide Step! Coba dulu Kak!",
           "shoe_focus": 1,
-          "pad_after": 0.2,
+          "show_promo": false,
+          "chip_triggers": [
+            { "chip": 0, "at": 0.0 },
+            { "chip": 1, "at": 0.50 }
+          ],
+          "pad_after": 0.22,
           "text": "Ini produk terbaru dan best seller kita Kak, Hands Free Slip-ins dengan bantalan Glide Step yang empuk banget!",
-          "vo_text": "Ini produk terbaru dan bes seler kita Kak, Hends Fri Slip-ins dengan bantalan Glaid Step yang empuk banget!"
+          "vo_text": "Ini produk terbaru dan best seller kita Kak, Hands Free Slip-ins dengan bantalan Glide Step yang empuk banget!"
         },
         {
           "speaker": "nabil",
           "gesture_nabil": "offer_box",
-          "bubble": "Promo 20% 2 item! Pakai size berapa?",
-          "shoe_focus": 2,
+          "bubble": "Promo 20% 2 item! Size berapa Kak?",
+          "shoe_focus": 0,
+          "show_promo": true,
+          "chip_triggers": [
+            { "chip": 2, "at": 0.0 },
+            { "chip": 3, "at": 0.45 }
+          ],
           "pad_after": 0.45,
           "text": "Lagi promo 20% untuk 2 item juga. Coba pegang dan pakai dulu ya Kak, biasanya pakai size berapa?",
-          "vo_text": "Lagi promo dua puluh persen untuk dua aitem juga. Coba pegang dan pakai dulu ya Kak, biasanya pakai sais berapa?"
+          "vo_text": "Lagi promo 20 persen untuk 2 item juga. Coba pegang dan pakai dulu ya Kak, biasanya pakai size berapa?"
         }
       ]
     },
@@ -172,20 +206,25 @@
         {
           "speaker": "customer_female",
           "gesture_nabil": "listen",
+          "hold_shoe": true,
           "bubble": "Nyaman banget! Ada warna putih?",
           "show_socks": false,
-          "pad_after": 0.25,
+          "show_warehouse_note": false,
+          "pad_after": 0.22,
           "text": "Nyaman banget! Tapi ada warna putih nggak?",
           "vo_text": "Nyaman banget! Tapi ada warna putih nggak?"
         },
         {
           "speaker": "nabil",
           "gesture_nabil": "offer_box",
-          "bubble": "Coba display dulu, saya ambilkan putih!",
+          "hold_shoe": true,
+          "bubble": "Pakai display dulu, putih saya ambilkan!",
           "show_socks": true,
+          "show_socks_at": 0.56,
+          "show_warehouse_note": true,
           "pad_after": 0.45,
           "text": "Kakak pakai yang display dulu ya sambil saya ambilkan warna putih di gudang. Sekalian kaus kakinya Kak biar makin nyaman!",
-          "vo_text": "Kakak pakai yang displei dulu ya sambil saya ambilkan warna putih di gudang. Sekalian kaus kakinya Kak biar makin nyaman!"
+          "vo_text": "Kakak pakai yang display dulu ya sambil saya ambilkan warna putih di gudang. Sekalian kaus kakinya Kak biar makin nyaman!"
         }
       ]
     },
@@ -197,15 +236,19 @@
       "dialog": [
         {
           "speaker": "customer_male",
+          "cust_mood": "hurry",
+          "cust_gesture": "decline",
           "gesture_nabil": "listen",
           "step_back": false,
           "bubble": "Nanti dulu deh Mas, lagi buru-buru.",
-          "pad_after": 0.25,
+          "pad_after": 0.22,
           "text": "Nanti dulu deh Mas, saya cuma lihat-lihat aja, agak buru-buru.",
           "vo_text": "Nanti dulu deh Mas, saya cuma lihat-lihat aja, agak buru-buru."
         },
         {
           "speaker": "nabil",
+          "cust_mood": "hurry",
+          "cust_gesture": "relax",
           "gesture_nabil": "step_back",
           "step_back": true,
           "bubble": "Tidak apa-apa Kak, panggil saya ya!",
@@ -221,25 +264,26 @@
       "top_pill": "PEMBAWA ACARA • STUDIO BRIEFING",
       "badge": "YANG HARUS DIHINDARI",
       "items": [
-        { "key": "✕", "title": "Jangan Memaksa atau Agresif", "desc": "Hormati keputusan saat customer menolak" },
-        { "key": "✕", "title": "Jangan Abaikan Sinyal", "desc": "Mundur selangkah jika kurang nyaman" },
-        { "key": "✕", "title": "Jangan Komentar Pribadi", "desc": "Fokus ke produk, bukan bentuk tubuh" },
-        { "key": "✕", "title": "Jangan Bandingkan Negatif", "desc": "Tonjolkan keunggulan tanpa merendahkan" }
+        { "key": "1", "title": "Jangan Memaksa atau Agresif", "desc": "Hormati keputusan saat customer menolak" },
+        { "key": "2", "title": "Jangan Abaikan Sinyal", "desc": "Mundur selangkah jika kurang nyaman" },
+        { "key": "3", "title": "Jangan Ikuti Terus-Menerus", "desc": "Beri ruang, jangan terburu-buru" },
+        { "key": "4", "title": "Jangan Komentar Pribadi", "desc": "Fokus ke produk, bukan bentuk tubuh" },
+        { "key": "5", "title": "Jangan Bandingkan Negatif", "desc": "Tonjolkan keunggulan tanpa merendahkan" }
       ],
       "dialog": [
         {
           "speaker": "nabil_host",
           "active_item": 0,
           "gesture": "open",
-          "pad_after": 0.16,
+          "pad_after": 0.14,
           "text": "Jangan memaksa saat customer menolak.",
-          "vo_text": "Jangan memaksa saat kastamer menolak."
+          "vo_text": "Jangan memaksa saat customer menolak."
         },
         {
           "speaker": "nabil_host",
           "active_item": 1,
           "gesture": "point_up",
-          "pad_after": 0.16,
+          "pad_after": 0.14,
           "text": "Jangan abaikan sinyal ketidaknyamanan mereka.",
           "vo_text": "Jangan abaikan sinyal ketidaknyamanan mereka."
         },
@@ -247,17 +291,25 @@
           "speaker": "nabil_host",
           "active_item": 2,
           "gesture": "open",
-          "pad_after": 0.16,
+          "pad_after": 0.14,
+          "text": "Jangan mengikuti terus-menerus atau membuat mereka terburu-buru.",
+          "vo_text": "Jangan mengikuti terus-menerus atau membuat mereka terburu-buru."
+        },
+        {
+          "speaker": "nabil_host",
+          "active_item": 3,
+          "gesture": "point_up",
+          "pad_after": 0.14,
           "text": "Jangan memberi komentar pribadi soal ukuran atau bentuk tubuh.",
           "vo_text": "Jangan memberi komentar pribadi soal ukuran atau bentuk tubuh."
         },
         {
           "speaker": "nabil_host",
-          "active_item": 3,
+          "active_item": 4,
           "gesture": "present",
           "pad_after": 0.45,
           "text": "Dan jangan membandingkan sepatu customer secara negatif.",
-          "vo_text": "Dan jangan membandingkan sepatu kastamer secara negatif."
+          "vo_text": "Dan jangan membandingkan sepatu customer secara negatif."
         }
       ]
     },
@@ -276,7 +328,7 @@
           "gesture": "wave",
           "pad_after": 1.1,
           "text": "Terapkan try-on di setiap shift ya! Saya Nabil dari Skechers, terima kasih dan selamat mencoba!",
-          "vo_text": "Terapkan trai-on di setiap sif ya! Saya Nabil dari Skechers, terima kasih dan selamat mencoba!"
+          "vo_text": "Terapkan try on di setiap shift ya! Saya Nabil dari Skechers, terima kasih dan selamat mencoba!"
         }
       ]
     }

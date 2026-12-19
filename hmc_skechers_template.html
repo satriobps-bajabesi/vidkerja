@@ -10,7 +10,7 @@
     width: 1080px;
     height: 1920px;
     overflow: hidden;
-    background: #0b1120;
+    background: #101828;
     font-family: "Liberation Sans", "DejaVu Sans", -apple-system, Arial, sans-serif;
   }
   #stage {
@@ -18,7 +18,7 @@
     width: 1080px;
     height: 1920px;
     overflow: hidden;
-    background: #0b1120;
+    background: #101828;
   }
   svg#sceneSvg {
     position: absolute;
@@ -29,129 +29,121 @@
   }
   #modePill {
     position: absolute;
-    top: 52px;
-    left: 56px;
+    top: 88px;
+    left: 54px;
     z-index: 22;
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    padding: 10px 22px;
+    padding: 11px 24px;
     border-radius: 999px;
-    background: rgba(10, 15, 28, 0.78);
-    border: 2px solid rgba(255, 255, 255, 0.16);
+    background: rgba(15, 23, 42, 0.72);
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
     color: #f8fafc;
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 800;
     letter-spacing: 2px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
     pointer-events: none;
   }
   #modeDot {
-    width: 12px;
-    height: 12px;
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
-    background: #f7c259;
-    box-shadow: 0 0 10px #f7c259;
+    background: #f5b942;
+    box-shadow: 0 0 12px #f5b942;
   }
   #modePill.roleplay #modeDot {
     background: #38bdf8;
-    box-shadow: 0 0 10px #38bdf8;
+    box-shadow: 0 0 12px #38bdf8;
   }
   #subtitleLayer {
     position: absolute;
-    top: 124px;
-    left: 58px;
-    right: 58px;
+    bottom: 206px;
+    left: 60px;
+    right: 60px;
     text-align: center;
     pointer-events: none;
-    z-index: 20;
+    z-index: 24;
     display: flex;
     flex-direction: column;
     align-items: center;
   }
   #subtitleBox {
-    max-width: 960px;
-    padding: 16px 28px;
-    border-radius: 22px;
-    background: rgba(9, 14, 26, 0.80);
-    border: 1.5px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    max-width: 930px;
+    padding: 20px 34px;
+    border-radius: 26px;
+    background: linear-gradient(180deg, rgba(13, 21, 38, 0.86) 0%, rgba(9, 14, 26, 0.92) 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     opacity: 0;
   }
   #subtitleSpeaker {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 800;
-    letter-spacing: 2.2px;
+    letter-spacing: 2.4px;
     color: #f7c259;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     text-transform: uppercase;
   }
   #subtitleSpeaker.rp { color: #56c2ff; }
-  #subtitleSpeaker.cust { color: #a7f3d0; }
+  #subtitleSpeaker.cust { color: #6ee7b7; }
   #subtitleText {
-    font-size: 40px;
-    line-height: 1.32;
+    font-size: 38px;
+    line-height: 1.38;
     font-weight: 700;
     letter-spacing: -0.2px;
-    color: #f4efe6;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.78);
+    color: #f8fafc;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
   }
   .w {
     display: inline-block;
     margin: 0 5px;
-    opacity: 0.42;
-    color: #f2ece2;
+    opacity: 0.46;
+    color: #e2e8f0;
     transform: translateY(0px) scale(1);
   }
-  .w.spoken { opacity: 1; }
-  .w.active { opacity: 1; transform: translateY(-2px) scale(1.06); }
+  .w.spoken { opacity: 1; color: #f8fafc; }
+  .w.active { opacity: 1; transform: translateY(-2px) scale(1.06); color: #ffffff; }
   .w.hl-gold.spoken, .w.hl-gold.active {
-    color: #f7c259;
-    text-shadow: 0 0 16px rgba(245, 180, 65, 0.55), 0 2px 10px rgba(0, 0, 0, 0.85);
+    color: #fbbf24;
+    text-shadow: 0 0 16px rgba(251, 191, 36, 0.45), 0 2px 8px rgba(0, 0, 0, 0.8);
   }
   .w.hl-blue.spoken, .w.hl-blue.active {
-    color: #56c2ff;
-    text-shadow: 0 0 16px rgba(56, 189, 248, 0.55), 0 2px 10px rgba(0, 0, 0, 0.85);
+    color: #38bdf8;
+    text-shadow: 0 0 16px rgba(56, 189, 248, 0.45), 0 2px 8px rgba(0, 0, 0, 0.8);
   }
   .w.hl-red.spoken, .w.hl-red.active {
-    color: #ff6e61;
-    text-shadow: 0 0 16px rgba(255, 92, 78, 0.55), 0 2px 10px rgba(0, 0, 0, 0.85);
+    color: #fb7185;
+    text-shadow: 0 0 16px rgba(251, 113, 133, 0.45), 0 2px 8px rgba(0, 0, 0, 0.8);
   }
   #footnote {
     position: absolute;
-    bottom: 132px;
-    left: 44px;
-    right: 44px;
+    bottom: 118px;
+    left: 52px;
+    right: 52px;
     text-align: center;
-    font-size: 24px;
-    letter-spacing: 0.6px;
-    color: rgba(240, 234, 224, 0.62);
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.86);
-    z-index: 20;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: rgba(241, 245, 249, 0.62);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    z-index: 23;
     pointer-events: none;
   }
-  #letterboxTop, #letterboxBottom {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 26px;
-    background: #060912;
-    z-index: 25;
-    pointer-events: none;
-  }
-  #letterboxTop { top: 0; }
-  #letterboxBottom { bottom: 0; }
   #vignette {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    z-index: 15;
-    background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 56%, rgba(5,8,16,0.52) 100%);
+    z-index: 18;
+    background:
+      linear-gradient(180deg, rgba(10, 15, 28, 0.36) 0%, rgba(10, 15, 28, 0) 14%, rgba(10, 15, 28, 0) 68%, rgba(8, 13, 24, 0.72) 84%, rgba(6, 10, 20, 0.90) 100%),
+      radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 60%, rgba(6,10,20,0.34) 100%);
   }
   #fadeOverlay {
     position: absolute;
     inset: 0;
-    background: #070b14;
+    background: #0b1120;
     opacity: 0;
     pointer-events: none;
     z-index: 30;
@@ -162,93 +154,162 @@
 <div id="stage">
   <svg id="sceneSvg" viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <clipPath id="groundClip"><rect x="0" y="0" width="1080" height="1290" /></clipPath>
+      <clipPath id="actorClip"><rect x="0" y="0" width="1080" height="1435" /></clipPath>
       <clipPath id="slideClip"><rect x="0" y="0" width="1080" height="1920" /></clipPath>
 
-      <!-- Studio / Host gradients -->
       <linearGradient id="studioWall" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#0d1424"/><stop offset="58%" stop-color="#19253f"/><stop offset="100%" stop-color="#0d1320"/>
+        <stop offset="0%" stop-color="#1e293b"/>
+        <stop offset="55%" stop-color="#2c3a52"/>
+        <stop offset="100%" stop-color="#1a2436"/>
       </linearGradient>
-      <linearGradient id="deskGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#334155"/><stop offset="10%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0c111d"/>
+      <linearGradient id="slatGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#6b442a"/>
+        <stop offset="50%" stop-color="#8b5a36"/>
+        <stop offset="100%" stop-color="#4e301d"/>
+      </linearGradient>
+      <linearGradient id="deskTopGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#475569"/>
+        <stop offset="18%" stop-color="#334155"/>
+        <stop offset="100%" stop-color="#131c2e"/>
       </linearGradient>
       <linearGradient id="warmCone" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#ffe7ad" stop-opacity="0.34"/><stop offset="100%" stop-color="#f5b055" stop-opacity="0.01"/>
+        <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.01"/>
       </linearGradient>
 
-      <!-- Entrance mall storefront -->
+      <linearGradient id="mallWall" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#cbd5e1"/>
+        <stop offset="55%" stop-color="#e2e8f0"/>
+        <stop offset="100%" stop-color="#94a3b8"/>
+      </linearGradient>
       <linearGradient id="mallGlass" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#dbeafe"/><stop offset="55%" stop-color="#93c5fd"/><stop offset="100%" stop-color="#60a5fa"/>
+        <stop offset="0%" stop-color="#e0f2fe"/>
+        <stop offset="50%" stop-color="#bae6fd"/>
+        <stop offset="100%" stop-color="#7dd3fc"/>
       </linearGradient>
-      <linearGradient id="floorLight" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#334155"/><stop offset="15%" stop-color="#1f2937"/><stop offset="100%" stop-color="#0f172a"/>
+      <linearGradient id="terrazzoFloor" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#64748b"/>
+        <stop offset="28%" stop-color="#334155"/>
+        <stop offset="100%" stop-color="#0f172a"/>
       </linearGradient>
 
-      <!-- Running aisle -->
       <linearGradient id="runWall" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#0c1b33"/><stop offset="60%" stop-color="#163259"/><stop offset="100%" stop-color="#0c1829"/>
+        <stop offset="0%" stop-color="#1e3a5f"/>
+        <stop offset="52%" stop-color="#2c5282"/>
+        <stop offset="100%" stop-color="#172a46"/>
+      </linearGradient>
+      <linearGradient id="runFloor" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#3b5272"/>
+        <stop offset="30%" stop-color="#1e2f48"/>
+        <stop offset="100%" stop-color="#0b1526"/>
       </linearGradient>
       <linearGradient id="cyanGlow" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/><stop offset="100%" stop-color="#0284c7" stop-opacity="0.02"/>
+        <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#0284c7" stop-opacity="0.01"/>
       </linearGradient>
 
-      <!-- Casual zone -->
       <linearGradient id="casualWall" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#272033"/><stop offset="55%" stop-color="#3b304d"/><stop offset="100%" stop-color="#1c1726"/>
+        <stop offset="0%" stop-color="#4d4039"/>
+        <stop offset="50%" stop-color="#66554a"/>
+        <stop offset="100%" stop-color="#3a302b"/>
+      </linearGradient>
+      <linearGradient id="casualFloor" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#524640"/>
+        <stop offset="32%" stop-color="#2b2421"/>
+        <stop offset="100%" stop-color="#120f0e"/>
       </linearGradient>
       <linearGradient id="oakGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#b47b4a"/><stop offset="100%" stop-color="#6e4524"/>
+        <stop offset="0%" stop-color="#d49e6a"/>
+        <stop offset="100%" stop-color="#8b5a2b"/>
       </linearGradient>
 
-      <!-- Fitting bench -->
       <linearGradient id="fitWall" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#1d2233"/><stop offset="60%" stop-color="#2b314a"/><stop offset="100%" stop-color="#141826"/>
+        <stop offset="0%" stop-color="#2b354d"/>
+        <stop offset="55%" stop-color="#3d4b6b"/>
+        <stop offset="100%" stop-color="#212a3e"/>
       </linearGradient>
       <linearGradient id="mirrorGlass" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.45"/>
-        <stop offset="45%" stop-color="#475569" stop-opacity="0.25"/>
-        <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.42"/>
+        <stop offset="0%" stop-color="#f1f5f9" stop-opacity="0.62"/>
+        <stop offset="45%" stop-color="#94a3b8" stop-opacity="0.28"/>
+        <stop offset="100%" stop-color="#e2e8f0" stop-opacity="0.48"/>
       </linearGradient>
 
-      <!-- Crowd floor & Magic stage -->
       <linearGradient id="crowdWall" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#1b152a"/><stop offset="60%" stop-color="#2d2040"/><stop offset="100%" stop-color="#130f1e"/>
+        <stop offset="0%" stop-color="#2d324c"/>
+        <stop offset="55%" stop-color="#404666"/>
+        <stop offset="100%" stop-color="#23283d"/>
       </linearGradient>
       <linearGradient id="magicWall" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#0b132b"/><stop offset="55%" stop-color="#162952"/><stop offset="100%" stop-color="#090f20"/>
+        <stop offset="0%" stop-color="#0f2552"/>
+        <stop offset="52%" stop-color="#1d3d7a"/>
+        <stop offset="100%" stop-color="#0c1c3d"/>
       </linearGradient>
 
-      <!-- Character materials -->
-      <linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#edc2a1"/><stop offset="68%" stop-color="#dfa982"/><stop offset="100%" stop-color="#c38960"/>
-      </linearGradient>
+      <radialGradient id="skinGrad" cx="38%" cy="32%" r="72%">
+        <stop offset="0%" stop-color="#f5cfb0"/>
+        <stop offset="68%" stop-color="#e2ab82"/>
+        <stop offset="100%" stop-color="#c4855a"/>
+      </radialGradient>
+      <radialGradient id="skinLight" cx="38%" cy="32%" r="72%">
+        <stop offset="0%" stop-color="#fbe0ca"/>
+        <stop offset="68%" stop-color="#ebbc99"/>
+        <stop offset="100%" stop-color="#cf966e"/>
+      </radialGradient>
       <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#2b2632"/><stop offset="55%" stop-color="#17141d"/><stop offset="100%" stop-color="#0d0b11"/>
+        <stop offset="0%" stop-color="#362f40"/>
+        <stop offset="55%" stop-color="#1a1622"/>
+        <stop offset="100%" stop-color="#0d0b12"/>
       </linearGradient>
       <linearGradient id="hostCoat" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#334155"/><stop offset="60%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/>
+        <stop offset="0%" stop-color="#475569"/>
+        <stop offset="52%" stop-color="#1e293b"/>
+        <stop offset="100%" stop-color="#0f172a"/>
       </linearGradient>
       <linearGradient id="crewTee" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#1d4ed8"/><stop offset="60%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0f2559"/>
+        <stop offset="0%" stop-color="#2563eb"/>
+        <stop offset="55%" stop-color="#1d4ed8"/>
+        <stop offset="100%" stop-color="#1e3a8a"/>
       </linearGradient>
-      <linearGradient id="boxGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#0d74c7"/><stop offset="100%" stop-color="#074480"/>
+      <linearGradient id="boxFront" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0284c7"/>
+        <stop offset="100%" stop-color="#075985"/>
+      </linearGradient>
+      <linearGradient id="boxSide" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0369a1"/>
+        <stop offset="100%" stop-color="#082f49"/>
+      </linearGradient>
+      <linearGradient id="boxLid" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#38bdf8"/>
+        <stop offset="100%" stop-color="#0284c7"/>
+      </linearGradient>
+      <linearGradient id="actorFadeScrim" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0f172a" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#0b1120" stop-opacity="0.78"/>
       </linearGradient>
       <linearGradient id="outroCardGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#1b2338" stop-opacity="0.96"/><stop offset="100%" stop-color="#0f1421" stop-opacity="0.98"/>
+        <stop offset="0%" stop-color="#1e293b" stop-opacity="0.96"/>
+        <stop offset="100%" stop-color="#0f172a" stop-opacity="0.98"/>
       </linearGradient>
       <linearGradient id="goldBorderGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#f7cc70"/><stop offset="50%" stop-color="#4fb9ff"/><stop offset="100%" stop-color="#f7c259"/>
+        <stop offset="0%" stop-color="#fde047"/>
+        <stop offset="50%" stop-color="#38bdf8"/>
+        <stop offset="100%" stop-color="#fbbf24"/>
       </linearGradient>
+      <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.46"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      </radialGradient>
 
       <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
-        <feGaussianBlur stdDeviation="7" result="blur"/>
+        <feGaussianBlur stdDeviation="8" result="blur"/>
         <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="dropShadow" x="-25%" y="-25%" width="150%" height="160%">
+        <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.35"/>
       </filter>
     </defs>
 
     <g id="slideLayer" clip-path="url(#slideClip)"></g>
-    <g id="overlayLayer"></g>
   </svg>
 
   <div id="vignette"></div>
@@ -260,19 +321,16 @@
     </div>
   </div>
   <div id="footnote"></div>
-  <div id="letterboxTop"></div>
-  <div id="letterboxBottom"></div>
   <div id="fadeOverlay"></div>
 </div>
 
 <script>
 (function() {
-  const W = 1080, H = 1920, GROUND_Y = 1290, SUB_CHUNK = 7;
+  const W = 1080, H = 1920, WALL_Y = 1235, GROUND_Y = 1350, SUB_CHUNK = 7;
   let TL = null;
   let lastSubKey = "";
 
   const slideLayer = document.getElementById("slideLayer");
-  const overlayLayer = document.getElementById("overlayLayer");
   const modePill = document.getElementById("modePill");
   const modeLabel = document.getElementById("modeLabel");
   const subBox = document.getElementById("subtitleBox");
@@ -398,7 +456,7 @@
       const wd = line.words[i];
       if (ms >= wd.start_ms && ms <= wd.end_ms) {
         const p = (ms - wd.start_ms) / Math.max(1, wd.end_ms - wd.start_ms);
-        const syll = 0.55 + 0.45 * Math.abs(Math.sin(p * Math.PI * 2.5));
+        const syll = 0.52 + 0.48 * Math.abs(Math.sin(p * Math.PI * 2.6));
         return clamp(syll * Math.sin(p * Math.PI) * 1.15, 0.14, 1.0);
       }
     }
@@ -410,375 +468,448 @@
     return cycle > 3430 ? Math.sin(((cycle - 3430) / 170) * Math.PI) : 0;
   }
 
-  function drawMotes(ms, count, color, yMin, ySpan) {
+  function drawBokeh(ms, count, color, yMin, ySpan) {
     const t = ms / 1000;
     let out = "";
     for (let i = 0; i < count; i++) {
-      const mx = ((i * 97 + t * (10 + (i % 4) * 4)) % 1120) - 20;
-      const my = yMin + ((i * 131 + Math.sin(t * 0.8 + i) * 24) % ySpan);
-      out += `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="${(1.8 + (i % 3) * 1.1).toFixed(1)}" fill="${color}" opacity="${(0.14 + (i % 3) * 0.07).toFixed(2)}"/>`;
+      const mx = ((i * 113 + t * (9 + (i % 4) * 4)) % 1180) - 50;
+      const my = yMin + ((i * 149 + Math.sin(t * 0.7 + i) * 26) % ySpan);
+      const r = (i % 3 === 0 ? 16 : 4) + (i % 4) * 1.6;
+      const op = i % 3 === 0 ? 0.055 : 0.18;
+      out += `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="${r.toFixed(1)}" fill="${color}" opacity="${op}"/>`;
     }
     return out;
   }
 
-  function drawFloorTiles(colorGrad) {
+  function drawPerspectiveFloor(gradId) {
     return `
-      <rect x="0" y="${GROUND_Y}" width="${W}" height="${H - GROUND_Y}" fill="${colorGrad}"/>
-      <rect x="0" y="${GROUND_Y}" width="${W}" height="8" fill="#64748b" opacity="0.65"/>
-      <g opacity="0.10" stroke="#e2e8f0" stroke-width="2">
-        <line x1="120" y1="${GROUND_Y}" x2="-80" y2="${H}"/>
-        <line x1="360" y1="${GROUND_Y}" x2="260" y2="${H}"/>
-        <line x1="540" y1="${GROUND_Y}" x2="540" y2="${H}"/>
-        <line x1="720" y1="${GROUND_Y}" x2="820" y2="${H}"/>
-        <line x1="960" y1="${GROUND_Y}" x2="1160" y2="${H}"/>
-        <line x1="0" y1="${GROUND_Y + 125}" x2="${W}" y2="${GROUND_Y + 125}"/>
-        <line x1="0" y1="${GROUND_Y + 295}" x2="${W}" y2="${GROUND_Y + 295}"/>
+      <rect x="-80" y="${WALL_Y}" width="${W + 160}" height="${H - WALL_Y + 80}" fill="url(#${gradId})"/>
+      <rect x="-80" y="${WALL_Y}" width="${W + 160}" height="10" fill="#0f172a" opacity="0.28"/>
+      <rect x="-80" y="${WALL_Y - 2}" width="${W + 160}" height="3" fill="#ffffff" opacity="0.16"/>
+      <g opacity="0.12" stroke="#f8fafc" stroke-width="2">
+        <line x1="120" y1="${WALL_Y}" x2="-220" y2="${H}"/>
+        <line x1="330" y1="${WALL_Y}" x2="180" y2="${H}"/>
+        <line x1="540" y1="${WALL_Y}" x2="540" y2="${H}"/>
+        <line x1="750" y1="${WALL_Y}" x2="900" y2="${H}"/>
+        <line x1="960" y1="${WALL_Y}" x2="1300" y2="${H}"/>
+        <line x1="-80" y1="${WALL_Y + 90}" x2="${W + 80}" y2="${WALL_Y + 90}"/>
+        <line x1="-80" y1="${WALL_Y + 230}" x2="${W + 80}" y2="${WALL_Y + 230}"/>
+        <line x1="-80" y1="${WALL_Y + 420}" x2="${W + 80}" y2="${WALL_Y + 420}"/>
       </g>
     `;
   }
 
-  function drawHostStudio(ms) {
-    let slats = "";
-    for (let x = 36; x < 1060; x += 68) {
-      slats += `<rect x="${x}" y="0" width="22" height="${GROUND_Y}" fill="#2b211d" opacity="0.52"/>`;
+  function drawShoeSilhouette(x, y, color, accent, scale) {
+    const s = scale || 1;
+    return `
+      <g transform="translate(${x}, ${y}) scale(${s})">
+        <ellipse cx="48" cy="4" rx="50" ry="6" fill="#000" opacity="0.22"/>
+        <path d="M4,0 L94,0 C106,0 110,-12 96,-19 L72,-28 C60,-34 50,-32 42,-23 L24,-19 C12,-16 0,-12 0,-4 Z" fill="${color}"/>
+        <path d="M2,0 L98,0 C100,4 94,7 84,7 L12,7 C4,7 0,4 2,0 Z" fill="#f8fafc"/>
+        <path d="M44,-17 Q60,-10 78,-15" fill="none" stroke="${accent}" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+    `;
+  }
+
+  function getEnvironment(location, ms) {
+    if (location === "store_entrance") {
+      return {
+        bg: `
+          <rect x="-80" y="-40" width="${W + 160}" height="${H + 80}" fill="url(#mallWall)"/>
+          <rect x="74" y="340" width="932" height="${WALL_Y - 340}" rx="10" fill="url(#mallGlass)" opacity="0.92"/>
+          <rect x="74" y="340" width="932" height="122" fill="#0f2957"/>
+          <text x="540" y="420" text-anchor="middle" font-size="52" font-weight="900" fill="#f8fafc" letter-spacing="14">SKECHERS</text>
+          <rect x="74" y="460" width="932" height="8" fill="#38bdf8"/>
+          <polygon points="180,468 410,468 230,${WALL_Y} 74,${WALL_Y}" fill="#ffffff" opacity="0.24"/>
+          <polygon points="620,468 820,468 650,${WALL_Y} 440,${WALL_Y}" fill="#ffffff" opacity="0.16"/>
+          <rect x="74" y="340" width="932" height="${WALL_Y - 340}" rx="10" fill="none" stroke="#1e293b" stroke-width="18"/>
+          <line x1="540" y1="468" x2="540" y2="${WALL_Y}" stroke="#1e293b" stroke-width="14"/>
+          <rect x="500" y="830" width="12" height="165" rx="6" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+          <rect x="568" y="830" width="12" height="165" rx="6" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+          ${drawPerspectiveFloor("terrazzoFloor")}
+        `,
+        mid: `
+          <rect x="0" y="340" width="76" height="${WALL_Y - 340}" fill="#1e293b"/>
+          <rect x="1004" y="340" width="76" height="${WALL_Y - 340}" fill="#1e293b"/>
+          <polygon points="285,${WALL_Y + 26} 795,${WALL_Y + 26} 885,${WALL_Y + 122} 195,${WALL_Y + 122}" fill="#0f2957" stroke="#38bdf8" stroke-width="3" opacity="0.88"/>
+          <text x="540" y="${WALL_Y + 86}" text-anchor="middle" font-size="28" font-weight="900" fill="#e0f2fe" letter-spacing="8">WELCOME</text>
+        `,
+        fg: drawBokeh(ms, 8, "#ffffff", 360, 740)
+      };
     }
-    return `
-      <rect width="${W}" height="${H}" fill="url(#studioWall)"/>
-      <g opacity="0.9">${slats}</g>
-      <polygon points="300,0 780,0 960,${GROUND_Y} 120,${GROUND_Y}" fill="url(#warmCone)"/>
-      <rect x="330" y="322" width="420" height="64" rx="14" fill="#0d1b33" stroke="#f7c259" stroke-width="2.5" opacity="0.9"/>
-      <text x="540" y="365" text-anchor="middle" font-size="30" font-weight="900" fill="#fef3c7" letter-spacing="8">SKECHERS</text>
-      <rect x="78" y="640" width="200" height="650" rx="12" fill="#0b1222" fill-opacity="0.72" stroke="#334155" stroke-width="2"/>
-      <rect x="802" y="640" width="200" height="650" rx="12" fill="#0b1222" fill-opacity="0.72" stroke="#334155" stroke-width="2"/>
-      <circle cx="178" cy="790" r="46" fill="#38bdf8" opacity="0.14"/>
-      <circle cx="902" cy="790" r="46" fill="#f7c259" opacity="0.14"/>
-      ${drawMotes(ms, 12, "#ffe5aa", 420, 740)}
-      <rect x="0" y="${GROUND_Y}" width="${W}" height="${H - GROUND_Y}" fill="url(#deskGrad)"/>
-      <rect x="0" y="${GROUND_Y}" width="${W}" height="10" fill="#f7c259" opacity="0.65"/>
-      <rect x="0" y="${GROUND_Y + 10}" width="${W}" height="28" fill="#ffffff" opacity="0.05"/>
-      <g transform="translate(835, ${GROUND_Y})">
-        <ellipse cx="0" cy="-2" rx="34" ry="8" fill="#0f172a"/>
-        <rect x="-5" y="-110" width="10" height="108" fill="#475569"/>
-        <rect x="-18" y="-144" width="36" height="44" rx="16" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/>
-        <line x1="-10" y1="-128" x2="10" y2="-128" stroke="#64748b" stroke-width="2"/>
-        <line x1="-10" y1="-116" x2="10" y2="-116" stroke="#64748b" stroke-width="2"/>
-      </g>
-    `;
-  }
 
-  function drawStoreEntrance(ms) {
-    return `
-      <rect width="${W}" height="${H}" fill="#172554"/>
-      <rect x="92" y="340" width="896" height="${GROUND_Y - 340}" rx="12" fill="url(#mallGlass)" opacity="0.88"/>
-      <g opacity="0.28">
-        <rect x="92" y="640" width="896" height="18" fill="#1e3a8a"/>
-        <rect x="92" y="880" width="896" height="22" fill="#0f172a"/>
-        <line x1="180" y1="640" x2="460" y2="880" stroke="#1e293b" stroke-width="18"/>
-        <rect x="260" y="420" width="180" height="140" rx="8" fill="#fff" opacity="0.5"/>
-        <rect x="640" y="420" width="210" height="140" rx="8" fill="#fff" opacity="0.4"/>
-      </g>
-      <rect x="92" y="340" width="896" height="${GROUND_Y - 340}" rx="12" fill="none" stroke="#1e293b" stroke-width="18"/>
-      <line x1="540" y1="340" x2="540" y2="${GROUND_Y}" stroke="#1e293b" stroke-width="14"/>
-      <rect x="502" y="860" width="10" height="150" rx="5" fill="#e2e8f0"/>
-      <rect x="568" y="860" width="10" height="150" rx="5" fill="#e2e8f0"/>
-      <rect x="290" y="322" width="500" height="68" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
-      <text x="540" y="366" text-anchor="middle" font-size="28" font-weight="900" fill="#e0f2fe" letter-spacing="6">SELAMAT DATANG</text>
-      <rect x="18" y="640" width="66" height="650" rx="8" fill="#0f172a"/>
-      <rect x="996" y="640" width="66" height="650" rx="8" fill="#0f172a"/>
-      ${drawFloorTiles("url(#floorLight)")}
-      <polygon points="270,${GROUND_Y + 40} 810,${GROUND_Y + 40} 880,${GROUND_Y + 150} 200,${GROUND_Y + 150}" fill="#0f2957" stroke="#38bdf8" stroke-width="3" opacity="0.9"/>
-      <text x="540" y="${GROUND_Y + 108}" text-anchor="middle" font-size="26" font-weight="900" fill="#bae6fd" letter-spacing="7">SKECHERS</text>
-      ${drawMotes(ms, 8, "#ffffff", 460, 620)}
-    `;
-  }
-
-  function drawRunningAisle(ms) {
-    let wall = "";
-    for (let row = 0; row < 4; row++) {
-      const sy = 560 + row * 175;
-      wall += `<rect x="70" y="${sy}" width="940" height="8" rx="4" fill="#38bdf8" opacity="0.65" filter="url(#softGlow)"/>`;
-      for (let col = 0; col < 5; col++) {
-        const sx = 120 + col * 182;
-        const sc = ["#f8fafc", "#38bdf8", "#f7c259", "#fb7185", "#cbd5e1"][(row + col) % 5];
-        wall += `<path d="M${sx},${sy - 14} h92 q14,0 16,-14 l-22,-22 q-12,-10 -28,-4 l-36,16 q-16,6 -22,24 z" fill="${sc}" opacity="0.88"/>`;
+    if (location === "running_aisle") {
+      let shelves = "";
+      for (let row = 0; row < 3; row++) {
+        const sy = 710 + row * 162;
+        shelves += `<rect x="76" y="${sy}" width="928" height="14" rx="4" fill="#1e293b"/>`;
+        shelves += `<rect x="82" y="${sy + 12}" width="916" height="5" rx="2" fill="#7dd3fc" opacity="0.72" filter="url(#softGlow)"/>`;
+        const shoePalette = [
+          ["#f8fafc", "#38bdf8"],
+          ["#0f172a", "#38bdf8"],
+          ["#38bdf8", "#fbbf24"],
+          ["#e2e8f0", "#fb7185"],
+          ["#1e3a8a", "#93c5fd"]
+        ];
+        for (let col = 0; col < 5; col++) {
+          const sx = 114 + col * 182;
+          const pair = shoePalette[(row + col) % shoePalette.length];
+          shelves += drawShoeSilhouette(sx, sy - 6, pair[0], pair[1], 1.12);
+        }
       }
+      return {
+        bg: `
+          <rect x="-80" y="-40" width="${W + 160}" height="${H + 80}" fill="url(#runWall)"/>
+          <polygon points="180,-20 900,-20 1050,${WALL_Y} 30,${WALL_Y}" fill="url(#cyanGlow)"/>
+          <rect x="220" y="0" width="640" height="14" rx="7" fill="#e0f2fe" opacity="0.55" filter="url(#softGlow)"/>
+          <rect x="44" y="610" width="992" height="${WALL_Y - 610}" rx="18" fill="#0f2544" opacity="0.52" stroke="#3b82f6" stroke-width="2" stroke-opacity="0.35"/>
+          ${drawPerspectiveFloor("runFloor")}
+        `,
+        mid: shelves,
+        fg: drawBokeh(ms, 10, "#bae6fd", 420, 740)
+      };
     }
-    return `
-      <rect width="${W}" height="${H}" fill="url(#runWall)"/>
-      <polygon points="240,0 840,0 1000,${GROUND_Y} 80,${GROUND_Y}" fill="url(#cyanGlow)"/>
-      <rect x="290" y="330" width="500" height="62" rx="14" fill="#071a33" stroke="#38bdf8" stroke-width="3"/>
-      <text x="540" y="370" text-anchor="middle" font-size="26" font-weight="900" fill="#7dd3fc" letter-spacing="6">GO RUN • ARCH FIT</text>
-      ${wall}
-      ${drawFloorTiles("url(#floorLight)")}
-      <line x1="0" y1="${GROUND_Y + 55}" x2="${W}" y2="${GROUND_Y + 55}" stroke="#38bdf8" stroke-width="5" opacity="0.5"/>
-    `;
+
+    if (location === "casual_zone") {
+      return {
+        bg: `
+          <rect x="-80" y="-40" width="${W + 160}" height="${H + 80}" fill="url(#casualWall)"/>
+          <rect x="90" y="540" width="900" height="${WALL_Y - 540}" rx="16" fill="#7c685b" opacity="0.28"/>
+          <line x1="250" y1="0" x2="250" y2="290" stroke="#cbd5e1" stroke-width="3" opacity="0.65"/>
+          <path d="M188 308 Q250 256 312 308 Z" fill="#fef3c7" opacity="0.88"/>
+          <polygon points="178,308 322,308 450,${WALL_Y} 60,${WALL_Y}" fill="url(#warmCone)" opacity="0.5"/>
+          <line x1="830" y1="0" x2="830" y2="290" stroke="#cbd5e1" stroke-width="3" opacity="0.65"/>
+          <path d="M768 308 Q830 256 892 308 Z" fill="#fef3c7" opacity="0.88"/>
+          <polygon points="758,308 902,308 1020,${WALL_Y} 630,${WALL_Y}" fill="url(#warmCone)" opacity="0.5"/>
+          ${drawPerspectiveFloor("casualFloor")}
+        `,
+        mid: `
+          <g transform="translate(88, ${WALL_Y})">
+            <ellipse cx="0" cy="4" rx="48" ry="12" fill="url(#floorShadow)"/>
+            <path d="M-32 -118 h64 l-9 118 h-46 z" fill="#b45309"/>
+            <ellipse cx="-20" cy="-164" rx="28" ry="52" fill="#15803d" transform="rotate(-24 -20 -164)"/>
+            <ellipse cx="18" cy="-174" rx="26" ry="54" fill="#16a34a" transform="rotate(20 18 -174)"/>
+            <ellipse cx="0" cy="-206" rx="24" ry="58" fill="#22c55e"/>
+          </g>
+          <g transform="translate(992, ${WALL_Y})">
+            <ellipse cx="0" cy="4" rx="48" ry="12" fill="url(#floorShadow)"/>
+            <path d="M-32 -118 h64 l-9 118 h-46 z" fill="#b45309"/>
+            <ellipse cx="-18" cy="-164" rx="28" ry="52" fill="#15803d" transform="rotate(-20 -18 -164)"/>
+            <ellipse cx="20" cy="-174" rx="26" ry="54" fill="#16a34a" transform="rotate(24 20 -174)"/>
+            <ellipse cx="0" cy="-206" rx="24" ry="58" fill="#22c55e"/>
+          </g>
+          <g transform="translate(300, 790)" filter="url(#dropShadow)">
+            <rect x="0" y="0" width="480" height="445" rx="16" fill="url(#oakGrad)" stroke="#5c3a21" stroke-width="3" opacity="0.82"/>
+            <rect x="26" y="138" width="428" height="10" rx="4" fill="#fef3c7" opacity="0.55"/>
+            <rect x="26" y="294" width="428" height="10" rx="4" fill="#fef3c7" opacity="0.55"/>
+            ${drawShoeSilhouette(66, 128, "#f8fafc", "#f59e0b", 1.1)}
+            ${drawShoeSilhouette(282, 128, "#38bdf8", "#f8fafc", 1.1)}
+            ${drawShoeSilhouette(176, 284, "#e2e8f0", "#334155", 1.1)}
+          </g>
+        `,
+        fg: drawBokeh(ms, 9, "#fde68a", 420, 740)
+      };
+    }
+
+    if (location === "fitting_bench") {
+      return {
+        bg: `
+          <rect x="-80" y="-40" width="${W + 160}" height="${H + 80}" fill="url(#fitWall)"/>
+          <polygon points="220,0 860,0 960,${WALL_Y} 120,${WALL_Y}" fill="url(#warmCone)" opacity="0.28"/>
+          ${drawPerspectiveFloor("terrazzoFloor")}
+        `,
+        mid: `
+          <g filter="url(#dropShadow)">
+            <path d="M356 ${WALL_Y} L356 645 A184 184 0 0 1 724 645 L724 ${WALL_Y} Z"
+                  fill="url(#mirrorGlass)" stroke="#fcd34d" stroke-width="10"/>
+            <line x1="395" y1="840" x2="545" y2="625" stroke="#fff" stroke-width="22" opacity="0.16"/>
+            <line x1="470" y1="890" x2="620" y2="670" stroke="#fff" stroke-width="10" opacity="0.10"/>
+          </g>
+          <g transform="translate(835, 650)" opacity="0.88" filter="url(#dropShadow)">
+            <rect x="0" y="0" width="185" height="${WALL_Y - 650}" rx="12" fill="#1e293b" stroke="#64748b" stroke-width="3"/>
+            <rect x="24" y="65" width="42" height="84" rx="8" fill="#cbd5e1"/>
+            <rect x="74" y="65" width="42" height="84" rx="8" fill="#38bdf8"/>
+            <rect x="124" y="65" width="42" height="84" rx="8" fill="#fbbf24"/>
+            <rect x="24" y="195" width="42" height="84" rx="8" fill="#475569"/>
+            <rect x="74" y="195" width="42" height="84" rx="8" fill="#e2e8f0"/>
+            <rect x="124" y="195" width="42" height="84" rx="8" fill="#0284c7"/>
+            <rect x="24" y="325" width="42" height="84" rx="8" fill="#94a3b8"/>
+            <rect x="74" y="325" width="42" height="84" rx="8" fill="#1d4ed8"/>
+            <rect x="124" y="325" width="42" height="84" rx="8" fill="#f8fafc"/>
+          </g>
+          <g>
+            <ellipse cx="410" cy="${WALL_Y + 6}" rx="345" ry="22" fill="url(#floorShadow)"/>
+            <rect x="108" y="${WALL_Y - 110}" width="604" height="74" rx="24" fill="#1e40af" stroke="#93c5fd" stroke-width="2.5"/>
+            <rect x="148" y="${WALL_Y - 36}" width="22" height="38" rx="4" fill="#0f172a"/>
+            <rect x="650" y="${WALL_Y - 36}" width="22" height="38" rx="4" fill="#0f172a"/>
+          </g>
+        `,
+        fg: drawBokeh(ms, 8, "#fef3c7", 420, 740)
+      };
+    }
+
+    if (location === "crowd_floor") {
+      return {
+        bg: `
+          <rect x="-80" y="-40" width="${W + 160}" height="${H + 80}" fill="url(#crowdWall)"/>
+          <polygon points="150,0 930,0 1020,${WALL_Y} 60,${WALL_Y}" fill="url(#warmCone)" opacity="0.22"/>
+          <rect x="330" y="545" width="420" height="58" rx="12" fill="#1e3a8a" stroke="#93c5fd" stroke-width="2.5" opacity="0.72"/>
+          <text x="540" y="584" text-anchor="middle" font-size="25" font-weight="900" fill="#eff6ff" letter-spacing="8" opacity="0.9">KASIR</text>
+          <g opacity="0.20" fill="#f1f5f9">
+            <circle cx="380" cy="830" r="24"/><rect x="352" y="856" width="56" height="90" rx="20"/>
+            <circle cx="700" cy="825" r="24"/><rect x="672" y="851" width="56" height="95" rx="20"/>
+          </g>
+          ${drawPerspectiveFloor("terrazzoFloor")}
+        `,
+        mid: `
+          <rect x="295" y="925" width="490" height="310" rx="18" fill="#1e293b" stroke="#475569" stroke-width="3" opacity="0.78"/>
+          <rect x="285" y="918" width="510" height="18" rx="8" fill="#e2e8f0" opacity="0.45"/>
+          <rect x="26" y="615" width="118" height="${WALL_Y - 615}" rx="12" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+          <rect x="936" y="615" width="118" height="${WALL_Y - 615}" rx="12" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+        `,
+        fg: drawBokeh(ms, 10, "#fde68a", 420, 740)
+      };
+    }
+
+    if (location === "magic_stage") {
+      return {
+        bg: `
+          <rect x="-80" y="-40" width="${W + 160}" height="${H + 80}" fill="url(#magicWall)"/>
+          <circle cx="540" cy="640" r="520" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.16"/>
+          <circle cx="540" cy="640" r="380" fill="none" stroke="#fbbf24" stroke-width="2" opacity="0.15"/>
+          <circle cx="540" cy="640" r="240" fill="none" stroke="#7dd3fc" stroke-width="1.5" opacity="0.14"/>
+          <polygon points="240,-20 840,-20 1000,${GROUND_Y} 80,${GROUND_Y}" fill="url(#cyanGlow)" opacity="0.65"/>
+        `,
+        mid: `
+          <rect x="-80" y="${GROUND_Y}" width="${W + 160}" height="${H - GROUND_Y + 80}" fill="url(#deskTopGrad)"/>
+          <rect x="-80" y="${GROUND_Y}" width="${W + 160}" height="8" fill="#38bdf8" opacity="0.82" filter="url(#softGlow)"/>
+        `,
+        fg: drawBokeh(ms, 14, "#bae6fd", 260, 960)
+      };
+    }
+
+    let slats = "";
+    for (let x = -20; x < 1100; x += 66) {
+      slats += `<rect x="${x}" y="0" width="24" height="${GROUND_Y}" fill="url(#slatGrad)" opacity="0.46"/>`;
+    }
+    return {
+      bg: `
+        <rect x="-80" y="-40" width="${W + 160}" height="${H + 80}" fill="url(#studioWall)"/>
+        <g>${slats}</g>
+        <polygon points="260,-20 820,-20 980,${GROUND_Y} 100,${GROUND_Y}" fill="url(#warmCone)"/>
+        <text x="540" y="640" text-anchor="middle" font-size="78" font-weight="900" fill="#f8fafc" opacity="0.12" letter-spacing="18">SKECHERS</text>
+      `,
+      mid: `
+        <rect x="64" y="655" width="184" height="${GROUND_Y - 655}" rx="12" fill="#0f172a" fill-opacity="0.52" stroke="#475569" stroke-width="2"/>
+        <rect x="832" y="655" width="184" height="${GROUND_Y - 655}" rx="12" fill="#0f172a" fill-opacity="0.52" stroke="#475569" stroke-width="2"/>
+        <circle cx="156" cy="800" r="42" fill="#38bdf8" opacity="0.18"/>
+        <circle cx="924" cy="800" r="42" fill="#fbbf24" opacity="0.18"/>
+        <rect x="-80" y="${GROUND_Y}" width="${W + 160}" height="${H - GROUND_Y + 80}" fill="url(#deskTopGrad)"/>
+        <rect x="-80" y="${GROUND_Y}" width="${W + 160}" height="8" fill="#f5b942" opacity="0.72"/>
+        <rect x="-80" y="${GROUND_Y + 8}" width="${W + 160}" height="24" fill="#ffffff" opacity="0.06"/>
+        <g transform="translate(868, ${GROUND_Y})" filter="url(#dropShadow)">
+          <ellipse cx="0" cy="-2" rx="34" ry="8" fill="#0f172a"/>
+          <rect x="-5" y="-108" width="10" height="106" fill="#64748b"/>
+          <rect x="-18" y="-142" width="36" height="44" rx="16" fill="#1e293b" stroke="#cbd5e1" stroke-width="2.5"/>
+          <line x1="-10" y1="-126" x2="10" y2="-126" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="-10" y1="-114" x2="10" y2="-114" stroke="#94a3b8" stroke-width="2"/>
+        </g>
+      `,
+      fg: drawBokeh(ms, 10, "#fde68a", 340, 820)
+    };
   }
 
-  function drawCasualZone(ms) {
+  function drawArticulatedArm(side, sx, sy, upperDeg, elbowDeg, sleeveCol, isLongSleeve, showWatch) {
+    const L1 = 108, L2 = 94;
+    const upperLine = `<line x1="0" y1="0" x2="0" y2="${L1}" stroke="${sleeveCol}" stroke-width="48" stroke-linecap="round"/>`;
+    const shortSleeveSkin = isLongSleeve ? "" : `<line x1="0" y1="68" x2="0" y2="${L1}" stroke="url(#skinGrad)" stroke-width="34" stroke-linecap="round"/>`;
+    const shortSleeveHem = isLongSleeve ? "" : `<line x1="-22" y1="68" x2="22" y2="68" stroke="#0f2559" stroke-width="7" stroke-linecap="round"/>`;
+    const forearmCol = isLongSleeve ? sleeveCol : "url(#skinGrad)";
+    const forearmWidth = isLongSleeve ? 40 : 34;
+    const cuffSvg = isLongSleeve
+      ? `<rect x="-18" y="${L2 - 20}" width="36" height="10" rx="3" fill="#e2e8f0"/>`
+      : "";
+    const watchSvg = showWatch
+      ? `<rect x="-17" y="${L2 - 22}" width="34" height="10" rx="3" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>`
+      : "";
     return `
-      <rect width="${W}" height="${H}" fill="url(#casualWall)"/>
-      <line x1="280" y1="0" x2="280" y2="280" stroke="#94a3b8" stroke-width="4"/>
-      <path d="M220 290 Q280 250 340 290 Z" fill="#fef3c7" opacity="0.75"/>
-      <line x1="800" y1="0" x2="800" y2="280" stroke="#94a3b8" stroke-width="4"/>
-      <path d="M740 290 Q800 250 860 290 Z" fill="#fef3c7" opacity="0.75"/>
-      <polygon points="180,290 380,290 480,${GROUND_Y} 80,${GROUND_Y}" fill="url(#warmCone)" opacity="0.55"/>
-      <polygon points="700,290 900,290 1000,${GROUND_Y} 600,${GROUND_Y}" fill="url(#warmCone)" opacity="0.55"/>
-      <rect x="285" y="330" width="510" height="62" rx="14" fill="#231c30" stroke="#f7c259" stroke-width="2.5"/>
-      <text x="540" y="370" text-anchor="middle" font-size="26" font-weight="900" fill="#fde68a" letter-spacing="5">GO WALK • SLIP-INS</text>
-      <g transform="translate(86, ${GROUND_Y})">
-        <path d="M-34 -120 h68 l-10 120 h-48 z" fill="#b45309"/>
-        <ellipse cx="-18" cy="-165" rx="28" ry="52" fill="#15803d" transform="rotate(-24 -18 -165)"/>
-        <ellipse cx="18" cy="-175" rx="26" ry="54" fill="#16a34a" transform="rotate(20 18 -175)"/>
-        <ellipse cx="0" cy="-205" rx="24" ry="58" fill="#22c55e"/>
+      <g transform="translate(${sx}, ${sy}) rotate(${upperDeg.toFixed(1)})">
+        <circle cx="0" cy="0" r="26" fill="${sleeveCol}"/>
+        ${upperLine}
+        ${shortSleeveSkin}
+        ${shortSleeveHem}
+        <g transform="translate(0, ${L1}) rotate(${elbowDeg.toFixed(1)})">
+          <line x1="0" y1="0" x2="0" y2="${L2}" stroke="${forearmCol}" stroke-width="${forearmWidth}" stroke-linecap="round"/>
+          ${cuffSvg}
+          ${watchSvg}
+          <g transform="translate(0, ${L2})">
+            <ellipse cx="0" cy="2" rx="19" ry="22" fill="url(#skinGrad)"/>
+            <ellipse cx="${(-side * 14)}" cy="-4" rx="8" ry="13" fill="url(#skinGrad)" transform="rotate(${(side * 24)} ${(-side * 14)} -4)"/>
+          </g>
+        </g>
       </g>
-      <g transform="translate(994, ${GROUND_Y})">
-        <path d="M-34 -120 h68 l-10 120 h-48 z" fill="#b45309"/>
-        <ellipse cx="-18" cy="-165" rx="28" ry="52" fill="#15803d" transform="rotate(-20 -18 -165)"/>
-        <ellipse cx="18" cy="-175" rx="26" ry="54" fill="#16a34a" transform="rotate(24 18 -175)"/>
-        <ellipse cx="0" cy="-205" rx="24" ry="58" fill="#22c55e"/>
-      </g>
-      <g transform="translate(310, 760)">
-        <rect x="0" y="0" width="460" height="530" rx="18" fill="url(#oakGrad)" stroke="#451a03" stroke-width="4" opacity="0.65"/>
-        <rect x="28" y="130" width="404" height="10" rx="5" fill="#fde68a" opacity="0.5"/>
-        <rect x="28" y="290" width="404" height="10" rx="5" fill="#fde68a" opacity="0.5"/>
-        <path d="M70,115 h80 q12,0 14,-12 l-18,-20 q-10,-8 -24,-3 l-30,14 q-14,6 -22,21 z" fill="#f8fafc" opacity="0.85"/>
-        <path d="M270,115 h80 q12,0 14,-12 l-18,-20 q-10,-8 -24,-3 l-30,14 q-14,6 -22,21 z" fill="#38bdf8" opacity="0.85"/>
-        <path d="M160,275 h80 q12,0 14,-12 l-18,-20 q-10,-8 -24,-3 l-30,14 q-14,6 -22,21 z" fill="#fbbf24" opacity="0.85"/>
-      </g>
-      ${drawFloorTiles("url(#floorLight)")}
-      ${drawMotes(ms, 10, "#fde68a", 430, 700)}
     `;
-  }
-
-  function drawFittingBench(ms) {
-    return `
-      <rect width="${W}" height="${H}" fill="url(#fitWall)"/>
-      <path d="M360 ${GROUND_Y} L360 640 A180 180 0 0 1 720 640 L720 ${GROUND_Y} Z"
-            fill="url(#mirrorGlass)" stroke="#fde68a" stroke-width="10" filter="url(#softGlow)"/>
-      <line x1="400" y1="780" x2="520" y2="620" stroke="#fff" stroke-width="16" opacity="0.10"/>
-      <line x1="460" y1="840" x2="600" y2="650" stroke="#fff" stroke-width="8" opacity="0.08"/>
-      <rect x="330" y="330" width="420" height="62" rx="14" fill="#0f172a" stroke="#fde68a" stroke-width="2.5"/>
-      <text x="540" y="370" text-anchor="middle" font-size="26" font-weight="900" fill="#fef3c7" letter-spacing="6">FITTING AREA</text>
-      <g transform="translate(835, 650)" opacity="0.85">
-        <rect x="0" y="0" width="185" height="640" rx="12" fill="#0f172a" stroke="#475569" stroke-width="3"/>
-        <rect x="26" y="70" width="38" height="90" rx="8" fill="#cbd5e1"/>
-        <rect x="74" y="70" width="38" height="90" rx="8" fill="#38bdf8"/>
-        <rect x="122" y="70" width="38" height="90" rx="8" fill="#f7c259"/>
-        <rect x="26" y="210" width="38" height="90" rx="8" fill="#475569"/>
-        <rect x="74" y="210" width="38" height="90" rx="8" fill="#e2e8f0"/>
-        <rect x="122" y="210" width="38" height="90" rx="8" fill="#0284c7"/>
-      </g>
-      <rect x="90" y="${GROUND_Y - 120}" width="640" height="86" rx="22" fill="#1e3a8a" stroke="#60a5fa" stroke-width="3"/>
-      <rect x="130" y="${GROUND_Y - 34}" width="26" height="34" fill="#0f172a"/>
-      <rect x="664" y="${GROUND_Y - 34}" width="26" height="34" fill="#0f172a"/>
-      ${drawFloorTiles("url(#floorLight)")}
-      ${drawMotes(ms, 8, "#fef3c7", 450, 620)}
-    `;
-  }
-
-  function drawCrowdFloor(ms) {
-    return `
-      <rect width="${W}" height="${H}" fill="url(#crowdWall)"/>
-      <rect x="315" y="780" width="450" height="220" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="3" opacity="0.7"/>
-      <rect x="405" y="730" width="270" height="46" rx="10" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2" opacity="0.88"/>
-      <text x="540" y="762" text-anchor="middle" font-size="22" font-weight="900" fill="#eff6ff" letter-spacing="6">KASIR</text>
-      <g opacity="0.22" fill="#e2e8f0">
-        <circle cx="420" cy="705" r="24"/><rect x="392" y="732" width="56" height="80" rx="20"/>
-        <circle cx="655" cy="700" r="24"/><rect x="627" y="727" width="56" height="85" rx="20"/>
-      </g>
-      <rect x="28" y="540" width="120" height="750" rx="10" fill="#0f172a" stroke="#334155" stroke-width="2"/>
-      <rect x="932" y="540" width="120" height="750" rx="10" fill="#0f172a" stroke="#334155" stroke-width="2"/>
-      <rect x="295" y="330" width="490" height="62" rx="14" fill="#1f172e" stroke="#f7c259" stroke-width="2.5"/>
-      <text x="540" y="370" text-anchor="middle" font-size="25" font-weight="900" fill="#fde68a" letter-spacing="5">LANTAI UTAMA</text>
-      ${drawFloorTiles("url(#floorLight)")}
-      ${drawMotes(ms, 12, "#f7c259", 450, 680)}
-    `;
-  }
-
-  function drawMagicStage(ms) {
-    return `
-      <rect width="${W}" height="${H}" fill="url(#magicWall)"/>
-      <circle cx="540" cy="680" r="460" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.14"/>
-      <circle cx="540" cy="680" r="320" fill="none" stroke="#f7c259" stroke-width="2" opacity="0.14"/>
-      <polygon points="280,0 800,0 960,${GROUND_Y} 120,${GROUND_Y}" fill="url(#cyanGlow)" opacity="0.6"/>
-      ${drawMotes(ms, 16, "#7dd3fc", 340, 820)}
-      <rect x="0" y="${GROUND_Y}" width="${W}" height="${H - GROUND_Y}" fill="url(#deskGrad)"/>
-      <rect x="0" y="${GROUND_Y}" width="${W}" height="8" fill="#38bdf8" opacity="0.72"/>
-    `;
-  }
-
-  function drawBackground(location, ms) {
-    if (location === "store_entrance") return drawStoreEntrance(ms);
-    if (location === "running_aisle") return drawRunningAisle(ms);
-    if (location === "casual_zone") return drawCasualZone(ms);
-    if (location === "fitting_bench") return drawFittingBench(ms);
-    if (location === "crowd_floor") return drawCrowdFloor(ms);
-    if (location === "magic_stage") return drawMagicStage(ms);
-    return drawHostStudio(ms);
   }
 
   function drawBilly(opts) {
     const cx = opts.x != null ? opts.x : 540;
-    const scale = opts.scale != null ? opts.scale : 1.0;
-    const headY = opts.headY != null ? opts.headY : 940;
+    const scale = opts.scale != null ? opts.scale : 0.96;
+    const headY = opts.headY != null ? opts.headY : 890;
     const mouthOpen = clamp(opts.mouthOpen || 0, 0, 1);
     const blink = clamp(opts.blink || 0, 0, 1);
     const pose = opts.pose || "idle";
     const outfit = opts.outfit || "crew";
     const isSpeaking = Boolean(opts.isSpeaking);
     const ms = opts.ms || 0;
-    const breathe = Math.sin(ms / 880) * 2.8;
-    const waveRot = Math.sin(ms / 180) * 6;
-    const activeLift = isSpeaking ? -4 : 0;
+    const breathe = Math.sin(ms / 880) * 2.5;
+    const waveOsc = Math.sin(ms / 180) * 10;
+    const nod = isSpeaking ? Math.sin(ms / 340) * 2.0 : 0;
     const eyeScaleY = lerp(1.0, 0.08, blink);
     const mouthW = lerp(16, 13, mouthOpen);
     const mouthH = lerp(3, 18, mouthOpen);
-    const topFill = outfit === "host" ? "url(#hostCoat)" : "url(#crewTee)";
-    const sleeveCol = outfit === "host" ? "#1e293b" : "#1e3a8a";
+    const isHost = outfit === "host";
+    const topFill = isHost ? "url(#hostCoat)" : "url(#crewTee)";
+    const sleeveCol = isHost ? "#1e293b" : "#1d4ed8";
 
-    let armL = `<path d="M${cx - 148} 1135 C${cx - 178} 1190 ${cx - 182} 1265 ${cx - 166} 1335" fill="none" stroke="${sleeveCol}" stroke-width="44" stroke-linecap="round"/>`;
-    let armR = `<path d="M${cx + 148} 1135 C${cx + 178} 1190 ${cx + 182} 1265 ${cx + 166} 1335" fill="none" stroke="${sleeveCol}" stroke-width="44" stroke-linecap="round"/>`;
-
+    let uL = 14, eL = -18, uR = -14, eR = 18;
     if (pose === "wave_right") {
-      armR = `<g transform="translate(${cx + 144}, 1138) rotate(${(14 + waveRot).toFixed(1)})">
-        <path d="M0 0 C32 -12 58 -58 64 -116" fill="none" stroke="${sleeveCol}" stroke-width="40" stroke-linecap="round"/>
-        <path d="M36 -66 C50 -90 60 -114 64 -128" fill="none" stroke="url(#skinGrad)" stroke-width="32" stroke-linecap="round"/>
-        <circle cx="64" cy="-140" r="22" fill="url(#skinGrad)"/>
-      </g>`;
+      uL = 18; eL = -32;
+      uR = -54; eR = -84 + waveOsc;
     } else if (pose === "wave_left") {
-      armL = `<g transform="translate(${cx - 144}, 1138) rotate(${(-14 - waveRot).toFixed(1)})">
-        <path d="M0 0 C-32 -12 -58 -58 -64 -116" fill="none" stroke="${sleeveCol}" stroke-width="40" stroke-linecap="round"/>
-        <path d="M-36 -66 C-50 -90 -60 -114 -64 -128" fill="none" stroke="url(#skinGrad)" stroke-width="32" stroke-linecap="round"/>
-        <circle cx="-64" cy="-140" r="22" fill="url(#skinGrad)"/>
-      </g>`;
+      uL = 54; eL = 84 + waveOsc;
+      uR = -18; eR = 32;
     } else if (pose === "open_both") {
-      armL = `<g transform="translate(${cx - 144}, 1142)">
-        <path d="M0 0 C-40 10 -64 -12 -72 -58" fill="none" stroke="${sleeveCol}" stroke-width="38" stroke-linecap="round"/>
-        <circle cx="-72" cy="-70" r="20" fill="url(#skinGrad)"/>
-      </g>`;
-      armR = `<g transform="translate(${cx + 144}, 1142)">
-        <path d="M0 0 C40 10 64 -12 72 -58" fill="none" stroke="${sleeveCol}" stroke-width="38" stroke-linecap="round"/>
-        <circle cx="72" cy="-70" r="20" fill="url(#skinGrad)"/>
-      </g>`;
+      const sway = Math.sin(ms / 360) * 5;
+      uL = 36; eL = 58 + sway;
+      uR = -36; eR = -58 - sway;
     }
 
-    const innerShirt = outfit === "host"
-      ? `<path d="M${cx - 46} 1062 L${cx} 1185 L${cx + 46} 1062 Z" fill="#e2e8f0"/>
-         <rect x="${cx - 10}" y="1140" width="8" height="22" rx="4" fill="#0f172a"/>`
-      : `<path d="M${cx - 48} 1062 Q${cx} 1108 ${cx + 48} 1062" fill="none" stroke="#0b1b40" stroke-width="10"/>`;
+    const innerShirt = isHost
+      ? `<path d="M${cx - 46} 1020 L${cx} 1168 L${cx + 46} 1020 Z" fill="#f1f5f9"/>
+         <path d="M${cx - 46} 1020 L${cx - 12} 1152 L${cx - 64} 1102 Z" fill="#334155"/>
+         <path d="M${cx + 46} 1020 L${cx + 12} 1152 L${cx + 64} 1102 Z" fill="#334155"/>
+         <circle cx="${cx}" cy="1192" r="5" fill="#0f172a"/>`
+      : `<path d="M${cx - 46} 1022 Q${cx} 1072 ${cx + 46} 1022" fill="#e2e8f0" stroke="#0f2559" stroke-width="8"/>`;
 
-    const speakRing = isSpeaking
-      ? `<circle cx="${cx}" cy="${headY + 2}" r="102" fill="none" stroke="${outfit === 'host' ? '#f7c259' : '#38bdf8'}" stroke-width="3" opacity="0.28"/>`
-      : "";
+    const op = opts.dim ? 0.78 : 1.0;
 
     return `
-      <g clip-path="url(#groundClip)">
-        <g transform="translate(${cx.toFixed(1)}, ${(GROUND_Y + breathe + activeLift).toFixed(1)}) scale(${scale}) translate(${-cx.toFixed(1)}, ${-GROUND_Y})">
-          ${speakRing}
-          ${armL}
-          ${armR}
-          <path d="M${cx - 186} 1345 C${cx - 186} 1185 ${cx - 160} 1088 ${cx - 64} 1062 L${cx + 64} 1062 C${cx + 160} 1088 ${cx + 186} 1185 ${cx + 186} 1345 Z"
-                fill="${topFill}" stroke="#475569" stroke-width="2.5"/>
+      <g clip-path="url(#actorClip)" opacity="${op}">
+        <g transform="translate(${cx.toFixed(1)}, ${(GROUND_Y + breathe).toFixed(1)}) scale(${scale}) translate(${-cx.toFixed(1)}, ${-GROUND_Y})">
+          <rect x="${cx - 118}" y="1310" width="236" height="140" rx="22" fill="#0f172a"/>
+          <path d="M${cx - 156} 1345 C${cx - 160} 1170 ${cx - 148} 1052 ${cx - 62} 1022 L${cx + 62} 1022 C${cx + 148} 1052 ${cx + 160} 1170 ${cx + 156} 1345 Z"
+                fill="${topFill}"/>
           ${innerShirt}
-          <rect x="${cx - 122}" y="1148" width="82" height="34" rx="6" fill="#fef3c7" stroke="#c98a3b" stroke-width="2.5"/>
-          <text x="${cx - 81}" y="1171" text-anchor="middle" font-size="16" font-weight="900" fill="#1e293b" letter-spacing="1.2">BILLY</text>
-          <rect x="${cx - 32}" y="${headY + 58}" width="64" height="74" rx="22" fill="url(#skinGrad)"/>
-          <path d="M${cx - 32} ${headY + 78} Q${cx} ${headY + 106} ${cx + 32} ${headY + 78} L${cx + 32} ${headY + 56} L${cx - 32} ${headY + 56} Z" fill="#b87e58" opacity="0.48"/>
-          <ellipse cx="${cx - 77}" cy="${headY + 8}" rx="14" ry="21" fill="#d59d76"/>
-          <ellipse cx="${cx + 77}" cy="${headY + 8}" rx="14" ry="21" fill="#d59d76"/>
-          <ellipse cx="${cx}" cy="${headY + 2}" rx="77" ry="86" fill="url(#skinGrad)"/>
-          <ellipse cx="${cx - 44}" cy="${headY + 24}" rx="16" ry="8" fill="#d97b77" opacity="0.22"/>
-          <ellipse cx="${cx + 44}" cy="${headY + 24}" rx="16" ry="8" fill="#d97b77" opacity="0.22"/>
-          <path d="M${cx - 50} ${headY - 26} Q${cx - 32} ${headY - 35} ${cx - 14} ${headY - 26}" fill="none" stroke="#1e191e" stroke-width="5" stroke-linecap="round"/>
-          <path d="M${cx + 14} ${headY - 26} Q${cx + 32} ${headY - 35} ${cx + 50} ${headY - 26}" fill="none" stroke="#1e191e" stroke-width="5" stroke-linecap="round"/>
-          <g transform="translate(${cx - 32}, ${headY - 4}) scale(1, ${eyeScaleY.toFixed(3)})">
-            <ellipse cx="0" cy="0" rx="12" ry="10" fill="#fffaf3"/>
-            <circle cx="0" cy="0" r="6.8" fill="#1e1615"/><circle cx="2.2" cy="-2.4" r="2.2" fill="#fff"/>
+          <rect x="${cx - 108}" y="1126" width="76" height="32" rx="6" fill="#fef3c7" stroke="#c98a3b" stroke-width="2"/>
+          <text x="${cx - 70}" y="1148" text-anchor="middle" font-size="15" font-weight="900" fill="#1e293b" letter-spacing="1.2">BILLY</text>
+
+          ${drawArticulatedArm(-1, cx - 122, 1098, uL, eL, sleeveCol, isHost, false)}
+          ${drawArticulatedArm(1, cx + 122, 1098, uR, eR, sleeveCol, isHost, !isHost)}
+
+          <g transform="translate(${cx}, ${headY + 55}) rotate(${nod.toFixed(2)}) translate(${-cx}, ${-(headY + 55)})">
+            <rect x="${cx - 30}" y="${headY + 56}" width="60" height="84" rx="20" fill="url(#skinGrad)"/>
+            <path d="M${cx - 30} ${headY + 76} Q${cx} ${headY + 104} ${cx + 30} ${headY + 76} L${cx + 30} ${headY + 54} L${cx - 30} ${headY + 54} Z" fill="#b87e58" opacity="0.42"/>
+            <ellipse cx="${cx - 76}" cy="${headY + 6}" rx="14" ry="20" fill="#d59d76"/>
+            <ellipse cx="${cx + 76}" cy="${headY + 6}" rx="14" ry="20" fill="#d59d76"/>
+            <ellipse cx="${cx}" cy="${headY + 2}" rx="76" ry="85" fill="url(#skinGrad)"/>
+            <ellipse cx="${cx - 42}" cy="${headY + 24}" rx="15" ry="7" fill="#d97b77" opacity="0.22"/>
+            <ellipse cx="${cx + 42}" cy="${headY + 24}" rx="15" ry="7" fill="#d97b77" opacity="0.22"/>
+            <path d="M${cx - 48} ${headY - 26} Q${cx - 32} ${headY - 35} ${cx - 14} ${headY - 26}" fill="none" stroke="#1e191e" stroke-width="5" stroke-linecap="round"/>
+            <path d="M${cx + 14} ${headY - 26} Q${cx + 32} ${headY - 35} ${cx + 48} ${headY - 26}" fill="none" stroke="#1e191e" stroke-width="5" stroke-linecap="round"/>
+            <g transform="translate(${cx - 31}, ${headY - 4}) scale(1, ${eyeScaleY.toFixed(3)})">
+              <ellipse cx="0" cy="0" rx="12" ry="10" fill="#fffaf3"/>
+              <circle cx="0" cy="0" r="6.8" fill="#1e1615"/><circle cx="2.2" cy="-2.4" r="2.2" fill="#fff"/>
+            </g>
+            <g transform="translate(${cx + 31}, ${headY - 4}) scale(1, ${eyeScaleY.toFixed(3)})">
+              <ellipse cx="0" cy="0" rx="12" ry="10" fill="#fffaf3"/>
+              <circle cx="0" cy="0" r="6.8" fill="#1e1615"/><circle cx="2.2" cy="-2.4" r="2.2" fill="#fff"/>
+            </g>
+            <g fill="none" stroke="#1b1d24" stroke-width="5">
+              <circle cx="${cx - 31}" cy="${headY - 4}" r="21" fill="rgba(186,230,253,0.10)"/>
+              <circle cx="${cx + 31}" cy="${headY - 4}" r="21" fill="rgba(186,230,253,0.10)"/>
+              <line x1="${cx - 10}" y1="${headY - 6}" x2="${cx + 10}" y2="${headY - 6}"/>
+              <line x1="${cx - 52}" y1="${headY - 8}" x2="${cx - 72}" y2="${headY - 4}"/>
+              <line x1="${cx + 52}" y1="${headY - 8}" x2="${cx + 72}" y2="${headY - 4}"/>
+            </g>
+            <path d="M${cx - 41} ${headY - 14} L${cx - 27} ${headY - 2}" stroke="#fff" stroke-width="2.4" opacity="0.38" stroke-linecap="round"/>
+            <path d="M${cx + 21} ${headY - 14} L${cx + 35} ${headY - 2}" stroke="#fff" stroke-width="2.4" opacity="0.38" stroke-linecap="round"/>
+            <path d="M${cx} ${headY + 12} Q${cx + 7} ${headY + 26} ${cx - 2} ${headY + 30}" fill="none" stroke="#b87e58" stroke-width="3.2" stroke-linecap="round"/>
+            ${mouthOpen > 0.16
+              ? `<ellipse cx="${cx}" cy="${headY + 50}" rx="${(mouthW * 0.78).toFixed(1)}" ry="${(mouthH * 0.58).toFixed(1)}" fill="#8a3838" stroke="#c06660" stroke-width="2.5"/>`
+              : `<path d="M${cx - 18} ${headY + 46} Q${cx} ${headY + 59} ${cx + 18} ${headY + 46}" fill="none" stroke="#b05a54" stroke-width="4.5" stroke-linecap="round"/>`
+            }
+            <path d="M${cx - 79} ${headY - 10} C${cx - 88} ${headY - 98} ${cx - 26} ${headY - 122} ${cx + 20} ${headY - 110} C${cx + 80} ${headY - 100} ${cx + 86} ${headY - 42} ${cx + 76} ${headY - 6} L${cx + 71} ${headY - 24} C${cx + 51} ${headY - 62} ${cx + 15} ${headY - 66} ${cx - 15} ${headY - 54} C${cx - 42} ${headY - 42} ${cx - 63} ${headY - 42} ${cx - 71} ${headY - 16} Z" fill="url(#hairGrad)"/>
           </g>
-          <g transform="translate(${cx + 32}, ${headY - 4}) scale(1, ${eyeScaleY.toFixed(3)})">
-            <ellipse cx="0" cy="0" rx="12" ry="10" fill="#fffaf3"/>
-            <circle cx="0" cy="0" r="6.8" fill="#1e1615"/><circle cx="2.2" cy="-2.4" r="2.2" fill="#fff"/>
-          </g>
-          <g fill="none" stroke="#1b1d24" stroke-width="5.2">
-            <circle cx="${cx - 32}" cy="${headY - 4}" r="22" fill="rgba(160,210,255,0.08)"/>
-            <circle cx="${cx + 32}" cy="${headY - 4}" r="22" fill="rgba(160,210,255,0.08)"/>
-            <line x1="${cx - 10}" y1="${headY - 6}" x2="${cx + 10}" y2="${headY - 6}"/>
-            <line x1="${cx - 54}" y1="${headY - 8}" x2="${cx - 74}" y2="${headY - 4}"/>
-            <line x1="${cx + 54}" y1="${headY - 8}" x2="${cx + 74}" y2="${headY - 4}"/>
-          </g>
-          <path d="M${cx - 42} ${headY - 14} L${cx - 28} ${headY - 2}" stroke="#fff" stroke-width="2.5" opacity="0.34" stroke-linecap="round"/>
-          <path d="M${cx + 22} ${headY - 14} L${cx + 36} ${headY - 2}" stroke="#fff" stroke-width="2.5" opacity="0.34" stroke-linecap="round"/>
-          <path d="M${cx} ${headY + 12} Q${cx + 7} ${headY + 26} ${cx - 2} ${headY + 30}" fill="none" stroke="#b87e58" stroke-width="3.2" stroke-linecap="round"/>
-          ${mouthOpen > 0.16
-            ? `<ellipse cx="${cx}" cy="${headY + 50}" rx="${(mouthW * 0.78).toFixed(1)}" ry="${(mouthH * 0.6).toFixed(1)}" fill="#8a3838" stroke="#c06660" stroke-width="2.5"/>`
-            : `<path d="M${cx - 18} ${headY + 47} Q${cx} ${headY + 59} ${cx + 18} ${headY + 47}" fill="none" stroke="#b05a54" stroke-width="4.5" stroke-linecap="round"/>`
-          }
-          <path d="M${cx - 80} ${headY - 10} C${cx - 88} ${headY - 96} ${cx - 28} ${headY - 118} ${cx + 20} ${headY - 108} C${cx + 80} ${headY - 98} ${cx + 86} ${headY - 40} ${cx + 77} ${headY - 6} L${cx + 72} ${headY - 24} C${cx + 52} ${headY - 62} ${cx + 16} ${headY - 66} ${cx - 14} ${headY - 54} C${cx - 42} ${headY - 42} ${cx - 64} ${headY - 42} ${cx - 72} ${headY - 16} Z" fill="url(#hairGrad)"/>
         </g>
       </g>
     `;
   }
 
   function drawPerson(opts) {
-    const x = opts.x, scale = opts.scale || 0.85, style = opts.style || "male";
-    const shirtCol = opts.color || "#f59e0b", label = opts.label || "";
+    const x = opts.x, scale = opts.scale || 0.80, style = opts.style || "male";
+    const shirtCol = opts.color || "#f59e0b";
     const isSpeaking = Boolean(opts.isSpeaking);
     const mouthOpen = isSpeaking ? clamp(opts.mouthOpen || 0, 0, 1) : 0;
     const blink = getBlink(opts.ms || 0, Math.round(x * 3));
     const eyeScaleY = lerp(1.0, 0.08, blink);
     const badgeOk = Boolean(opts.badgeOk);
-    const activeLift = isSpeaking ? -6 : 0;
+    const op = opts.dim ? 0.78 : 1.0;
+    const lift = isSpeaking ? Math.sin((opts.ms || 0) / 340) * 3 : 0;
     const isHijab = style === "hijab", isBun = style === "bun", isStaff = style === "staff", isKid = style === "kid";
-    const skin = isHijab ? "#e4b693" : (isBun ? "#f1cab0" : "#dfa982");
+    const skin = (isHijab || isBun) ? "url(#skinLight)" : "url(#skinGrad)";
+    const bodyFill = isStaff ? "url(#crewTee)" : shirtCol;
 
     const hairBack = isHijab
-      ? `<path d="M-56 -32 C-66 18 -64 78 -36 112 L36 112 C64 78 66 18 56 -32 C42 -78 -42 -78 -56 -32 Z" fill="${shirtCol}" stroke="#0f172a" stroke-width="2.5"/>`
+      ? `<path d="M-56 -32 C-66 18 -64 88 -34 118 L34 118 C64 88 66 18 56 -32 C42 -80 -42 -80 -56 -32 Z" fill="${bodyFill}"/>`
       : (isBun ? `<circle cx="38" cy="-42" r="22" fill="#2b1f1e"/>` : "");
     const hairTop = isHijab
-      ? `<path d="M-48 -24 C-44 -70 44 -70 48 -24 C26 -42 -26 -42 -48 -24 Z" fill="${shirtCol}"/>`
+      ? `<path d="M-48 -24 C-44 -70 44 -70 48 -24 C26 -42 -26 -42 -48 -24 Z" fill="${bodyFill}"/>`
       : (isBun
         ? `<path d="M-48 -14 C-50 -70 50 -70 48 -14 C28 -44 -28 -44 -48 -14 Z" fill="#2b1f1e"/>`
         : `<path d="M-48 -16 C-50 -68 50 -68 48 -16 C32 -42 -32 -42 -48 -16 Z" fill="${isKid ? '#3b2f2f' : '#1e222e'}"/>`);
 
-    const labelW = label ? Math.max(122, label.length * 12 + 34) : 0;
-    const tagSvg = label ? `
-      <rect x="${(-labelW / 2).toFixed(0)}" y="-110" width="${labelW.toFixed(0)}" height="36" rx="18" fill="#0f172a" fill-opacity="0.92" stroke="${badgeOk ? '#34d399' : (isSpeaking ? '#f7c259' : '#56c2ff')}" stroke-width="2.2"/>
-      <text x="0" y="-86" text-anchor="middle" font-size="18" font-weight="800" fill="${badgeOk ? '#a7f3d0' : '#e0f2fe'}">${esc(label)}</text>
-    ` : "";
     const staffTag = isStaff ? `<rect x="-38" y="88" width="46" height="19" rx="4" fill="#fef3c7" stroke="#c98a3b" stroke-width="1.5"/>` : "";
-    const speakRing = isSpeaking ? `<circle cx="0" cy="-12" r="64" fill="none" stroke="#a7f3d0" stroke-width="3.5" opacity="0.45"/>` : "";
+    const collar = isHijab ? "" : `<path d="M-24 44 Q0 68 24 44" fill="none" stroke="#ffffff" stroke-width="5" opacity="0.32"/>`;
 
     return `
-      <g clip-path="url(#groundClip)">
-        <g transform="translate(${x.toFixed(1)}, ${(GROUND_Y + activeLift).toFixed(1)}) scale(${scale}) translate(0, -${GROUND_Y})">
+      <g clip-path="url(#actorClip)" opacity="${op}">
+        <g transform="translate(${x.toFixed(1)}, ${(GROUND_Y + lift).toFixed(1)}) scale(${scale}) translate(0, -${GROUND_Y})">
           <g transform="translate(0, 1110)">
-            ${speakRing}
-            ${hairBack}
-            <path d="M-92 235 C-92 108 -68 48 0 48 C68 48 92 108 92 235 Z" fill="${isStaff ? 'url(#crewTee)' : shirtCol}" stroke="#0f172a" stroke-width="3"/>
+            <rect x="-66" y="218" width="132" height="145" rx="16" fill="#0f172a"/>
+            <path d="M-96 248 C-98 106 -72 44 0 44 C72 44 98 106 96 248 Z" fill="${bodyFill}"/>
+            <path d="M-74 110 C-92 162 -92 210 -80 248" fill="none" stroke="#000" stroke-width="16" opacity="0.14" stroke-linecap="round"/>
+            <path d="M74 110 C92 162 92 210 80 248" fill="none" stroke="#000" stroke-width="16" opacity="0.14" stroke-linecap="round"/>
+            ${collar}
             ${staffTag}
-            <circle cx="0" cy="-12" r="46" fill="${skin}" stroke="#0f172a" stroke-width="2"/>
+            ${hairBack}
+            <rect x="-18" y="20" width="36" height="34" rx="12" fill="${skin}"/>
+            <circle cx="0" cy="-12" r="46" fill="${skin}"/>
             ${hairTop}
-            <g transform="translate(-15, -10) scale(1, ${eyeScaleY.toFixed(3)})"><circle cx="0" cy="0" r="4.5" fill="#1a1514"/></g>
-            <g transform="translate(15, -10) scale(1, ${eyeScaleY.toFixed(3)})"><circle cx="0" cy="0" r="4.5" fill="#1a1514"/></g>
+            <g transform="translate(-15, -10) scale(1, ${eyeScaleY.toFixed(3)})"><circle cx="0" cy="0" r="4.6" fill="#1a1514"/></g>
+            <g transform="translate(15, -10) scale(1, ${eyeScaleY.toFixed(3)})"><circle cx="0" cy="0" r="4.6" fill="#1a1514"/></g>
             ${mouthOpen > 0.16
               ? `<ellipse cx="0" cy="14" rx="10" ry="${lerp(3, 10, mouthOpen).toFixed(1)}" fill="#8a3838"/>`
               : `<path d="M-11 10 Q0 19 11 10" fill="none" stroke="#9f4e48" stroke-width="3.5" stroke-linecap="round"/>`
             }
-            ${badgeOk ? `<circle cx="52" cy="-54" r="20" fill="#10b981" stroke="#ecfdf5" stroke-width="3"/><text x="52" y="-47" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">&#10003;</text>` : ""}
-            ${tagSvg}
+            ${badgeOk ? `<g transform="translate(46, -54)"><circle cx="0" cy="0" r="19" fill="#10b981" stroke="#ecfdf5" stroke-width="3"/><text x="0" y="7" text-anchor="middle" font-size="21" font-weight="900" fill="#fff">&#10003;</text></g>` : ""}
           </g>
         </g>
       </g>
     `;
   }
 
-  function drawShoeBox(x, y, glowAmt) {
+  function drawShoeBox(x, y, scale, glowAmt) {
+    const s = scale || 0.85;
     return `
-      <g transform="translate(${x}, ${y})">
-        ${glowAmt > 0 ? `<ellipse cx="0" cy="-22" rx="165" ry="56" fill="#56c2ff" opacity="${(glowAmt * 0.24).toFixed(2)}" filter="url(#softGlow)"/>` : ""}
-        <rect x="-112" y="-38" width="224" height="74" rx="10" fill="url(#boxGrad)" stroke="#7dd3fc" stroke-width="3"/>
-        <rect x="-120" y="-46" width="240" height="22" rx="7" fill="#1385e0" stroke="#93c5fd" stroke-width="2.5"/>
-        <text x="0" y="12" text-anchor="middle" font-size="21" font-weight="900" fill="#f0f9ff" letter-spacing="4">SKECHERS</text>
+      <g transform="translate(${x}, ${y}) scale(${s})">
+        <ellipse cx="6" cy="40" rx="135" ry="20" fill="url(#floorShadow)"/>
+        ${glowAmt > 0 ? `<ellipse cx="0" cy="4" rx="150" ry="52" fill="#38bdf8" opacity="${(glowAmt * 0.28).toFixed(2)}" filter="url(#softGlow)"/>` : ""}
+        <polygon points="-108,-26 52,-26 52,38 -108,38" fill="url(#boxFront)"/>
+        <polygon points="52,-26 116,-50 116,12 52,38" fill="url(#boxSide)"/>
+        <polygon points="-118,-42 56,-42 124,-66 -46,-66" fill="url(#boxLid)"/>
+        <polygon points="-118,-42 56,-42 56,-22 -118,-22" fill="#0ea5e9"/>
+        <polygon points="56,-42 124,-66 124,-46 56,-22" fill="#0369a1"/>
+        <text x="-28" y="16" text-anchor="middle" font-size="18" font-weight="900" fill="#f0f9ff" letter-spacing="3.5">SKECHERS</text>
       </g>
     `;
   }
@@ -786,12 +917,12 @@
   function drawPillBadge(cx, cy, text, prog) {
     const p = easeOut(prog);
     if (p <= 0.01 || !text) return "";
-    const w = clamp(text.length * 21 + 92, 420, 920);
+    const w = clamp(text.length * 18.5 + 88, 360, 860);
     return `
-      <g transform="translate(${cx}, ${(cy + lerp(18, 0, p)).toFixed(1)})" opacity="${p.toFixed(2)}">
-        <rect x="${(-w / 2).toFixed(0)}" y="-34" width="${w.toFixed(0)}" height="68" rx="34"
-              fill="#0f172a" fill-opacity="0.93" stroke="#f7c259" stroke-width="3" filter="url(#softGlow)"/>
-        <text x="0" y="10" text-anchor="middle" font-size="26" font-weight="800" fill="#ffd67c" letter-spacing="2.2">${esc(text)}</text>
+      <g transform="translate(${cx}, ${(cy + lerp(14, 0, p)).toFixed(1)})" opacity="${p.toFixed(2)}" filter="url(#dropShadow)">
+        <rect x="${(-w / 2).toFixed(0)}" y="-30" width="${w.toFixed(0)}" height="60" rx="30"
+              fill="#0f172a" fill-opacity="0.88" stroke="#f5b942" stroke-width="2.5"/>
+        <text x="0" y="9" text-anchor="middle" font-size="23" font-weight="800" fill="#fde68a" letter-spacing="2.2">${esc(text)}</text>
       </g>
     `;
   }
@@ -800,23 +931,24 @@
     const p = easeOut(prog);
     if (p <= 0.01 || !text) return "";
     const lines = wrapLines(text, 34).slice(0, 2);
-    const maxLen = Math.max(...lines.map(l => l.length), speakerName.length + 4);
-    const w = clamp(maxLen * 15.8 + 86, 420, 910);
-    const h = lines.length === 1 ? 94 : 128;
+    const maxLen = Math.max(...lines.map(l => l.length), speakerName.length + 6);
+    const w = clamp(maxLen * 15.6 + 86, 420, 890);
+    const h = lines.length === 1 ? 98 : 132;
     const tx = clamp((tailX != null ? tailX : cx) - cx, -w / 2 + 54, w / 2 - 54);
-    const borderCol = accentCol || "#f7c259";
+    const borderCol = accentCol || "#38bdf8";
+    const hdrCol = borderCol === "#fbbf24" ? "#b45309" : (borderCol === "#38bdf8" ? "#0369a1" : "#047857");
 
     const textSvg = lines.map((l, i) => {
-      const ly = lines.length === 1 ? 16 : (i === 0 ? 4 : 40);
-      return `<text x="0" y="${ly}" text-anchor="middle" font-size="25" font-weight="800" fill="#1e293b">${esc(l)}</text>`;
+      const ly = lines.length === 1 ? 18 : (i === 0 ? 6 : 42);
+      return `<text x="0" y="${ly}" text-anchor="middle" font-size="25" font-weight="800" fill="#0f172a">${esc(l)}</text>`;
     }).join("");
 
     return `
-      <g transform="translate(${cx}, ${cy}) scale(${p.toFixed(3)})">
-        <path d="M${tx - 15} ${h / 2 - 2} L${tx + 2} ${h / 2 + 26} L${tx + 19} ${h / 2 - 2} Z" fill="#fffaf0" stroke="${borderCol}" stroke-width="4" stroke-linejoin="round"/>
-        <rect x="${(-w / 2).toFixed(0)}" y="${(-h / 2).toFixed(0)}" width="${w.toFixed(0)}" height="${h}" rx="26" fill="#fffaf0" stroke="${borderCol}" stroke-width="4.5" filter="url(#softGlow)"/>
-        <rect x="${tx - 18}" y="${h / 2 - 6}" width="38" height="10" fill="#fffaf0"/>
-        <text x="0" y="${(-h / 2 + 28).toFixed(0)}" text-anchor="middle" font-size="16" font-weight="900" fill="${borderCol === '#f7c259' ? '#b45309' : (borderCol === '#38bdf8' ? '#0369a1' : '#047857')}" letter-spacing="2.2">${esc(speakerName)}</text>
+      <g transform="translate(${cx}, ${cy}) scale(${p.toFixed(3)})" filter="url(#dropShadow)">
+        <path d="M${tx - 15} ${h / 2 - 2} L${tx + 2} ${h / 2 + 26} L${tx + 19} ${h / 2 - 2} Z" fill="#ffffff" stroke="${borderCol}" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="${(-w / 2).toFixed(0)}" y="${(-h / 2).toFixed(0)}" width="${w.toFixed(0)}" height="${h}" rx="28" fill="#ffffff" stroke="${borderCol}" stroke-width="4"/>
+        <rect x="${tx - 18}" y="${h / 2 - 7}" width="38" height="10" fill="#ffffff"/>
+        <text x="0" y="${(-h / 2 + 29).toFixed(0)}" text-anchor="middle" font-size="15" font-weight="900" fill="${hdrCol}" letter-spacing="2.4">${esc(speakerName)}</text>
         ${textSvg}
       </g>
     `;
@@ -825,12 +957,12 @@
   function drawIntroOverlay(meta, p) {
     const op = p < 0.85 ? easeOut(p / 0.18) : 1 - easeInOut((p - 0.85) / 0.15);
     return `
-      <g opacity="${clamp(op, 0, 1).toFixed(2)}" transform="translate(0, ${lerp(18, 0, easeOut(p / 0.25)).toFixed(1)})">
-        <rect x="85" y="405" width="910" height="238" rx="30" fill="#0b1120" fill-opacity="0.80" stroke="#38bdf8" stroke-width="2.5" stroke-opacity="0.5"/>
-        <rect x="340" y="436" width="400" height="48" rx="24" fill="#13223b" stroke="#f7c259" stroke-width="2.5"/>
-        <text x="540" y="468" text-anchor="middle" font-size="22" font-weight="800" fill="#ffd67c" letter-spacing="4">${esc(meta.tag)}</text>
-        <text x="540" y="554" text-anchor="middle" font-size="48" font-weight="900" fill="#f8fafc" letter-spacing="1.2">${esc(meta.title)}</text>
-        <text x="540" y="606" text-anchor="middle" font-size="28" font-weight="700" fill="#7dd3fc">${esc(meta.subtitle)}</text>
+      <g opacity="${clamp(op, 0, 1).toFixed(2)}" transform="translate(0, ${lerp(18, 0, easeOut(p / 0.25)).toFixed(1)})" filter="url(#dropShadow)">
+        <rect x="92" y="220" width="896" height="276" rx="34" fill="#0f172a" fill-opacity="0.82" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.55"/>
+        <rect x="350" y="258" width="380" height="46" rx="23" fill="#1e293b" stroke="#f5b942" stroke-width="2"/>
+        <text x="540" y="289" text-anchor="middle" font-size="21" font-weight="800" fill="#fde68a" letter-spacing="4">${esc(meta.tag)}</text>
+        <text x="540" y="382" text-anchor="middle" font-size="50" font-weight="900" fill="#f8fafc" letter-spacing="1.2">${esc(meta.title)}</text>
+        <text x="540" y="440" text-anchor="middle" font-size="28" font-weight="700" fill="#7dd3fc">${esc(meta.subtitle)}</text>
       </g>
     `;
   }
@@ -862,15 +994,15 @@
       ["C", "Close", "Terima kasih tulus & senyum"]
     ];
     const act = getMagicActiveIndex(ms);
-    let out = `<g transform="translate(115, 345)">`;
+    let out = `<g transform="translate(115, 226)">`;
     items.forEach((it, i) => {
-      const y = i * 86, isOn = i === act, isDone = i < act;
-      out += `<g transform="translate(0, ${y})">
-        <rect x="0" y="0" width="850" height="74" rx="18" fill="${isOn ? '#0c4a6e' : '#0f172a'}" fill-opacity="${isOn ? '0.96' : '0.80'}" stroke="${isOn ? '#f7c259' : (isDone ? '#38bdf8' : '#334155')}" stroke-width="${isOn ? '3.5' : '2'}"/>
-        <text x="48" y="49" text-anchor="middle" font-size="38" font-weight="900" fill="${isOn ? '#ffd67c' : '#56c2ff'}">${it[0]}</text>
-        <text x="104" y="32" font-size="24" font-weight="800" fill="#f8fafc">${it[1]}</text>
-        <text x="104" y="58" font-size="20" fill="#cbd5e1">${it[2]}</text>
-        ${isDone ? `<circle cx="806" cy="37" r="15" fill="#10b981"/><text x="806" y="43" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">&#10003;</text>` : ""}
+      const y = i * 102, isOn = i === act, isDone = i < act;
+      out += `<g transform="translate(0, ${y})" filter="url(#dropShadow)">
+        <rect x="0" y="0" width="850" height="84" rx="22" fill="${isOn ? '#0c4a6e' : '#0f172a'}" fill-opacity="${isOn ? '0.96' : '0.78'}" stroke="${isOn ? '#fbbf24' : (isDone ? '#38bdf8' : '#334155')}" stroke-width="${isOn ? '3.5' : '1.8'}"/>
+        <text x="50" y="55" text-anchor="middle" font-size="42" font-weight="900" fill="${isOn ? '#fde68a' : '#38bdf8'}">${it[0]}</text>
+        <text x="108" y="36" font-size="25" font-weight="800" fill="#f8fafc">${it[1]}</text>
+        <text x="108" y="64" font-size="20" fill="#cbd5e1">${it[2]}</text>
+        ${isDone ? `<circle cx="802" cy="42" r="16" fill="#10b981"/><text x="802" y="49" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">&#10003;</text>` : ""}
       </g>`;
     });
     return out + `</g>`;
@@ -879,39 +1011,40 @@
   function drawOutroCard(meta, p) {
     const op = easeOut(p / 0.24);
     const parts = String(meta.quote || "").split("\n").filter(Boolean);
-    let y = 695;
+    let y = 555;
     const quoteSvg = parts.map((seg, idx) => {
-      const lines = wrapLines(seg, 32);
-      const fill = idx === 0 ? "#f8fafc" : "#f7c259";
+      const lines = wrapLines(seg, 30);
+      const fill = idx === 0 ? "#f8fafc" : "#fbbf24";
       const s = lines.map(l => {
-        const t = `<text x="540" y="${y}" text-anchor="middle" font-size="38" font-weight="700" fill="${fill}">${esc(l)}</text>`;
-        y += 52;
+        const t = `<text x="540" y="${y}" text-anchor="middle" font-size="40" font-weight="700" fill="${fill}">${esc(l)}</text>`;
+        y += 56;
         return t;
       }).join("");
-      y += 22;
+      y += 28;
       return s;
     }).join("");
 
     return `
-      <rect width="${W}" height="${H}" fill="#070b14" opacity="${(0.62 * op).toFixed(2)}"/>
-      <g opacity="${op.toFixed(2)}" transform="translate(0, ${lerp(22, 0, op).toFixed(1)})">
-        <rect x="86" y="495" width="908" height="665" rx="34" fill="url(#outroCardGrad)" stroke="url(#goldBorderGrad)" stroke-width="4.5"/>
-        <rect x="350" y="550" width="380" height="50" rx="25" fill="#17243d" stroke="#f7c259" stroke-width="2"/>
-        <text x="540" y="584" text-anchor="middle" font-size="24" font-weight="800" fill="#ffd67c" letter-spacing="3.5">${esc(meta.tag)}</text>
+      <rect width="${W}" height="${H}" fill="#070b14" opacity="${(0.58 * op).toFixed(2)}"/>
+      <g opacity="${op.toFixed(2)}" transform="translate(0, ${lerp(24, 0, op).toFixed(1)})" filter="url(#dropShadow)">
+        <rect x="86" y="330" width="908" height="720" rx="38" fill="url(#outroCardGrad)" stroke="url(#goldBorderGrad)" stroke-width="4"/>
+        <rect x="350" y="392" width="380" height="52" rx="26" fill="#172554" stroke="#f5b942" stroke-width="2"/>
+        <text x="540" y="427" text-anchor="middle" font-size="22" font-weight="800" fill="#fde68a" letter-spacing="3.5">${esc(meta.tag)}</text>
         ${quoteSvg}
-        <line x1="390" y1="1000" x2="690" y2="1000" stroke="#56c2ff" stroke-width="2" opacity="0.55"/>
-        <text x="540" y="1054" text-anchor="middle" font-size="28" font-style="italic" fill="#cbd5e1">${esc(meta.author)}</text>
-        <text x="540" y="1104" text-anchor="middle" font-size="26" font-weight="700" fill="#f7c259" letter-spacing="1.5">${esc(meta.credit)}</text>
+        <line x1="390" y1="882" x2="690" y2="882" stroke="#38bdf8" stroke-width="2" opacity="0.55"/>
+        <text x="540" y="942" text-anchor="middle" font-size="29" font-style="italic" fill="#e2e8f0">${esc(meta.author)}</text>
+        <text x="540" y="998" text-anchor="middle" font-size="25" font-weight="700" fill="#fbbf24" letter-spacing="1.4">${esc(meta.credit)}</text>
       </g>
     `;
   }
 
-  function getCameraTransform(camera, p) {
+  function camTransform(camera, p, depth) {
     let sc = 1.0, tx = 0;
-    if (camera === "zoom_in") sc = lerp(1.0, 1.045, easeInOut(p));
-    else if (camera === "zoom_out") sc = lerp(1.045, 1.0, easeInOut(p));
-    else if (camera === "pan_right") { sc = 1.03; tx = lerp(14, -14, easeInOut(p)); }
-    else if (camera === "pan_left") { sc = 1.03; tx = lerp(-14, 14, easeInOut(p)); }
+    const d = depth != null ? depth : 1.0;
+    if (camera === "zoom_in") sc = lerp(1.0, 1.0 + 0.048 * d, easeInOut(p));
+    else if (camera === "zoom_out") sc = lerp(1.0 + 0.048 * d, 1.0, easeInOut(p));
+    else if (camera === "pan_right") { sc = 1.02 + 0.02 * d; tx = lerp(18 * d, -18 * d, easeInOut(p)); }
+    else if (camera === "pan_left") { sc = 1.02 + 0.02 * d; tx = lerp(-18 * d, 18 * d, easeInOut(p)); }
     return `translate(${(540 + tx).toFixed(1)}, 960) scale(${sc.toFixed(4)}) translate(-540, -960)`;
   }
 
@@ -921,100 +1054,114 @@
     const segInfo = findActiveSegment(sc, ms);
     const seg = segInfo ? segInfo.seg : null;
     const spk = seg ? seg.speaker : "host";
-    const action = (seg && seg.action) || "";
     const line = findActiveLine(ms);
     const mouth = getMouthOpen(line, ms);
     const blink = getBlink(ms, 0);
 
-    let bg = drawBackground(sc.location, ms);
+    const env = getEnvironment(sc.location, ms);
     let actors = "";
+    let propsFront = "";
     let ov = "";
 
-    const billyPose = (sc.mode === "host")
+    const billyPose = sc.mode === "host"
       ? (p < 0.35 ? "wave_right" : "open_both")
-      : (action === "to_cust_a" || action === "check_fitting" ? "wave_left" : "open_both");
+      : "wave_left";
 
     if (sc.id === "sc_01_intro") {
-      actors = drawBilly({ x: 540, scale: 1.0, outfit: "host", pose: "wave_right", mouthOpen: spk === "host" ? mouth : 0, isSpeaking: true, blink, ms });
+      actors = drawBilly({ x: 540, scale: 0.96, outfit: "host", pose: "wave_right", mouthOpen: spk === "host" ? mouth : 0, isSpeaking: true, blink, ms });
       ov = drawIntroOverlay(sc.meta, p);
     } else if (sc.id === "sc_02_definisi") {
-      actors = drawBilly({ x: 540, scale: 1.0, outfit: "host", pose: "open_both", mouthOpen: mouth, isSpeaking: true, blink, ms });
-      ov = drawPillBadge(540, 465, sc.badge, p / 0.22);
+      actors = drawBilly({ x: 540, scale: 0.96, outfit: "host", pose: "open_both", mouthOpen: mouth, isSpeaking: true, blink, ms });
+      ov = drawPillBadge(540, 247, sc.badge, p / 0.22);
     } else if (sc.id === "sc_03_pola") {
       const adv = easeOut(clamp(p / 0.45, 0, 1));
-      actors = drawPerson({ x: lerp(960, 880, adv), scale: 0.80, style: "male", color: "#f97316", label: "Sendiri", ms })
-             + drawPerson({ x: lerp(510, 505, adv), scale: 0.77, style: "male", color: "#64748b", label: "", ms })
-             + drawPerson({ x: lerp(615, 600, adv), scale: 0.74, style: "bun", color: "#ec4899", label: "Berdua", ms })
-             + drawPerson({ x: lerp(40, 128, adv), scale: 0.80, style: "male", color: "#2563eb", label: "", ms })
-             + drawPerson({ x: lerp(140, 260, adv), scale: 0.76, style: "hijab", color: "#0284c7", label: "Sekeluarga", ms })
-             + drawPerson({ x: lerp(95, 195, adv), scale: 0.56, style: "kid", color: "#f59e0b", label: "", ms });
-      ov = drawPillBadge(540, 445, sc.badge, p / 0.2);
+      actors = drawPerson({ x: lerp(92, 138, adv), scale: 0.68, style: "male", color: "#2563eb", ms })
+             + drawPerson({ x: lerp(180, 224, adv), scale: 0.49, style: "kid", color: "#f59e0b", ms })
+             + drawPerson({ x: lerp(262, 304, adv), scale: 0.65, style: "hijab", color: "#0284c7", ms })
+             + drawPerson({ x: lerp(502, 505, adv), scale: 0.72, style: "male", color: "#64748b", ms })
+             + drawPerson({ x: lerp(605, 600, adv), scale: 0.69, style: "bun", color: "#ec4899", ms })
+             + drawPerson({ x: lerp(930, 872, adv), scale: 0.75, style: "male", color: "#f97316", ms });
+      propsFront = `<g opacity="${adv.toFixed(2)}" font-size="22" font-weight="800" fill="#f8fafc" text-anchor="middle">
+                      <text x="220" y="1396">Sekeluarga</text>
+                      <text x="552" y="1396">Berdua</text>
+                      <text x="872" y="1396">Sendiri</text>
+                    </g>`;
+      ov = drawPillBadge(540, 247, sc.badge, p / 0.2);
     } else if (sc.location === "host_studio" && sc.id !== "sc_13_outro") {
-      actors = drawBilly({ x: 540, scale: 1.0, outfit: "host", pose: billyPose, mouthOpen: mouth, isSpeaking: true, blink, ms });
-      ov = drawPillBadge(540, 465, sc.badge, p / 0.2);
+      actors = drawBilly({ x: 540, scale: 0.96, outfit: "host", pose: billyPose, mouthOpen: mouth, isSpeaking: true, blink, ms });
+      ov = drawPillBadge(540, 247, sc.badge, p / 0.2);
     } else if (sc.id === "sc_05_rp_engage") {
       const billyTalk = spk === "billy_rp", custTalk = spk === "cust_man";
-      actors = drawPerson({ x: 245, scale: 0.90, style: "male", color: "#f59e0b", label: "Customer A", isSpeaking: custTalk, mouthOpen: mouth, ms })
-             + drawBilly({ x: 640, scale: 0.96, outfit: "crew", pose: "wave_left", mouthOpen: billyTalk ? mouth : 0, isSpeaking: billyTalk, blink, ms })
-             + drawShoeBox(440, 1320, 0.72);
-      ov = drawPillBadge(540, 430, sc.badge, p / 0.18);
+      actors = drawPerson({ x: 265, scale: 0.86, style: "male", color: "#f59e0b", isSpeaking: custTalk, dim: billyTalk, mouthOpen: mouth, ms })
+             + drawBilly({ x: 675, scale: 0.90, outfit: "crew", pose: "wave_left", mouthOpen: billyTalk ? mouth : 0, isSpeaking: billyTalk, dim: !billyTalk, blink, ms });
+      propsFront = drawShoeBox(475, 1300, 0.80, 0.65);
+      ov = drawPillBadge(540, 247, sc.badge, p / 0.18);
       if (seg && seg.bubble) {
-        const tailX = billyTalk ? 640 : 245;
-        const col = billyTalk ? "#38bdf8" : "#34d399";
-        ov += drawSpeechBubble(540, 560, seg.speaker_label || (billyTalk ? "BILLY" : "CUSTOMER A"), seg.bubble, tailX, col, (ms - seg.start_ms) / 220);
+        const tailX = billyTalk ? 675 : 265;
+        const col = billyTalk ? "#38bdf8" : "#10b981";
+        ov += drawSpeechBubble(540, 465, seg.speaker_label || (billyTalk ? "BILLY" : "CUSTOMER A"), seg.bubble, tailX, col, (ms - seg.start_ms) / 220);
       }
     } else if (sc.id === "sc_07_rp_disengage") {
       const segIdx = segInfo ? segInfo.idx : 0;
       const moveT = segIdx === 0 ? 0 : (segIdx === 1 ? easeInOut(clamp((ms - seg.start_ms) / 650, 0, 1)) : 1);
-      const billyX = lerp(475, 625, moveT);
+      const billyX = lerp(455, 645, moveT);
       const billyTalk = spk === "billy_rp", custBTalk = spk === "cust_woman";
-      actors = `<path d="M475 1030 Q550 940 625 1030" fill="none" stroke="#f7c259" stroke-width="4" stroke-dasharray="10 10" opacity="${(segIdx === 1 ? 0.55 : 0.0).toFixed(2)}"/>`
-             + drawPerson({ x: 175, scale: 0.84, style: "male", color: "#f59e0b", label: "Cust A", ms })
-             + drawPerson({ x: 895, scale: 0.86, style: "hijab", color: "#0ea5e9", label: "Cust B", isSpeaking: custBTalk, mouthOpen: mouth, ms })
-             + drawBilly({ x: billyX, scale: 0.94, outfit: "crew", pose: segIdx === 0 ? "wave_left" : "wave_right", mouthOpen: billyTalk ? mouth : 0, isSpeaking: billyTalk, blink, ms });
-      ov = drawPillBadge(540, 430, sc.badge, p / 0.18);
+      actors = `<path d="M455 965 Q550 885 645 965" fill="none" stroke="#fbbf24" stroke-width="4" stroke-dasharray="10 10" opacity="${(segIdx === 1 ? 0.65 : 0.0).toFixed(2)}"/>`
+             + drawPerson({ x: 170, scale: 0.80, style: "male", color: "#f59e0b", dim: segIdx > 0, ms })
+             + drawPerson({ x: 905, scale: 0.82, style: "hijab", color: "#0ea5e9", isSpeaking: custBTalk, dim: segIdx === 0, mouthOpen: mouth, ms })
+             + drawBilly({ x: billyX, scale: 0.88, outfit: "crew", pose: segIdx === 0 ? "wave_left" : "wave_right", mouthOpen: billyTalk ? mouth : 0, isSpeaking: billyTalk, dim: custBTalk, blink, ms });
+      ov = drawPillBadge(540, 247, sc.badge, p / 0.18);
       if (seg && seg.bubble) {
-        const tailX = billyTalk ? billyX : 895;
-        const col = billyTalk ? "#38bdf8" : "#34d399";
-        ov += drawSpeechBubble(540, 560, seg.speaker_label || spk.toUpperCase(), seg.bubble, tailX, col, (ms - seg.start_ms) / 220);
+        const tailX = billyTalk ? billyX : 905;
+        const col = billyTalk ? "#38bdf8" : "#10b981";
+        ov += drawSpeechBubble(540, 465, seg.speaker_label || spk.toUpperCase(), seg.bubble, tailX, col, (ms - seg.start_ms) / 220);
       }
     } else if (sc.id === "sc_09_rp_reengage") {
       const billyTalk = spk === "billy_rp", custTalk = spk === "cust_man";
-      actors = drawPerson({ x: 255, scale: 0.88, style: "male", color: "#f59e0b", label: "Cust A", badgeOk: !billyTalk, isSpeaking: custTalk, mouthOpen: mouth, ms })
-             + drawBilly({ x: 645, scale: 0.96, outfit: "crew", pose: "wave_left", mouthOpen: billyTalk ? mouth : 0, isSpeaking: billyTalk, blink, ms })
-             + drawShoeBox(440, 1320, !billyTalk ? 0.96 : 0.50);
-      ov = drawPillBadge(540, 430, sc.badge, p / 0.18);
+      actors = drawPerson({ x: 265, scale: 0.86, style: "male", color: "#f59e0b", badgeOk: !billyTalk, isSpeaking: custTalk, dim: billyTalk, mouthOpen: mouth, ms })
+             + drawBilly({ x: 675, scale: 0.90, outfit: "crew", pose: "wave_left", mouthOpen: billyTalk ? mouth : 0, isSpeaking: billyTalk, dim: !billyTalk, blink, ms });
+      propsFront = drawShoeBox(475, 1300, 0.84, !billyTalk ? 0.95 : 0.45);
+      ov = drawPillBadge(540, 247, sc.badge, p / 0.18);
       if (seg && seg.bubble) {
-        const tailX = billyTalk ? 645 : 255;
-        const col = billyTalk ? "#38bdf8" : "#34d399";
-        ov += drawSpeechBubble(540, 560, seg.speaker_label || spk.toUpperCase(), seg.bubble, tailX, col, (ms - seg.start_ms) / 220);
+        const tailX = billyTalk ? 675 : 265;
+        const col = billyTalk ? "#38bdf8" : "#10b981";
+        ov += drawSpeechBubble(540, 465, seg.speaker_label || spk.toUpperCase(), seg.bubble, tailX, col, (ms - seg.start_ms) / 220);
       }
     } else if (sc.id === "sc_11_rp_reluctant") {
       const segIdx = segInfo ? segInfo.idx : 0;
       const teamT = segIdx >= 2 ? easeOut(clamp((ms - seg.start_ms) / 480, 0, 1)) : (segIdx === 1 ? 0.25 : 0);
       const famTalk = spk === "cust_family", billyTalk = spk === "billy_rp", teamTalk = spk === "teammate";
-      actors = drawPerson({ x: 118, scale: 0.78, style: "male", color: "#2563eb", label: "", isSpeaking: famTalk, mouthOpen: mouth, ms })
-             + drawPerson({ x: 245, scale: 0.74, style: "hijab", color: "#0284c7", label: "Sekeluarga", ms })
-             + drawPerson({ x: 185, scale: 0.56, style: "kid", color: "#f59e0b", label: "", ms })
-             + drawShoeBox(250, 1320, 0.55)
-             + drawBilly({ x: 540, scale: 0.92, outfit: "crew", pose: segIdx === 1 ? "open_both" : "wave_left", mouthOpen: billyTalk ? mouth : 0, isSpeaking: billyTalk, blink, ms })
-             + (teamT > 0.02 ? drawPerson({ x: lerp(1140, 885, teamT), scale: 0.86, style: "staff", label: "Rekan Tim", badgeOk: segIdx >= 2, isSpeaking: teamTalk, mouthOpen: mouth, ms }) : "");
-      ov = drawPillBadge(540, 430, sc.badge, p / 0.18);
+      actors = drawPerson({ x: 155, scale: 0.72, style: "male", color: "#2563eb", isSpeaking: famTalk, dim: !famTalk, mouthOpen: mouth, ms })
+             + drawPerson({ x: 245, scale: 0.52, style: "kid", color: "#f59e0b", dim: !famTalk, ms })
+             + drawPerson({ x: 330, scale: 0.69, style: "hijab", color: "#0284c7", dim: !famTalk, ms })
+             + drawBilly({ x: 565, scale: 0.86, outfit: "crew", pose: segIdx === 1 ? "open_both" : "wave_left", mouthOpen: billyTalk ? mouth : 0, isSpeaking: billyTalk, dim: !billyTalk, blink, ms })
+             + (teamT > 0.02 ? drawPerson({ x: lerp(1080, 865, teamT), scale: 0.80, style: "staff", badgeOk: segIdx >= 2, isSpeaking: teamTalk, dim: !teamTalk, mouthOpen: mouth, ms }) : "");
+      propsFront = drawShoeBox(420, 1308, 0.62, 0.50);
+      ov = drawPillBadge(540, 247, sc.badge, p / 0.18);
       if (seg && seg.bubble) {
-        const tailX = famTalk ? 185 : (billyTalk ? 540 : 885);
-        const col = billyTalk ? "#38bdf8" : (teamTalk ? "#f7c259" : "#34d399");
-        ov += drawSpeechBubble(540, 560, seg.speaker_label || spk.toUpperCase(), seg.bubble, tailX, col, (ms - seg.start_ms) / 220);
+        const tailX = famTalk ? 185 : (billyTalk ? 565 : 865);
+        const col = billyTalk ? "#38bdf8" : (teamTalk ? "#fbbf24" : "#10b981");
+        ov += drawSpeechBubble(540, 465, seg.speaker_label || spk.toUpperCase(), seg.bubble, tailX, col, (ms - seg.start_ms) / 220);
       }
     } else if (sc.location === "magic_stage") {
-      actors = drawBilly({ x: 540, scale: 0.82, outfit: "host", pose: "wave_right", mouthOpen: mouth, isSpeaking: true, blink, ms });
+      actors = drawBilly({ x: 540, scale: 0.78, outfit: "host", pose: "wave_right", mouthOpen: mouth, isSpeaking: true, blink, ms });
       ov = drawMagicCards(ms);
     } else if (sc.id === "sc_13_outro") {
-      actors = drawBilly({ x: 540, scale: 0.95, outfit: "host", pose: "wave_right", mouthOpen: 0, isSpeaking: false, blink, ms });
+      actors = drawBilly({ x: 540, scale: 0.94, outfit: "host", pose: "wave_right", mouthOpen: 0, isSpeaking: false, dim: true, blink, ms });
       ov = drawOutroCard(sc.meta, p);
     }
 
-    const camT = getCameraTransform(sc.camera, p);
-    return `<g transform="${camT}">${bg}${actors}</g>${ov}`;
+    const bottomFade = sc.mode === "roleplay"
+      ? `<rect x="0" y="1335" width="${W}" height="145" fill="url(#actorFadeScrim)"/>`
+      : "";
+
+    return `
+      <g transform="${camTransform(sc.camera, p, 0.28)}">${env.bg}</g>
+      <g transform="${camTransform(sc.camera, p, 0.58)}">${env.mid}</g>
+      <g transform="${camTransform(sc.camera, p, 1.00)}">${actors}${bottomFade}${propsFront}</g>
+      <g transform="${camTransform(sc.camera, p, 1.25)}">${env.fg}</g>
+      ${ov}
+    `;
   }
 
   function updateSubtitle(ms, sc) {
@@ -1095,7 +1242,6 @@
       const scP = clamp(elapsed / Math.max(1, sc.end_ms - sc.start_ms), 0, 1);
       if (scP > 0.88) fadeOp = Math.max(fadeOp, (scP - 0.88) / 0.12);
     }
-    overlayLayer.innerHTML = "";
     fadeEl.style.opacity = clamp(fadeOp, 0, 1).toFixed(2);
     updateSubtitle(t, sc);
   };

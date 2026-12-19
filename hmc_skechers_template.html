@@ -71,9 +71,9 @@
   }
   #subtitleBox {
     max-width: 930px;
-    padding: 20px 34px;
+    padding: 20px 36px;
     border-radius: 26px;
-    background: linear-gradient(180deg, rgba(13, 21, 38, 0.86) 0%, rgba(9, 14, 26, 0.92) 100%);
+    background: linear-gradient(180deg, rgba(13, 21, 38, 0.88) 0%, rgba(9, 14, 26, 0.94) 100%);
     border: 1.5px solid rgba(255, 255, 255, 0.16);
     box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     opacity: 0;
@@ -83,28 +83,33 @@
     font-weight: 800;
     letter-spacing: 2.4px;
     color: #f7c259;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
     text-transform: uppercase;
   }
   #subtitleSpeaker.rp { color: #56c2ff; }
   #subtitleSpeaker.cust { color: #6ee7b7; }
   #subtitleText {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 2px 13px;
     font-size: 38px;
     line-height: 1.38;
     font-weight: 700;
-    letter-spacing: -0.2px;
+    letter-spacing: 0;
     color: #f8fafc;
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
   }
   .w {
     display: inline-block;
-    margin: 0 5px;
-    opacity: 0.46;
+    transform-origin: center bottom;
+    opacity: 0.48;
     color: #e2e8f0;
     transform: translateY(0px) scale(1);
   }
   .w.spoken { opacity: 1; color: #f8fafc; }
-  .w.active { opacity: 1; transform: translateY(-2px) scale(1.06); color: #ffffff; }
+  .w.active { opacity: 1; transform: translateY(-2px) scale(1.03); color: #ffffff; }
   .w.hl-gold.spoken, .w.hl-gold.active {
     color: #fbbf24;
     text-shadow: 0 0 16px rgba(251, 191, 36, 0.45), 0 2px 8px rgba(0, 0, 0, 0.8);
@@ -156,6 +161,10 @@
     <defs>
       <clipPath id="actorClip"><rect x="0" y="0" width="1080" height="1435" /></clipPath>
       <clipPath id="slideClip"><rect x="0" y="0" width="1080" height="1920" /></clipPath>
+
+      <filter id="dimFilter" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="0.74 0 0 0 0  0 0.74 0 0 0  0 0 0.78 0 0  0 0 0 1 0"/>
+      </filter>
 
       <linearGradient id="studioWall" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#1e293b"/>
@@ -282,6 +291,10 @@
         <stop offset="0%" stop-color="#38bdf8"/>
         <stop offset="100%" stop-color="#0284c7"/>
       </linearGradient>
+      <linearGradient id="plinthGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#334155"/>
+        <stop offset="100%" stop-color="#0f172a"/>
+      </linearGradient>
       <linearGradient id="actorFadeScrim" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#0f172a" stop-opacity="0"/>
         <stop offset="100%" stop-color="#0b1120" stop-opacity="0.78"/>
@@ -364,6 +377,24 @@
     return out;
   }
 
+  function getChunkSlice(words, activeIdx, maxPerChunk) {
+    const n = words.length;
+    if (n <= maxPerChunk) return { startI: 0, slice: words, chunkIdx: 0 };
+    const numChunks = Math.ceil(n / maxPerChunk);
+    const baseSize = Math.floor(n / numChunks);
+    const rem = n % numChunks;
+    let startI = 0;
+    const target = Math.max(0, activeIdx);
+    for (let c = 0; c < numChunks; c++) {
+      const size = baseSize + (c < rem ? 1 : 0);
+      if (target < startI + size || c === numChunks - 1) {
+        return { startI, slice: words.slice(startI, startI + size), chunkIdx: c };
+      }
+      startI += size;
+    }
+    return { startI: 0, slice: words.slice(0, maxPerChunk), chunkIdx: 0 };
+  }
+
   function findSceneIndex(ms) {
     if (!TL || !TL.scenes || !TL.scenes.length) return -1;
     for (let i = 0; i < TL.scenes.length; i++) {
@@ -387,7 +418,7 @@
     const arr = (TL.lines && TL.lines.length) ? TL.lines : ((TL.subtitles && TL.subtitles.length) ? TL.subtitles : []);
     for (let i = 0; i < arr.length; i++) {
       const l = arr[i];
-      if (ms >= l.start_ms - 50 && ms <= l.end_ms + 240) {
+      if (ms >= l.start_ms - 50 && ms <= l.end_ms + 300) {
         const scIdx = findSceneIndex(l.start_ms);
         const sc = scIdx >= 0 ? TL.scenes[scIdx] : null;
         if (l.words && l.words.length) {
@@ -511,7 +542,35 @@
     `;
   }
 
-  function getEnvironment(location, ms) {
+  function drawShoeBox(x, y, scale, glowAmt) {
+    const s = scale || 0.85;
+    return `
+      <g transform="translate(${x}, ${y}) scale(${s})">
+        <ellipse cx="6" cy="40" rx="135" ry="20" fill="url(#floorShadow)"/>
+        ${glowAmt > 0 ? `<ellipse cx="0" cy="4" rx="150" ry="52" fill="#38bdf8" opacity="${(glowAmt * 0.28).toFixed(2)}" filter="url(#softGlow)"/>` : ""}
+        <polygon points="-108,-26 52,-26 52,38 -108,38" fill="url(#boxFront)"/>
+        <polygon points="52,-26 116,-50 116,12 52,38" fill="url(#boxSide)"/>
+        <polygon points="-118,-42 56,-42 124,-66 -46,-66" fill="url(#boxLid)"/>
+        <polygon points="-118,-42 56,-42 56,-22 -118,-22" fill="#0ea5e9"/>
+        <polygon points="56,-42 124,-66 124,-46 56,-22" fill="#0369a1"/>
+        <text x="-28" y="16" text-anchor="middle" font-size="18" font-weight="900" fill="#f0f9ff" letter-spacing="3.5">SKECHERS</text>
+      </g>
+    `;
+  }
+
+  function drawShoeBoxOnStand(x, y, boxScale, glowAmt) {
+    const standTop = y + 38 * boxScale - 3;
+    return `
+      <g>
+        <rect x="${x - 86}" y="${standTop.toFixed(1)}" width="172" height="16" rx="6" fill="#475569" stroke="#94a3b8" stroke-width="1.5"/>
+        <rect x="${x - 74}" y="${(standTop + 14).toFixed(1)}" width="148" height="150" rx="6" fill="url(#plinthGrad)" stroke="#334155" stroke-width="2"/>
+        ${drawShoeBox(x, y, boxScale, glowAmt)}
+      </g>
+    `;
+  }
+
+  function getEnvironment(location, ms, extra) {
+    const ex = extra || {};
     if (location === "store_entrance") {
       return {
         bg: `
@@ -612,6 +671,9 @@
     }
 
     if (location === "fitting_bench") {
+      const benchBox = ex.showBenchBox
+        ? drawShoeBox(442, 1102, 0.56, ex.boxGlow || 0.5)
+        : "";
       return {
         bg: `
           <rect x="-80" y="-40" width="${W + 160}" height="${H + 80}" fill="url(#fitWall)"/>
@@ -643,6 +705,7 @@
             <rect x="148" y="${WALL_Y - 36}" width="22" height="38" rx="4" fill="#0f172a"/>
             <rect x="650" y="${WALL_Y - 36}" width="22" height="38" rx="4" fill="#0f172a"/>
           </g>
+          ${benchBox}
         `,
         fg: drawBokeh(ms, 8, "#fef3c7", 420, 740)
       };
@@ -653,17 +716,21 @@
         bg: `
           <rect x="-80" y="-40" width="${W + 160}" height="${H + 80}" fill="url(#crowdWall)"/>
           <polygon points="150,0 930,0 1020,${WALL_Y} 60,${WALL_Y}" fill="url(#warmCone)" opacity="0.22"/>
-          <rect x="330" y="545" width="420" height="58" rx="12" fill="#1e3a8a" stroke="#93c5fd" stroke-width="2.5" opacity="0.72"/>
-          <text x="540" y="584" text-anchor="middle" font-size="25" font-weight="900" fill="#eff6ff" letter-spacing="8" opacity="0.9">KASIR</text>
-          <g opacity="0.20" fill="#f1f5f9">
-            <circle cx="380" cy="830" r="24"/><rect x="352" y="856" width="56" height="90" rx="20"/>
-            <circle cx="700" cy="825" r="24"/><rect x="672" y="851" width="56" height="95" rx="20"/>
-          </g>
+          <rect x="330" y="572" width="420" height="58" rx="12" fill="#1e3a8a" stroke="#93c5fd" stroke-width="2.5" opacity="0.82"/>
+          <text x="540" y="611" text-anchor="middle" font-size="25" font-weight="900" fill="#eff6ff" letter-spacing="8" opacity="0.95">KASIR</text>
           ${drawPerspectiveFloor("terrazzoFloor")}
         `,
         mid: `
-          <rect x="295" y="925" width="490" height="310" rx="18" fill="#1e293b" stroke="#475569" stroke-width="3" opacity="0.78"/>
-          <rect x="285" y="918" width="510" height="18" rx="8" fill="#e2e8f0" opacity="0.45"/>
+          <g opacity="0.72">
+            <rect x="342" y="846" width="76" height="54" rx="6" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+            <rect x="350" y="854" width="60" height="38" rx="3" fill="#38bdf8" opacity="0.24"/>
+            <rect x="373" y="900" width="14" height="20" fill="#475569"/>
+            <rect x="662" y="846" width="76" height="54" rx="6" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+            <rect x="670" y="854" width="60" height="38" rx="3" fill="#38bdf8" opacity="0.24"/>
+            <rect x="693" y="900" width="14" height="20" fill="#475569"/>
+          </g>
+          <rect x="295" y="925" width="490" height="310" rx="18" fill="#1e293b" stroke="#475569" stroke-width="3" opacity="0.85"/>
+          <rect x="285" y="918" width="510" height="18" rx="8" fill="#e2e8f0" opacity="0.52"/>
           <rect x="26" y="615" width="118" height="${WALL_Y - 615}" rx="12" fill="#1e293b" stroke="#475569" stroke-width="2"/>
           <rect x="936" y="615" width="118" height="${WALL_Y - 615}" rx="12" fill="#1e293b" stroke="#475569" stroke-width="2"/>
         `,
@@ -720,21 +787,21 @@
   }
 
   function drawArticulatedArm(side, sx, sy, upperDeg, elbowDeg, sleeveCol, isLongSleeve, showWatch) {
-    const L1 = 108, L2 = 94;
-    const upperLine = `<line x1="0" y1="0" x2="0" y2="${L1}" stroke="${sleeveCol}" stroke-width="48" stroke-linecap="round"/>`;
-    const shortSleeveSkin = isLongSleeve ? "" : `<line x1="0" y1="68" x2="0" y2="${L1}" stroke="url(#skinGrad)" stroke-width="34" stroke-linecap="round"/>`;
-    const shortSleeveHem = isLongSleeve ? "" : `<line x1="-22" y1="68" x2="22" y2="68" stroke="#0f2559" stroke-width="7" stroke-linecap="round"/>`;
+    const L1 = 104, L2 = 90;
+    const upperLine = `<line x1="0" y1="0" x2="0" y2="${L1}" stroke="${sleeveCol}" stroke-width="46" stroke-linecap="round"/>`;
+    const shortSleeveSkin = isLongSleeve ? "" : `<line x1="0" y1="64" x2="0" y2="${L1}" stroke="url(#skinGrad)" stroke-width="34" stroke-linecap="round"/>`;
+    const shortSleeveHem = isLongSleeve ? "" : `<line x1="-22" y1="64" x2="22" y2="64" stroke="#0f2559" stroke-width="7" stroke-linecap="round"/>`;
     const forearmCol = isLongSleeve ? sleeveCol : "url(#skinGrad)";
-    const forearmWidth = isLongSleeve ? 40 : 34;
+    const forearmWidth = isLongSleeve ? 38 : 34;
     const cuffSvg = isLongSleeve
-      ? `<rect x="-18" y="${L2 - 20}" width="36" height="10" rx="3" fill="#e2e8f0"/>`
+      ? `<rect x="-18" y="${L2 - 19}" width="36" height="9" rx="3" fill="#e2e8f0"/>`
       : "";
     const watchSvg = showWatch
-      ? `<rect x="-17" y="${L2 - 22}" width="34" height="10" rx="3" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>`
+      ? `<rect x="-17" y="${L2 - 21}" width="34" height="10" rx="3" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>`
       : "";
     return `
       <g transform="translate(${sx}, ${sy}) rotate(${upperDeg.toFixed(1)})">
-        <circle cx="0" cy="0" r="26" fill="${sleeveCol}"/>
+        <circle cx="0" cy="0" r="24" fill="${sleeveCol}"/>
         ${upperLine}
         ${shortSleeveSkin}
         ${shortSleeveHem}
@@ -743,8 +810,8 @@
           ${cuffSvg}
           ${watchSvg}
           <g transform="translate(0, ${L2})">
-            <ellipse cx="0" cy="2" rx="19" ry="22" fill="url(#skinGrad)"/>
-            <ellipse cx="${(-side * 14)}" cy="-4" rx="8" ry="13" fill="url(#skinGrad)" transform="rotate(${(side * 24)} ${(-side * 14)} -4)"/>
+            <ellipse cx="0" cy="2" rx="18" ry="21" fill="url(#skinGrad)"/>
+            <ellipse cx="${(-side * 13)}" cy="-4" rx="7.5" ry="12" fill="url(#skinGrad)" transform="rotate(${(side * 24)} ${(-side * 13)} -4)"/>
           </g>
         </g>
       </g>
@@ -762,7 +829,7 @@
     const isSpeaking = Boolean(opts.isSpeaking);
     const ms = opts.ms || 0;
     const breathe = Math.sin(ms / 880) * 2.5;
-    const waveOsc = Math.sin(ms / 180) * 10;
+    const waveOsc = Math.sin(ms / 180) * 8;
     const nod = isSpeaking ? Math.sin(ms / 340) * 2.0 : 0;
     const eyeScaleY = lerp(1.0, 0.08, blink);
     const mouthW = lerp(16, 13, mouthOpen);
@@ -771,17 +838,20 @@
     const topFill = isHost ? "url(#hostCoat)" : "url(#crewTee)";
     const sleeveCol = isHost ? "#1e293b" : "#1d4ed8";
 
-    let uL = 14, eL = -18, uR = -14, eR = 18;
-    if (pose === "wave_right") {
-      uL = 18; eL = -32;
-      uR = -54; eR = -84 + waveOsc;
-    } else if (pose === "wave_left") {
-      uL = 54; eL = 84 + waveOsc;
-      uR = -18; eR = 32;
+    let uL = 14, eL = -16, uR = -14, eR = 16;
+    if (pose === "host_wave_right") {
+      uL = 16; eL = -24;
+      uR = -32; eR = -72 + waveOsc * 0.7;
+    } else if (pose === "gesture_right") {
+      uL = 14; eL = -18;
+      uR = -22; eR = -38 + waveOsc * 0.35;
+    } else if (pose === "gesture_left") {
+      uL = 22; eL = 38 + waveOsc * 0.35;
+      uR = -14; eR = 18;
     } else if (pose === "open_both") {
-      const sway = Math.sin(ms / 360) * 5;
-      uL = 36; eL = 58 + sway;
-      uR = -36; eR = -58 - sway;
+      const sway = Math.sin(ms / 360) * 4;
+      uL = 22; eL = 36 + sway;
+      uR = -22; eR = -36 - sway;
     }
 
     const innerShirt = isHost
@@ -791,11 +861,11 @@
          <circle cx="${cx}" cy="1192" r="5" fill="#0f172a"/>`
       : `<path d="M${cx - 46} 1022 Q${cx} 1072 ${cx + 46} 1022" fill="#e2e8f0" stroke="#0f2559" stroke-width="8"/>`;
 
-    const op = opts.dim ? 0.78 : 1.0;
+    const dimAttr = opts.dim ? `filter="url(#dimFilter)"` : "";
 
     return `
-      <g clip-path="url(#actorClip)" opacity="${op}">
-        <g transform="translate(${cx.toFixed(1)}, ${(GROUND_Y + breathe).toFixed(1)}) scale(${scale}) translate(${-cx.toFixed(1)}, ${-GROUND_Y})">
+      <g clip-path="url(#actorClip)">
+        <g ${dimAttr} transform="translate(${cx.toFixed(1)}, ${(GROUND_Y + breathe).toFixed(1)}) scale(${scale}) translate(${-cx.toFixed(1)}, ${-GROUND_Y})">
           <rect x="${cx - 118}" y="1310" width="236" height="140" rx="22" fill="#0f172a"/>
           <path d="M${cx - 156} 1345 C${cx - 160} 1170 ${cx - 148} 1052 ${cx - 62} 1022 L${cx + 62} 1022 C${cx + 148} 1052 ${cx + 160} 1170 ${cx + 156} 1345 Z"
                 fill="${topFill}"/>
@@ -803,8 +873,8 @@
           <rect x="${cx - 108}" y="1126" width="76" height="32" rx="6" fill="#fef3c7" stroke="#c98a3b" stroke-width="2"/>
           <text x="${cx - 70}" y="1148" text-anchor="middle" font-size="15" font-weight="900" fill="#1e293b" letter-spacing="1.2">BILLY</text>
 
-          ${drawArticulatedArm(-1, cx - 122, 1098, uL, eL, sleeveCol, isHost, false)}
-          ${drawArticulatedArm(1, cx + 122, 1098, uR, eR, sleeveCol, isHost, !isHost)}
+          ${drawArticulatedArm(-1, cx - 116, 1098, uL, eL, sleeveCol, isHost, false)}
+          ${drawArticulatedArm(1, cx + 116, 1098, uR, eR, sleeveCol, isHost, !isHost)}
 
           <g transform="translate(${cx}, ${headY + 55}) rotate(${nod.toFixed(2)}) translate(${-cx}, ${-(headY + 55)})">
             <rect x="${cx - 30}" y="${headY + 56}" width="60" height="84" rx="20" fill="url(#skinGrad)"/>
@@ -846,39 +916,49 @@
   }
 
   function drawPerson(opts) {
-    const x = opts.x, scale = opts.scale || 0.80, style = opts.style || "male";
+    const x = opts.x, scale = opts.scale || 0.86, style = opts.style || "male";
     const shirtCol = opts.color || "#f59e0b";
     const isSpeaking = Boolean(opts.isSpeaking);
     const mouthOpen = isSpeaking ? clamp(opts.mouthOpen || 0, 0, 1) : 0;
     const blink = getBlink(opts.ms || 0, Math.round(x * 3));
     const eyeScaleY = lerp(1.0, 0.08, blink);
     const badgeOk = Boolean(opts.badgeOk);
-    const op = opts.dim ? 0.78 : 1.0;
+    const dimAttr = opts.dim ? `filter="url(#dimFilter)"` : "";
     const lift = isSpeaking ? Math.sin((opts.ms || 0) / 340) * 3 : 0;
-    const isHijab = style === "hijab", isBun = style === "bun", isStaff = style === "staff", isKid = style === "kid";
+
+    const isStaff = style === "staff" || style === "staff_bun" || style === "staff_hijab";
+    const isHijab = style === "hijab" || style === "staff_hijab";
+    const isBun = style === "bun" || style === "staff_bun";
+    const isKid = style === "kid";
+
     const skin = (isHijab || isBun) ? "url(#skinLight)" : "url(#skinGrad)";
     const bodyFill = isStaff ? "url(#crewTee)" : shirtCol;
+    const hijabFill = (isStaff && isHijab) ? "#0f2559" : shirtCol;
+    const baseY = isKid ? 1110 : 1005;
 
     const hairBack = isHijab
-      ? `<path d="M-56 -32 C-66 18 -64 88 -34 118 L34 118 C64 88 66 18 56 -32 C42 -80 -42 -80 -56 -32 Z" fill="${bodyFill}"/>`
-      : (isBun ? `<circle cx="38" cy="-42" r="22" fill="#2b1f1e"/>` : "");
+      ? `<path d="M-56 -32 C-66 18 -64 88 -34 118 L34 118 C64 88 66 18 56 -32 C42 -80 -42 -80 -56 -32 Z" fill="${hijabFill}"/>`
+      : (isBun ? `<circle cx="40" cy="-42" r="22" fill="#2b1f1e"/>` : "");
     const hairTop = isHijab
-      ? `<path d="M-48 -24 C-44 -70 44 -70 48 -24 C26 -42 -26 -42 -48 -24 Z" fill="${bodyFill}"/>`
+      ? `<path d="M-48 -24 C-44 -70 44 -70 48 -24 C26 -42 -26 -42 -48 -24 Z" fill="${hijabFill}"/>`
       : (isBun
         ? `<path d="M-48 -14 C-50 -70 50 -70 48 -14 C28 -44 -28 -44 -48 -14 Z" fill="#2b1f1e"/>`
         : `<path d="M-48 -16 C-50 -68 50 -68 48 -16 C32 -42 -32 -42 -48 -16 Z" fill="${isKid ? '#3b2f2f' : '#1e222e'}"/>`);
 
-    const staffTag = isStaff ? `<rect x="-38" y="88" width="46" height="19" rx="4" fill="#fef3c7" stroke="#c98a3b" stroke-width="1.5"/>` : "";
+    const staffTag = isStaff
+      ? `<rect x="-48" y="88" width="58" height="24" rx="5" fill="#fef3c7" stroke="#c98a3b" stroke-width="1.5"/>
+         <text x="-19" y="105" text-anchor="middle" font-size="13" font-weight="900" fill="#1e293b" letter-spacing="0.8">TIM</text>`
+      : "";
     const collar = isHijab ? "" : `<path d="M-24 44 Q0 68 24 44" fill="none" stroke="#ffffff" stroke-width="5" opacity="0.32"/>`;
 
     return `
-      <g clip-path="url(#actorClip)" opacity="${op}">
-        <g transform="translate(${x.toFixed(1)}, ${(GROUND_Y + lift).toFixed(1)}) scale(${scale}) translate(0, -${GROUND_Y})">
-          <g transform="translate(0, 1110)">
-            <rect x="-66" y="218" width="132" height="145" rx="16" fill="#0f172a"/>
-            <path d="M-96 248 C-98 106 -72 44 0 44 C72 44 98 106 96 248 Z" fill="${bodyFill}"/>
-            <path d="M-74 110 C-92 162 -92 210 -80 248" fill="none" stroke="#000" stroke-width="16" opacity="0.14" stroke-linecap="round"/>
-            <path d="M74 110 C92 162 92 210 80 248" fill="none" stroke="#000" stroke-width="16" opacity="0.14" stroke-linecap="round"/>
+      <g clip-path="url(#actorClip)">
+        <g ${dimAttr} transform="translate(${x.toFixed(1)}, ${(GROUND_Y + lift).toFixed(1)}) scale(${scale}) translate(0, -${GROUND_Y})">
+          <g transform="translate(0, ${baseY})">
+            <rect x="-66" y="315" width="132" height="165" rx="16" fill="#0f172a"/>
+            <path d="M-96 355 C-98 115 -72 44 0 44 C72 44 98 115 96 355 Z" fill="${bodyFill}"/>
+            <path d="M-74 115 C-92 195 -92 275 -82 350" fill="none" stroke="#000" stroke-width="16" opacity="0.14" stroke-linecap="round"/>
+            <path d="M74 115 C92 195 92 275 82 350" fill="none" stroke="#000" stroke-width="16" opacity="0.14" stroke-linecap="round"/>
             ${collar}
             ${staffTag}
             ${hairBack}
@@ -891,25 +971,9 @@
               ? `<ellipse cx="0" cy="14" rx="10" ry="${lerp(3, 10, mouthOpen).toFixed(1)}" fill="#8a3838"/>`
               : `<path d="M-11 10 Q0 19 11 10" fill="none" stroke="#9f4e48" stroke-width="3.5" stroke-linecap="round"/>`
             }
-            ${badgeOk ? `<g transform="translate(46, -54)"><circle cx="0" cy="0" r="19" fill="#10b981" stroke="#ecfdf5" stroke-width="3"/><text x="0" y="7" text-anchor="middle" font-size="21" font-weight="900" fill="#fff">&#10003;</text></g>` : ""}
+            ${badgeOk ? `<g transform="translate(62, -68)"><circle cx="0" cy="0" r="20" fill="#10b981" stroke="#ecfdf5" stroke-width="3"/><text x="0" y="7" text-anchor="middle" font-size="21" font-weight="900" fill="#fff">&#10003;</text></g>` : ""}
           </g>
         </g>
-      </g>
-    `;
-  }
-
-  function drawShoeBox(x, y, scale, glowAmt) {
-    const s = scale || 0.85;
-    return `
-      <g transform="translate(${x}, ${y}) scale(${s})">
-        <ellipse cx="6" cy="40" rx="135" ry="20" fill="url(#floorShadow)"/>
-        ${glowAmt > 0 ? `<ellipse cx="0" cy="4" rx="150" ry="52" fill="#38bdf8" opacity="${(glowAmt * 0.28).toFixed(2)}" filter="url(#softGlow)"/>` : ""}
-        <polygon points="-108,-26 52,-26 52,38 -108,38" fill="url(#boxFront)"/>
-        <polygon points="52,-26 116,-50 116,12 52,38" fill="url(#boxSide)"/>
-        <polygon points="-118,-42 56,-42 124,-66 -46,-66" fill="url(#boxLid)"/>
-        <polygon points="-118,-42 56,-42 56,-22 -118,-22" fill="#0ea5e9"/>
-        <polygon points="56,-42 124,-66 124,-46 56,-22" fill="#0369a1"/>
-        <text x="-28" y="16" text-anchor="middle" font-size="18" font-weight="900" fill="#f0f9ff" letter-spacing="3.5">SKECHERS</text>
       </g>
     `;
   }
@@ -967,7 +1031,7 @@
     `;
   }
 
-  function getMagicActiveIndex(ms) {
+  function getMagicActiveIndex(ms, sc) {
     const line = findActiveLine(ms);
     if (line && line.words.length) {
       const aw = getActiveWord(line, ms);
@@ -980,12 +1044,16 @@
         else if (t === "inform") idx = 3;
         else if (t === "close") idx = 4;
       }
+      if (ms >= line.end_ms - 50) return 5;
       return idx;
+    }
+    if (sc && sc.segments && sc.segments.length && ms >= sc.segments[0].end_ms - 100) {
+      return 5;
     }
     return -1;
   }
 
-  function drawMagicCards(ms) {
+  function drawMagicCards(ms, sc) {
     const items = [
       ["M", "Meet & Greet", "Senyum tulus & antusias"],
       ["A", "Ask", "Pertanyaan bangun koneksi"],
@@ -993,7 +1061,7 @@
       ["I", "Inform", "Teknologi kenyamanan Skechers"],
       ["C", "Close", "Terima kasih tulus & senyum"]
     ];
-    const act = getMagicActiveIndex(ms);
+    const act = getMagicActiveIndex(ms, sc);
     let out = `<g transform="translate(115, 226)">`;
     items.forEach((it, i) => {
       const y = i * 102, isOn = i === act, isDone = i < act;
@@ -1011,29 +1079,28 @@
   function drawOutroCard(meta, p) {
     const op = easeOut(p / 0.24);
     const parts = String(meta.quote || "").split("\n").filter(Boolean);
-    let y = 555;
+    let y = 398;
     const quoteSvg = parts.map((seg, idx) => {
-      const lines = wrapLines(seg, 30);
+      const lines = wrapLines(seg, 32);
       const fill = idx === 0 ? "#f8fafc" : "#fbbf24";
       const s = lines.map(l => {
-        const t = `<text x="540" y="${y}" text-anchor="middle" font-size="40" font-weight="700" fill="${fill}">${esc(l)}</text>`;
-        y += 56;
+        const t = `<text x="540" y="${y}" text-anchor="middle" font-size="36" font-weight="700" fill="${fill}">${esc(l)}</text>`;
+        y += 50;
         return t;
       }).join("");
-      y += 28;
+      y += 22;
       return s;
     }).join("");
 
     return `
-      <rect width="${W}" height="${H}" fill="#070b14" opacity="${(0.58 * op).toFixed(2)}"/>
-      <g opacity="${op.toFixed(2)}" transform="translate(0, ${lerp(24, 0, op).toFixed(1)})" filter="url(#dropShadow)">
-        <rect x="86" y="330" width="908" height="720" rx="38" fill="url(#outroCardGrad)" stroke="url(#goldBorderGrad)" stroke-width="4"/>
-        <rect x="350" y="392" width="380" height="52" rx="26" fill="#172554" stroke="#f5b942" stroke-width="2"/>
-        <text x="540" y="427" text-anchor="middle" font-size="22" font-weight="800" fill="#fde68a" letter-spacing="3.5">${esc(meta.tag)}</text>
+      <g opacity="${op.toFixed(2)}" transform="translate(0, ${lerp(20, 0, op).toFixed(1)})" filter="url(#dropShadow)">
+        <rect x="86" y="210" width="908" height="610" rx="38" fill="url(#outroCardGrad)" stroke="url(#goldBorderGrad)" stroke-width="4"/>
+        <rect x="350" y="258" width="380" height="48" rx="24" fill="#172554" stroke="#f5b942" stroke-width="2"/>
+        <text x="540" y="290" text-anchor="middle" font-size="21" font-weight="800" fill="#fde68a" letter-spacing="3.5">${esc(meta.tag)}</text>
         ${quoteSvg}
-        <line x1="390" y1="882" x2="690" y2="882" stroke="#38bdf8" stroke-width="2" opacity="0.55"/>
-        <text x="540" y="942" text-anchor="middle" font-size="29" font-style="italic" fill="#e2e8f0">${esc(meta.author)}</text>
-        <text x="540" y="998" text-anchor="middle" font-size="25" font-weight="700" fill="#fbbf24" letter-spacing="1.4">${esc(meta.credit)}</text>
+        <line x1="390" y1="646" x2="690" y2="646" stroke="#38bdf8" stroke-width="2" opacity="0.55"/>
+        <text x="540" y="704" text-anchor="middle" font-size="28" font-style="italic" fill="#e2e8f0">${esc(meta.author)}</text>
+        <text x="540" y="758" text-anchor="middle" font-size="24" font-weight="700" fill="#fbbf24" letter-spacing="1.4">${esc(meta.credit)}</text>
       </g>
     `;
   }
@@ -1058,33 +1125,56 @@
     const mouth = getMouthOpen(line, ms);
     const blink = getBlink(ms, 0);
 
-    const env = getEnvironment(sc.location, ms);
+    const envExtra = sc.id === "sc_09_rp_reengage"
+      ? { showBenchBox: true, boxGlow: spk !== "billy_rp" ? 0.95 : 0.45 }
+      : {};
+    const env = getEnvironment(sc.location, ms, envExtra);
     let actors = "";
     let propsFront = "";
     let ov = "";
 
     const billyPose = sc.mode === "host"
-      ? (p < 0.35 ? "wave_right" : "open_both")
-      : "wave_left";
+      ? (p < 0.35 ? "host_wave_right" : "open_both")
+      : "gesture_left";
 
     if (sc.id === "sc_01_intro") {
-      actors = drawBilly({ x: 540, scale: 0.96, outfit: "host", pose: "wave_right", mouthOpen: spk === "host" ? mouth : 0, isSpeaking: true, blink, ms });
+      actors = drawBilly({ x: 540, scale: 0.96, outfit: "host", pose: "host_wave_right", mouthOpen: spk === "host" ? mouth : 0, isSpeaking: true, blink, ms });
       ov = drawIntroOverlay(sc.meta, p);
     } else if (sc.id === "sc_02_definisi") {
       actors = drawBilly({ x: 540, scale: 0.96, outfit: "host", pose: "open_both", mouthOpen: mouth, isSpeaking: true, blink, ms });
       ov = drawPillBadge(540, 247, sc.badge, p / 0.22);
     } else if (sc.id === "sc_03_pola") {
       const adv = easeOut(clamp(p / 0.45, 0, 1));
-      actors = drawPerson({ x: lerp(92, 138, adv), scale: 0.68, style: "male", color: "#2563eb", ms })
-             + drawPerson({ x: lerp(180, 224, adv), scale: 0.49, style: "kid", color: "#f59e0b", ms })
-             + drawPerson({ x: lerp(262, 304, adv), scale: 0.65, style: "hijab", color: "#0284c7", ms })
-             + drawPerson({ x: lerp(502, 505, adv), scale: 0.72, style: "male", color: "#64748b", ms })
-             + drawPerson({ x: lerp(605, 600, adv), scale: 0.69, style: "bun", color: "#ec4899", ms })
-             + drawPerson({ x: lerp(930, 872, adv), scale: 0.75, style: "male", color: "#f97316", ms });
-      propsFront = `<g opacity="${adv.toFixed(2)}" font-size="22" font-weight="800" fill="#f8fafc" text-anchor="middle">
-                      <text x="220" y="1396">Sekeluarga</text>
-                      <text x="552" y="1396">Berdua</text>
-                      <text x="872" y="1396">Sendiri</text>
+      let polaStage = -1;
+      if (line && line.words.length) {
+        const aw = getActiveWord(line, ms);
+        for (let i = 0; i <= aw.idx && i < line.words.length; i++) {
+          const w = cleanWord(line.words[i].text);
+          if (w === "sendiri") polaStage = 0;
+          else if (w === "berdua") polaStage = 1;
+          else if (w === "sekeluarga") polaStage = 2;
+        }
+      }
+      const dim0 = polaStage >= 0 && polaStage !== 0;
+      const dim1 = polaStage >= 0 && polaStage !== 1;
+      const dim2 = polaStage >= 0 && polaStage !== 2;
+
+      actors = drawPerson({ x: lerp(130, 190, adv), scale: 0.78, style: "male", color: "#f97316", dim: dim0, ms })
+             + drawPerson({ x: lerp(475, 470, adv), scale: 0.76, style: "male", color: "#64748b", dim: dim1, ms })
+             + drawPerson({ x: lerp(575, 570, adv), scale: 0.73, style: "bun", color: "#ec4899", dim: dim1, ms })
+             + drawPerson({ x: lerp(830, 775, adv), scale: 0.73, style: "male", color: "#2563eb", dim: dim2, ms })
+             + drawPerson({ x: lerp(915, 860, adv), scale: 0.56, style: "kid", color: "#f59e0b", dim: dim2, ms })
+             + drawPerson({ x: lerp(995, 945, adv), scale: 0.70, style: "hijab", color: "#0284c7", dim: dim2, ms });
+
+      const lbl = (cx, txt, active) => `
+        <g transform="translate(${cx}, 1396)">
+          <rect x="-86" y="-22" width="172" height="38" rx="19" fill="${active ? '#0c4a6e' : '#0f172a'}" fill-opacity="0.88" stroke="${active ? '#fbbf24' : '#334155'}" stroke-width="2"/>
+          <text x="0" y="5" text-anchor="middle" font-size="20" font-weight="800" fill="${active ? '#fde68a' : '#f8fafc'}">${txt}</text>
+        </g>`;
+      propsFront = `<g opacity="${adv.toFixed(2)}">
+                      ${lbl(190, "Sendiri", polaStage === 0)}
+                      ${lbl(520, "Berdua", polaStage === 1)}
+                      ${lbl(860, "Sekeluarga", polaStage === 2)}
                     </g>`;
       ov = drawPillBadge(540, 247, sc.badge, p / 0.2);
     } else if (sc.location === "host_studio" && sc.id !== "sc_13_outro") {
@@ -1092,38 +1182,37 @@
       ov = drawPillBadge(540, 247, sc.badge, p / 0.2);
     } else if (sc.id === "sc_05_rp_engage") {
       const billyTalk = spk === "billy_rp", custTalk = spk === "cust_man";
-      actors = drawPerson({ x: 265, scale: 0.86, style: "male", color: "#f59e0b", isSpeaking: custTalk, dim: billyTalk, mouthOpen: mouth, ms })
-             + drawBilly({ x: 675, scale: 0.90, outfit: "crew", pose: "wave_left", mouthOpen: billyTalk ? mouth : 0, isSpeaking: billyTalk, dim: !billyTalk, blink, ms });
-      propsFront = drawShoeBox(475, 1300, 0.80, 0.65);
-      ov = drawPillBadge(540, 247, sc.badge, p / 0.18);
+      actors = drawPerson({ x: 235, scale: 0.88, style: "male", color: "#f59e0b", isSpeaking: custTalk, dim: billyTalk, mouthOpen: mouth, ms })
+             + drawBilly({ x: 705, scale: 0.90, outfit: "crew", pose: "gesture_left", mouthOpen: billyTalk ? mouth : 0, isSpeaking: billyTalk, dim: !billyTalk, blink, ms });
+      propsFront = drawShoeBoxOnStand(442, 1280, 0.62, 0.65);
+      ov = drawPillBadge(540, 247, (seg && seg.badge) || sc.badge, p / 0.18);
       if (seg && seg.bubble) {
-        const tailX = billyTalk ? 675 : 265;
+        const tailX = billyTalk ? 705 : 235;
         const col = billyTalk ? "#38bdf8" : "#10b981";
         ov += drawSpeechBubble(540, 465, seg.speaker_label || (billyTalk ? "BILLY" : "CUSTOMER A"), seg.bubble, tailX, col, (ms - seg.start_ms) / 220);
       }
     } else if (sc.id === "sc_07_rp_disengage") {
       const segIdx = segInfo ? segInfo.idx : 0;
       const moveT = segIdx === 0 ? 0 : (segIdx === 1 ? easeInOut(clamp((ms - seg.start_ms) / 650, 0, 1)) : 1);
-      const billyX = lerp(455, 645, moveT);
+      const billyX = lerp(490, 580, moveT);
       const billyTalk = spk === "billy_rp", custBTalk = spk === "cust_woman";
-      actors = `<path d="M455 965 Q550 885 645 965" fill="none" stroke="#fbbf24" stroke-width="4" stroke-dasharray="10 10" opacity="${(segIdx === 1 ? 0.65 : 0.0).toFixed(2)}"/>`
-             + drawPerson({ x: 170, scale: 0.80, style: "male", color: "#f59e0b", dim: segIdx > 0, ms })
-             + drawPerson({ x: 905, scale: 0.82, style: "hijab", color: "#0ea5e9", isSpeaking: custBTalk, dim: segIdx === 0, mouthOpen: mouth, ms })
-             + drawBilly({ x: billyX, scale: 0.88, outfit: "crew", pose: segIdx === 0 ? "wave_left" : "wave_right", mouthOpen: billyTalk ? mouth : 0, isSpeaking: billyTalk, dim: custBTalk, blink, ms });
-      ov = drawPillBadge(540, 247, sc.badge, p / 0.18);
+      actors = `<path d="M490 965 Q535 900 580 965" fill="none" stroke="#fbbf24" stroke-width="4" stroke-dasharray="10 10" opacity="${(segIdx === 1 ? 0.65 : 0.0).toFixed(2)}"/>`
+             + drawPerson({ x: 150, scale: 0.82, style: "male", color: "#f59e0b", dim: segIdx > 0, ms })
+             + drawPerson({ x: 915, scale: 0.84, style: "bun", color: "#0d9488", isSpeaking: custBTalk, dim: segIdx === 0, mouthOpen: mouth, ms })
+             + drawBilly({ x: billyX, scale: 0.88, outfit: "crew", pose: segIdx === 0 ? "gesture_left" : "gesture_right", mouthOpen: billyTalk ? mouth : 0, isSpeaking: billyTalk, dim: custBTalk, blink, ms });
+      ov = drawPillBadge(540, 247, (seg && seg.badge) || sc.badge, p / 0.18);
       if (seg && seg.bubble) {
-        const tailX = billyTalk ? billyX : 905;
+        const tailX = billyTalk ? billyX : 915;
         const col = billyTalk ? "#38bdf8" : "#10b981";
         ov += drawSpeechBubble(540, 465, seg.speaker_label || spk.toUpperCase(), seg.bubble, tailX, col, (ms - seg.start_ms) / 220);
       }
     } else if (sc.id === "sc_09_rp_reengage") {
       const billyTalk = spk === "billy_rp", custTalk = spk === "cust_man";
-      actors = drawPerson({ x: 265, scale: 0.86, style: "male", color: "#f59e0b", badgeOk: !billyTalk, isSpeaking: custTalk, dim: billyTalk, mouthOpen: mouth, ms })
-             + drawBilly({ x: 675, scale: 0.90, outfit: "crew", pose: "wave_left", mouthOpen: billyTalk ? mouth : 0, isSpeaking: billyTalk, dim: !billyTalk, blink, ms });
-      propsFront = drawShoeBox(475, 1300, 0.84, !billyTalk ? 0.95 : 0.45);
-      ov = drawPillBadge(540, 247, sc.badge, p / 0.18);
+      actors = drawPerson({ x: 240, scale: 0.88, style: "male", color: "#f59e0b", badgeOk: !billyTalk, isSpeaking: custTalk, dim: billyTalk, mouthOpen: mouth, ms })
+             + drawBilly({ x: 695, scale: 0.90, outfit: "crew", pose: "gesture_left", mouthOpen: billyTalk ? mouth : 0, isSpeaking: billyTalk, dim: !billyTalk, blink, ms });
+      ov = drawPillBadge(540, 247, (seg && seg.badge) || sc.badge, p / 0.18);
       if (seg && seg.bubble) {
-        const tailX = billyTalk ? 675 : 265;
+        const tailX = billyTalk ? 695 : 240;
         const col = billyTalk ? "#38bdf8" : "#10b981";
         ov += drawSpeechBubble(540, 465, seg.speaker_label || spk.toUpperCase(), seg.bubble, tailX, col, (ms - seg.start_ms) / 220);
       }
@@ -1131,23 +1220,22 @@
       const segIdx = segInfo ? segInfo.idx : 0;
       const teamT = segIdx >= 2 ? easeOut(clamp((ms - seg.start_ms) / 480, 0, 1)) : (segIdx === 1 ? 0.25 : 0);
       const famTalk = spk === "cust_family", billyTalk = spk === "billy_rp", teamTalk = spk === "teammate";
-      actors = drawPerson({ x: 155, scale: 0.72, style: "male", color: "#2563eb", isSpeaking: famTalk, dim: !famTalk, mouthOpen: mouth, ms })
-             + drawPerson({ x: 245, scale: 0.52, style: "kid", color: "#f59e0b", dim: !famTalk, ms })
-             + drawPerson({ x: 330, scale: 0.69, style: "hijab", color: "#0284c7", dim: !famTalk, ms })
-             + drawBilly({ x: 565, scale: 0.86, outfit: "crew", pose: segIdx === 1 ? "open_both" : "wave_left", mouthOpen: billyTalk ? mouth : 0, isSpeaking: billyTalk, dim: !billyTalk, blink, ms })
-             + (teamT > 0.02 ? drawPerson({ x: lerp(1080, 865, teamT), scale: 0.80, style: "staff", badgeOk: segIdx >= 2, isSpeaking: teamTalk, dim: !teamTalk, mouthOpen: mouth, ms }) : "");
-      propsFront = drawShoeBox(420, 1308, 0.62, 0.50);
-      ov = drawPillBadge(540, 247, sc.badge, p / 0.18);
+      actors = drawPerson({ x: 125, scale: 0.76, style: "male", color: "#2563eb", isSpeaking: famTalk, dim: !famTalk, mouthOpen: mouth, ms })
+             + drawPerson({ x: 210, scale: 0.56, style: "kid", color: "#f59e0b", dim: !famTalk, ms })
+             + drawPerson({ x: 295, scale: 0.73, style: "hijab", color: "#0284c7", dim: !famTalk, ms })
+             + drawBilly({ x: 630, scale: 0.86, outfit: "crew", pose: segIdx === 1 ? "open_both" : "gesture_left", mouthOpen: billyTalk ? mouth : 0, isSpeaking: billyTalk, dim: !billyTalk, blink, ms })
+             + (teamT > 0.02 ? drawPerson({ x: lerp(1080, 890, teamT), scale: 0.82, style: "staff_bun", badgeOk: segIdx >= 2, isSpeaking: teamTalk, dim: !teamTalk, mouthOpen: mouth, ms }) : "");
+      ov = drawPillBadge(540, 247, (seg && seg.badge) || sc.badge, p / 0.18);
       if (seg && seg.bubble) {
-        const tailX = famTalk ? 185 : (billyTalk ? 565 : 865);
+        const tailX = famTalk ? 165 : (billyTalk ? 630 : 890);
         const col = billyTalk ? "#38bdf8" : (teamTalk ? "#fbbf24" : "#10b981");
-        ov += drawSpeechBubble(540, 465, seg.speaker_label || spk.toUpperCase(), seg.bubble, tailX, col, (ms - seg.start_ms) / 220);
+        ov += drawSpeechBubble(540, 435, seg.speaker_label || spk.toUpperCase(), seg.bubble, tailX, col, (ms - seg.start_ms) / 220);
       }
     } else if (sc.location === "magic_stage") {
-      actors = drawBilly({ x: 540, scale: 0.78, outfit: "host", pose: "wave_right", mouthOpen: mouth, isSpeaking: true, blink, ms });
-      ov = drawMagicCards(ms);
+      actors = drawBilly({ x: 540, scale: 0.78, outfit: "host", pose: "host_wave_right", mouthOpen: mouth, isSpeaking: true, blink, ms });
+      ov = drawMagicCards(ms, sc);
     } else if (sc.id === "sc_13_outro") {
-      actors = drawBilly({ x: 540, scale: 0.94, outfit: "host", pose: "wave_right", mouthOpen: 0, isSpeaking: false, dim: true, blink, ms });
+      actors = drawBilly({ x: 540, scale: 0.78, outfit: "host", pose: "host_wave_right", mouthOpen: mouth, isSpeaking: true, dim: false, blink, ms });
       ov = drawOutroCard(sc.meta, p);
     }
 
@@ -1164,16 +1252,14 @@
     `;
   }
 
-  function updateSubtitle(ms, sc) {
-    footEl.textContent = (sc && sc.footnote) || "";
-    if (!sc || sc.id === "sc_13_outro") { subBox.style.opacity = "0"; return; }
+  function updateSubtitle(ms, sc, uiSc) {
+    footEl.textContent = (uiSc && uiSc.footnote) || "";
+    if (!sc) { subBox.style.opacity = "0"; return; }
     const line = findActiveLine(ms);
     if (!line || !line.words.length) { subBox.style.opacity = "0"; return; }
 
     const aw = getActiveWord(line, ms);
-    const chunkIdx = Math.floor(Math.max(0, aw.idx) / SUB_CHUNK);
-    const startI = chunkIdx * SUB_CHUNK;
-    const slice = line.words.slice(startI, startI + SUB_CHUNK);
+    const { startI, slice, chunkIdx } = getChunkSlice(line.words, aw.idx, SUB_CHUNK);
     const key = `${line.scene_id}:${line.start_ms}:${chunkIdx}`;
 
     if (key !== lastSubKey) {
@@ -1184,10 +1270,10 @@
       subText.innerHTML = slice.map((wd, i) => {
         const cls = wd.highlight === "gold" ? "hl-gold" : (wd.highlight === "blue" ? "hl-blue" : (wd.highlight === "red" ? "hl-red" : ""));
         return `<span class="w ${cls}" id="wd_${startI + i}">${esc(wd.text)}</span>`;
-      }).join("");
+      }).join(" ");
     }
     const fi = clamp((ms - (line.start_ms - 40)) / 110, 0, 1);
-    const fo = ms > line.end_ms ? clamp(1 - (ms - line.end_ms) / 220, 0, 1) : 1;
+    const fo = ms > line.end_ms ? clamp(1 - (ms - line.end_ms) / 260, 0, 1) : 1;
     subBox.style.opacity = Math.min(fi, fo).toFixed(2);
 
     for (let i = 0; i < slice.length; i++) {
@@ -1218,9 +1304,11 @@
     const elapsed = t - sc.start_ms;
     const transType = sc.transition || "fade";
 
-    const isRP = sc.mode === "roleplay";
+    const showIncomingUi = !(prevSc && elapsed < transMs * 0.5 && (transType === "slide_left" || transType === "slide_right"));
+    const uiSc = showIncomingUi ? sc : prevSc;
+    const isRP = uiSc.mode === "roleplay";
     modePill.className = isRP ? "roleplay" : "";
-    modeLabel.textContent = (isRP ? "ROLEPLAY • " : "PEMBAWA ACARA • ") + (sc.location_label || "TOKO");
+    modeLabel.textContent = (isRP ? "ROLEPLAY • " : "PEMBAWA ACARA • ") + (uiSc.location_label || "TOKO");
 
     let fadeOp = 0;
     if (prevSc && elapsed < transMs && (transType === "slide_left" || transType === "slide_right")) {
@@ -1243,7 +1331,7 @@
       if (scP > 0.88) fadeOp = Math.max(fadeOp, (scP - 0.88) / 0.12);
     }
     fadeEl.style.opacity = clamp(fadeOp, 0, 1).toFixed(2);
-    updateSubtitle(t, sc);
+    updateSubtitle(t, sc, uiSc);
   };
 })();
 </script>

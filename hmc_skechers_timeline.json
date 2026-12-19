@@ -291,6 +291,7 @@
           "speaker": "billy_rp",
           "mood": "polite",
           "action": "to_cust_a",
+          "badge": "2. DISENGAGE",
           "bubble": "Permisi sebentar ya Kak, saya Billy. Segera kembali!",
           "vo_text": "Permisi sebentar ya Kak, saya Billy. Saya sambut tamu sebelah dulu, nanti langsung kembali.",
           "tts_parts": [
@@ -302,6 +303,7 @@
           "speaker": "billy_rp",
           "mood": "friendly",
           "action": "move_to_cust_b",
+          "badge": "SAPA TAMU BARU",
           "bubble": "Silakan dilihat dulu koleksi terbaru kami, Kak!",
           "vo_text": "Halo Kak, silakan dilihat dulu koleksi terbaru kami.",
           "tts_parts": [
@@ -313,6 +315,7 @@
           "speaker": "cust_woman",
           "mood": "warm",
           "action": "at_cust_b",
+          "badge": "SAPA TAMU BARU",
           "bubble": "Iya Mas, lagi cari buat jalan santai.",
           "vo_text": "Iya Mas, makasih. Lagi cari buat jalan santai.",
           "tts_parts": [
@@ -456,9 +459,9 @@
           "mood": "polite",
           "action": "call_team",
           "bubble": "Silakan dicoba dulu Pak, rekan saya bantu sebelah ya!",
-          "vo_text": "Siap Pak, silakan dicoba dulu. Rekan saya bantu tamu sebelah ya, saya tetap di sini.",
+          "vo_text": "Siap, Pak, silakan dicoba dulu. Rekan saya bantu tamu sebelah ya, saya tetap di sini.",
           "tts_parts": [
-            { "lang": "id", "text": "Siap Pak, silakan dicoba dulu. Rekan saya bantu tamu sebelah ya, saya tetap di sini.", "display": "Siap Pak, silakan dicoba dulu. Rekan saya bantu tamu sebelah ya, saya tetap di sini." }
+            { "lang": "id", "text": "Siap, Pak, silakan dicoba dulu. Rekan saya bantu tamu sebelah ya, saya tetap di sini.", "display": "Siap, Pak, silakan dicoba dulu. Rekan saya bantu tamu sebelah ya, saya tetap di sini." }
           ],
           "pause_after_ms": 280
         },
@@ -533,7 +536,7 @@
       "location_label": "STUDIO BRIEFING",
       "transition": "slide_left",
       "camera": "static",
-      "footnote": "Skechers Store Operations • Training Internal",
+      "footnote": "Skechers Store Training • Handling Multiple Customers",
       "meta": {
         "tag": "PESAN PENUTUP",
         "quote": "Bahasa ramah, jangan pergi terlalu lama, dan libatkan tim.\nTetap sigap dan peka untuk setiap customer.",

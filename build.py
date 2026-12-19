@@ -91,7 +91,6 @@ def compute_rms_envelope(audio_path: Path, fps: int, target_frames: int):
     if peak < 1e-6:
         return [0.0] * target_frames
 
-    # Normalize & slightly smooth
     smoothed = []
     prev = 0.0
     for r in rms_vals:
@@ -109,7 +108,6 @@ def build_display_word_timings(display_text: str, word_events, audio_dur: float)
     if not words:
         return []
 
-    # Use WordBoundary overall span if available
     if word_events:
         t_start = max(0.0, word_events[0]["start"])
         t_end = min(audio_dur, max(t_start + 0.25, word_events[-1]["end"]))
@@ -122,7 +120,6 @@ def build_display_word_timings(display_text: str, word_events, audio_dur: float)
         t_start = 0.04
         t_end = max(0.3, audio_dur - 0.08)
 
-    # Weight duration by character length + punctuation pauses
     weights = []
     for w in words:
         clean_len = max(2, len(re.sub(r"[^A-Za-z0-9]", "", w)))
@@ -173,7 +170,6 @@ def main():
     height = int(meta.get("height", 1920))
     credit = meta.get("credit", "Dibuat oleh Bajabesi")
 
-    # 1. Generate all TTS audio + WordBoundary timestamps FIRST (before Playwright!)
     items = []
     idx = 0
     for s_idx, scene in enumerate(data["scenes"]):
@@ -199,7 +195,6 @@ def main():
 
     asyncio.run(generate_tts_and_timings(items))
 
-    # 2. Pad each line into frame-locked WAV + build per-frame animation payload
     wav_list = []
     frames_meta = []
     scene_runtime = []
@@ -238,8 +233,10 @@ def main():
         else:
             scene_times[s_idx][1] = end_t
 
+        ln = item["line"]
         for lf in range(line_frames):
             local_t = lf / fps
+            line_frac = min(1.0, local_t / max(0.01, audio_dur))
             active_w = 0
             for wi, wt in enumerate(w_timings):
                 if local_t >= wt["start"]:
@@ -256,16 +253,26 @@ def main():
             frames_meta.append({
                 "scene_idx": s_idx,
                 "local_t": round(local_t, 3),
+                "line_frac": round(line_frac, 3),
                 "amp": rms[lf],
                 "speaker": item["sp_key"],
                 "speaker_label": item["speaker_label"],
-                "gesture": item["line"].get("gesture"),
-                "gesture_nabil": item["line"].get("gesture_nabil"),
-                "bubble": item["line"].get("bubble"),
-                "active_item": item["line"].get("active_item"),
-                "shoe_focus": item["line"].get("shoe_focus"),
-                "show_socks": item["line"].get("show_socks", False),
-                "step_back": item["line"].get("step_back", False),
+                "gesture": ln.get("gesture"),
+                "gesture_nabil": ln.get("gesture_nabil"),
+                "cust_mood": ln.get("cust_mood", "happy"),
+                "cust_gesture": ln.get("cust_gesture", "idle"),
+                "hold_shoe": ln.get("hold_shoe", False),
+                "entrance_stage": ln.get("entrance_stage"),
+                "bubble": ln.get("bubble", ""),
+                "is_tip": ln.get("is_tip", False),
+                "active_item": ln.get("active_item"),
+                "chip_triggers": ln.get("chip_triggers", []),
+                "shoe_focus": ln.get("shoe_focus", 0),
+                "show_promo": ln.get("show_promo", False),
+                "show_socks": ln.get("show_socks", False),
+                "show_socks_at": ln.get("show_socks_at", 0.52),
+                "show_warehouse_note": ln.get("show_warehouse_note", False),
+                "step_back": ln.get("step_back", False),
                 "chunk_start_idx": ch_start,
                 "chunk_words": ch_words,
                 "active_word_idx": active_w,
@@ -281,13 +288,6 @@ def main():
         sc_copy["end_t"] = en
         scene_runtime.append(sc_copy)
 
-    # Precompute scene progress fraction per frame
-    for fi, fm in enumerate(frames_meta):
-        sc = scene_runtime[fm["scene_idx"]]
-        dur = max(0.01, sc["end_t"] - sc["start_t"])
-        fm["scene_frac"] = round(min(1.0, max(0.0, ((fi / fps) - sc["start_t"]) / dur)), 3)
-
-    # 3. Concat all WAVs cleanly (zero drift)
     wav_concat = OUT_DIR / "wav_concat.txt"
     wav_concat.write_text(
         "\n".join(f"file '{wp.resolve()}'" for wp in wav_list) + "\n",
@@ -307,7 +307,6 @@ def main():
 
     print(f"Total durasi: {total_frames / fps:.2f} detik ({total_frames} frame @ {fps} fps)", flush=True)
 
-    # 4. Render frame-by-frame directly into ffmpeg stdin via JPEG pipe
     final_video = OUT_DIR / "tryon_skechers_nabil.mp4"
     ffmpeg_log = OUT_DIR / "ffmpeg.log"
 
@@ -338,6 +337,7 @@ def main():
                 "rt => window.initRuntime(rt)",
                 {
                     "fps": fps,
+                    "total_frames": total_frames,
                     "credit": credit,
                     "scenes": scene_runtime,
                     "frames": frames_meta,

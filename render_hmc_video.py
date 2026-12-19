@@ -2,12 +2,11 @@
 """
 Render video training HMC & MAGIC Skechers (1080x1920 @ 30fps).
 
-Peningkatan utama:
-- Mendukung `tts_parts` bilingual (`lang: "id"` / `lang: "en"`) dengan voice terpisah
-  sehingga pelafalan istilah bahasa Inggris jelas dan natural (bukan ejaan fonetis paksa)
-- Kompatibel dengan format lama (`vo_text` / `tts_text`)
-- Pemotongan silence otomatis + pencocokan volume ringan antar potongan bahasa + micro-fade anti-klik
-- Sinkronisasi subtitle karaoke presisi berbasis durasi asli tiap potongan `tts_parts`
+Perbaikan utama:
+- Default single-voice konsisten per karakter (mengirim satu kalimat `vo_text` utuh ke voice ID)
+  agar timbre suara tidak melompat-lompat di tengah kalimat saat menyebut istilah bahasa Inggris
+- Tetap mendukung mode lama bilingual per potongan lewat flag `--bilingual-split`
+- PRONUNCIATION_MAP ringan khusus audio TTS tanpa mengubah teks subtitle
 - Normalisasi loudness akhir (`loudnorm`), jeda napas natural, & efek transisi whoosh halus (--no-sfx)
 - Flag Chromium aman untuk runner Ubuntu GitHub Actions (`--no-sandbox`, `--disable-dev-shm-usage`)
 """
@@ -54,6 +53,22 @@ EN_TERM_REGEX = re.compile(
     r"(Handling Multiple Customers|Meet and Greet|Get Customer|Re-engage|Disengage|Engage|Skechers|HMC|MAGIC|customers|customer|running|casual|fitting|Close|Inform|Ask)",
     flags=re.IGNORECASE,
 )
+
+# Hanya perbaikan pelafalan ringan khusus audio (tidak mengubah teks subtitle).
+# Jika masih ada istilah bahasa Inggris yang terdengar kurang pas, tambahkan di sini.
+PRONUNCIATION_MAP = [
+    (re.compile(r"\bHMC\b"), "ha em ce"),
+    (re.compile(r"\bSiap Pak\b"), "Siap, Pak"),
+    # Contoh opsional:
+    # (re.compile(r"\bSkechers\b", re.IGNORECASE), "Skecers"),
+]
+
+
+def apply_pronunciation_hints(text: str) -> str:
+    out = text
+    for pattern, repl in PRONUNCIATION_MAP:
+        out = pattern.sub(repl, out)
+    return out
 
 
 def clean_word(w: str) -> str:
@@ -112,7 +127,7 @@ def get_media_duration_ms(path: Path) -> int:
 
 
 def auto_split_bilingual(vo_text: str) -> list[dict]:
-    """Fallback pemisah ID/EN otomatis bila JSON lama tidak menyediakan `tts_parts`."""
+    """Pemisah ID/EN otomatis bila mode `--bilingual-split` diaktifkan."""
     parts: list[dict] = []
     pos = 0
     for m in EN_TERM_REGEX.finditer(vo_text):
@@ -120,11 +135,7 @@ def auto_split_bilingual(vo_text: str) -> list[dict]:
         if before:
             parts.append({"lang": "id", "text": before, "display": before})
         term = m.group(0)
-        tts_term = term
-        if term.upper() == "HMC":
-            tts_term = "H. M. C."
-        elif term.upper() == "MAGIC":
-            tts_term = "Magic"
+        tts_term = "H. M. C." if term.upper() == "HMC" else ("Magic" if term.upper() == "MAGIC" else term)
         parts.append({"lang": "en", "text": tts_term, "display": term})
         pos = m.end()
     tail = vo_text[pos:].strip()
@@ -359,7 +370,12 @@ def concat_wavs(wav_list: list[Path], out_wav: Path, work_dir: Path, tag: str) -
     ])
 
 
-async def build_audio_and_timeline_async(timeline: dict, work_dir: Path, use_sfx: bool) -> tuple[dict, Path]:
+async def build_audio_and_timeline_async(
+    timeline: dict,
+    work_dir: Path,
+    use_sfx: bool,
+    bilingual_split: bool = False,
+) -> tuple[dict, Path]:
     meta = timeline.setdefault("meta", {})
     voices = timeline.get("voices", {})
     default_pause = int(meta.get("default_pause_ms", 360))
@@ -377,7 +393,8 @@ async def build_audio_and_timeline_async(timeline: dict, work_dir: Path, use_sfx
     if not scenes:
         raise ValueError("Timeline JSON tidak memiliki daftar 'scenes'.")
 
-    print(f"Generating bilingual multi-voice TTS ({len(scenes)} scenes)...")
+    mode_label = "bilingual split (ID+EN)" if bilingual_split else "single-voice konsisten per karakter"
+    print(f"Generating TTS [{mode_label}] ({len(scenes)} scenes)...")
 
     for s_idx, sc in enumerate(scenes):
         is_last_scene = s_idx == len(scenes) - 1
@@ -404,11 +421,23 @@ async def build_audio_and_timeline_async(timeline: dict, work_dir: Path, use_sfx
             profile = voices.get(spk_id, DEFAULT_VOICE_PROFILE)
             vo_text = str(seg.get("vo_text", "")).strip()
 
-            tts_parts = seg.get("tts_parts")
-            if not (isinstance(tts_parts, list) and len(tts_parts) > 0):
+            if bilingual_split:
+                tts_parts = seg.get("tts_parts")
+                if not (isinstance(tts_parts, list) and len(tts_parts) > 0):
+                    if not vo_text:
+                        continue
+                    tts_parts = auto_split_bilingual(vo_text)
+            else:
+                if not vo_text:
+                    raw_parts = seg.get("tts_parts") or []
+                    vo_text = " ".join(str(p.get("display", p.get("text", ""))).strip() for p in raw_parts).strip()
                 if not vo_text:
                     continue
-                tts_parts = auto_split_bilingual(vo_text)
+                tts_parts = [{
+                    "lang": "id",
+                    "text": apply_pronunciation_hints(vo_text),
+                    "display": vo_text,
+                }]
 
             seg_start = cursor_ms
             seg_wavs: list[Path] = []
@@ -432,8 +461,7 @@ async def build_audio_and_timeline_async(timeline: dict, work_dir: Path, use_sfx
                 if v_used not in used_voices:
                     used_voices.append(v_used)
 
-                trim_silence = len(tts_parts) > 1
-                prepare_part_wav(mp3_path, wav_path, trim=trim_silence)
+                prepare_part_wav(mp3_path, wav_path, trim=True)
                 dur_ms = max(80, get_media_duration_ms(wav_path))
 
                 p_start = cursor_ms
@@ -632,6 +660,7 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--width", type=int, default=None)
     ap.add_argument("--height", type=int, default=None)
     ap.add_argument("--no-sfx", action="store_true", help="Matikan efek suara transisi whoosh")
+    ap.add_argument("--bilingual-split", action="store_true", help="Aktifkan mode lama pemisah voice ID/EN per kata")
     args, unknown = ap.parse_known_args()
     if unknown:
         print(f"Info: mengabaikan argumen tambahan tidak dikenal: {unknown}")
@@ -662,7 +691,12 @@ def main() -> None:
     with tempfile.TemporaryDirectory(prefix="hmc_render_") as tmp:
         work_dir = Path(tmp)
         timeline, final_audio = asyncio.run(
-            build_audio_and_timeline_async(timeline, work_dir, use_sfx=not args.no_sfx)
+            build_audio_and_timeline_async(
+                timeline,
+                work_dir,
+                use_sfx=not args.no_sfx,
+                bilingual_split=args.bilingual_split,
+            )
         )
         render_video(timeline, template_path, final_audio, out_mp4, fps, width, height)
 

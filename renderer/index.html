@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>Kisah Padil: Caddy Galatama RW 08</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="stage">
+    <canvas id="sceneCanvas" width="1080" height="1920"></canvas>
+    <div id="watermark">@bajabesi</div>
+    <div id="sceneBadge" class="hidden"></div>
+
+    <div id="phoneInsert" class="insert-layer hidden" aria-hidden="true">
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-header">
+          <div class="phone-avatar">A</div>
+          <div>
+            <div id="phoneApp" class="phone-app"></div>
+            <div id="phoneTitle" class="phone-title"></div>
+          </div>
+        </div>
+        <div id="phoneMessages" class="phone-messages"></div>
+      </div>
+    </div>
+
+    <div id="proposalInsert" class="insert-layer hidden" aria-hidden="true">
+      <div class="paper-sheet">
+        <div id="propOrg" class="paper-org"></div>
+        <div id="propHeader" class="paper-header"></div>
+        <div class="paper-divider"></div>
+        <div id="propHighlight" class="paper-highlight"></div>
+        <table id="propTable" class="paper-table"></table>
+        <div id="propStamp" class="paper-stamp"></div>
+      </div>
+    </div>
+
+    <div id="endingCard" class="ending-layer hidden" aria-hidden="true">
+      <div class="ending-card-inner">
+        <div id="endBadge" class="ending-stamp"></div>
+        <div id="endTitle" class="ending-title"></div>
+        <div id="endSub" class="ending-sub"></div>
+        <div id="endCredit" class="ending-credit"></div>
+      </div>
+    </div>
+
+    <div id="subtitleWrap" class="hidden">
+      <div id="speakerTag" class="speaker-tag"></div>
+      <div id="subtitleText" class="subtitle-text"></div>
+    </div>
+  </div>
+
+  <script src="palette.js"></script>
+  <script src="backgrounds.js"></script>
+  <script src="props.js"></script>
+  <script src="characters.js"></script>
+  <script src="subtitles.js"></script>
+  <script src="scene.js"></script>
+</body>
+</html>

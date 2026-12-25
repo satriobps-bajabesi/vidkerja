@@ -1,0 +1,64 @@
+{
+  "version": "2.0",
+  "engine": "edge-tts",
+  "sample_rate": 48000,
+  "channels": 1,
+  "characters": {
+    "narrator": {
+      "label": "Narator",
+      "voice": "id-ID-ArdiNeural",
+      "rate": "+4%",
+      "pitch": "+0Hz",
+      "volume": "+0%",
+      "ffmpeg_filter": "highpass=f=85,lowpass=f=12000,equalizer=f=220:t=q:w=1.2:g=1.5,acompressor=threshold=-18dB:ratio=2.5:attack=15:release=140,alimiter=limit=0.92"
+    },
+    "padil": {
+      "label": "Padil",
+      "voice": "id-ID-ArdiNeural",
+      "rate": "+10%",
+      "pitch": "+18Hz",
+      "volume": "+4%",
+      "ffmpeg_filter": "highpass=f=110,equalizer=f=2800:t=q:w=1.1:g=2.5,acompressor=threshold=-17dB:ratio=3:attack=10:release=120,alimiter=limit=0.92"
+    },
+    "adit": {
+      "label": "Adit",
+      "voice": "id-ID-ArdiNeural",
+      "rate": "+6%",
+      "pitch": "-8Hz",
+      "volume": "+3%",
+      "ffmpeg_filter": "highpass=f=85,equalizer=f=180:t=q:w=1.0:g=2.0,equalizer=f=2200:t=q:w=1.2:g=1.5,acompressor=threshold=-17dB:ratio=3:attack=12:release=120,alimiter=limit=0.92"
+    },
+    "pak_rt": {
+      "label": "Pak RT",
+      "voice": "id-ID-ArdiNeural",
+      "rate": "-4%",
+      "pitch": "-18Hz",
+      "volume": "+4%",
+      "ffmpeg_filter": "highpass=f=75,equalizer=f=160:t=q:w=1.0:g=3.0,equalizer=f=1800:t=q:w=1.4:g=1.2,acompressor=threshold=-18dB:ratio=2.8:attack=15:release=150,alimiter=limit=0.92"
+    },
+    "pak_rw": {
+      "label": "Pak RW",
+      "voice": "id-ID-ArdiNeural",
+      "rate": "-7%",
+      "pitch": "-24Hz",
+      "volume": "+5%",
+      "ffmpeg_filter": "highpass=f=70,equalizer=f=140:t=q:w=0.9:g=3.5,equalizer=f=1500:t=q:w=1.3:g=1.0,acompressor=threshold=-18dB:ratio=3:attack=18:release=160,alimiter=limit=0.92"
+    },
+    "ibu_pkk": {
+      "label": "Ibu PKK",
+      "voice": "id-ID-GadisNeural",
+      "rate": "+8%",
+      "pitch": "+12Hz",
+      "volume": "+3%",
+      "ffmpeg_filter": "highpass=f=120,equalizer=f=3000:t=q:w=1.2:g=2.0,acompressor=threshold=-17dB:ratio=2.8:attack=10:release=120,alimiter=limit=0.92"
+    },
+    "warga_kolam": {
+      "label": "Warga / Ojol",
+      "voice": "id-ID-ArdiNeural",
+      "rate": "+12%",
+      "pitch": "+5Hz",
+      "volume": "+2%",
+      "ffmpeg_filter": "highpass=f=100,equalizer=f=1900:t=q:w=1.2:g=2.2,acompressor=threshold=-17dB:ratio=3:attack=10:release=110,alimiter=limit=0.92"
+    }
+  }
+}

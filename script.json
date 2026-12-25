@@ -1,0 +1,770 @@
+{
+  "title": "Kisah Padil: Caddy Galatama RW 08",
+  "slug": "kisah_padil_galatama",
+  "watermark": "@bajabesi",
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": 24,
+  "bgm": {
+    "enabled": true,
+    "base_volume": 0.14,
+    "duck_volume": 0.045,
+    "tempo_bpm": 116
+  },
+  "audio": {
+    "default_pause_ms": 260,
+    "scene_transition_ms": 340,
+    "ending_hold_ms": 1400
+  },
+  "scenes": [
+    {
+      "id": "scene_01_intro",
+      "title": "Bojonggede Pagi Buta",
+      "background": "rumah_rt_pagi",
+      "camera": {
+        "zoom_start": 1.0,
+        "zoom_end": 1.05,
+        "pan_x": 0,
+        "pan_y": 0,
+        "shake": 0
+      },
+      "props": [
+        "meja_teras",
+        "kresek_proposal",
+        "kresek_essen"
+      ],
+      "characters": [
+        {
+          "id": "padil",
+          "x": 340,
+          "y": 1340,
+          "scale": 1.02,
+          "pose": "idle_carry",
+          "facing": "right",
+          "mood": "panic"
+        },
+        {
+          "id": "pak_rt",
+          "x": 760,
+          "y": 1330,
+          "scale": 1.04,
+          "pose": "point",
+          "facing": "left",
+          "mood": "serious"
+        }
+      ],
+      "insert": null,
+      "sfx": [
+        {
+          "type": "pop",
+          "offset_ms": 120,
+          "volume": 0.4
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Kenalin, ini Padil. Maba Bojonggede sekaligus anak Ketua RT 08 yang dapet dua tugas barengan.",
+          "mood": "smug",
+          "pause_after_ms": 260
+        },
+        {
+          "speaker": "pak_rt",
+          "text": "Dil, kresek putih ini proposal RW 08. Jangan sampai hilang, isinya Anggaran Tenda!",
+          "mood": "serious",
+          "pause_after_ms": 280
+        },
+        {
+          "speaker": "padil",
+          "text": "Aman Pak! Beres pokoknya, bentar lagi ojol lewat sini!",
+          "mood": "excited",
+          "pause_after_ms": 260
+        }
+      ]
+    },
+    {
+      "id": "scene_02_notif_hp",
+      "title": "Chat Darurat Adit",
+      "background": "teras_dekat",
+      "camera": {
+        "zoom_start": 1.0,
+        "zoom_end": 1.04,
+        "pan_x": 0,
+        "pan_y": 0,
+        "shake": 2
+      },
+      "props": [
+        "hp_padil"
+      ],
+      "characters": [
+        {
+          "id": "padil",
+          "x": 540,
+          "y": 1380,
+          "scale": 1.05,
+          "pose": "hold_phone",
+          "facing": "right",
+          "mood": "shock"
+        }
+      ],
+      "insert": {
+        "type": "phone_notif",
+        "app": "Chat Warga • Adit",
+        "title": "Mas Adit (Galatama)",
+        "messages": [
+          {
+            "sender": "Adit",
+            "time": "06:14",
+            "text": "DIL! Udah jam segini masih di mana?"
+          },
+          {
+            "sender": "Adit",
+            "time": "06:14",
+            "text": "Bawa kresek essen rahasia gua! JANGAN ketuker!"
+          },
+          {
+            "sender": "Adit",
+            "time": "06:15",
+            "text": "Lu caddy andalan gua hari ini!"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "type": "notif_ping",
+          "offset_ms": 80,
+          "volume": 0.65
+        },
+        {
+          "type": "notif_ping",
+          "offset_ms": 1150,
+          "volume": 0.55
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "adit",
+          "text": "Dil! Cepetan ke kolam! Bawa kresek essen rahasia gua, jangan ketuker!",
+          "mood": "angry",
+          "pause_after_ms": 260
+        },
+        {
+          "speaker": "padil",
+          "text": "Waduh, Mas Adit udah ngegas! Mana dua-duanya pake kresek yang mirip banget!",
+          "mood": "panic",
+          "pause_after_ms": 280
+        }
+      ]
+    },
+    {
+      "id": "scene_03_ojol_swap",
+      "title": "Detik-Detik Tertukar",
+      "background": "jalan_gang_rt",
+      "camera": {
+        "zoom_start": 1.0,
+        "zoom_end": 1.07,
+        "pan_x": -18,
+        "pan_y": 0,
+        "shake": 0
+      },
+      "props": [
+        "motor_ojol",
+        "kresek_essen",
+        "kresek_proposal"
+      ],
+      "characters": [
+        {
+          "id": "padil",
+          "x": 340,
+          "y": 1350,
+          "scale": 1.0,
+          "pose": "hand_over",
+          "facing": "right",
+          "mood": "rush"
+        },
+        {
+          "id": "warga_kolam",
+          "x": 740,
+          "y": 1340,
+          "scale": 1.02,
+          "pose": "ojol_wave",
+          "facing": "left",
+          "mood": "smug"
+        }
+      ],
+      "insert": null,
+      "sfx": [
+        {
+          "type": "scooter_rev",
+          "offset_ms": 100,
+          "volume": 0.5
+        },
+        {
+          "type": "plastic_bag",
+          "offset_ms": 1600,
+          "volume": 0.65
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "warga_kolam",
+          "text": "Permisi Mas, paket kiriman buat kantor RW 08 ya?",
+          "mood": "happy",
+          "pause_after_ms": 220
+        },
+        {
+          "speaker": "padil",
+          "text": "Iya Bang, nih langsung gas! Hati-hati jangan sampai kebuka di jalan!",
+          "mood": "rush",
+          "pause_after_ms": 260
+        },
+        {
+          "speaker": "narrator",
+          "text": "Dengan penuh percaya diri, Padil ngasih essen ikan ke ojol, dan nenteng proposal RT ke kolam.",
+          "mood": "smug",
+          "pause_after_ms": 280
+        }
+      ]
+    },
+    {
+      "id": "scene_04_tiba_kolam",
+      "title": "Lapak Galatama",
+      "background": "kolam_galatama",
+      "camera": {
+        "zoom_start": 1.02,
+        "zoom_end": 1.08,
+        "pan_x": 16,
+        "pan_y": 0,
+        "shake": 0
+      },
+      "props": [
+        "lapak_pancing",
+        "ember_umpan",
+        "kresek_proposal",
+        "joran_adit"
+      ],
+      "characters": [
+        {
+          "id": "adit",
+          "x": 340,
+          "y": 1340,
+          "scale": 1.04,
+          "pose": "fishing_hold",
+          "facing": "right",
+          "mood": "excited"
+        },
+        {
+          "id": "padil",
+          "x": 760,
+          "y": 1350,
+          "scale": 1.0,
+          "pose": "caddy_bow",
+          "facing": "left",
+          "mood": "happy"
+        }
+      ],
+      "insert": null,
+      "sfx": [
+        {
+          "type": "whoosh",
+          "offset_ms": 80,
+          "volume": 0.5
+        },
+        {
+          "type": "plastic_bag",
+          "offset_ms": 1400,
+          "volume": 0.5
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "adit",
+          "text": "Akhirnya dateng juga! Mana amunisi gua, Dil? Babon sebelah udah mulai nyundul!",
+          "mood": "excited",
+          "pause_after_ms": 240
+        },
+        {
+          "speaker": "padil",
+          "text": "Nih Mas, langsung aja cemplungin, aroma rahasia kelas berat!",
+          "mood": "smug",
+          "pause_after_ms": 240
+        },
+        {
+          "speaker": "adit",
+          "text": "Lho... kok aromanya bau tinta fotokopian sama stempel basah sih?",
+          "mood": "confused",
+          "pause_after_ms": 280
+        }
+      ]
+    },
+    {
+      "id": "scene_05_kertas_proposal",
+      "title": "Terungkap: Anggaran Tenda!",
+      "background": "kolam_galatama",
+      "camera": {
+        "zoom_start": 1.0,
+        "zoom_end": 1.03,
+        "pan_x": 0,
+        "pan_y": 0,
+        "shake": 3
+      },
+      "props": [
+        "proposal_kertas"
+      ],
+      "characters": [
+        {
+          "id": "adit",
+          "x": 320,
+          "y": 1400,
+          "scale": 0.96,
+          "pose": "shock",
+          "facing": "right",
+          "mood": "shock"
+        },
+        {
+          "id": "padil",
+          "x": 760,
+          "y": 1400,
+          "scale": 0.96,
+          "pose": "panic",
+          "facing": "left",
+          "mood": "panic"
+        }
+      ],
+      "insert": {
+        "type": "proposal_doc",
+        "org": "PENGURUS RW 08 • BOJONGGEDE",
+        "header": "PROPOSAL KEGIATAN WARGA",
+        "highlight_label": "Anggaran Tenda",
+        "items": [
+          [
+            "1. Anggaran Tenda 6x8 m",
+            "Rp 1.850.000"
+          ],
+          [
+            "2. Kursi Lipat & Terpal",
+            "Rp 650.000"
+          ],
+          [
+            "3. Konsumsi Kerja Bakti",
+            "Rp 450.000"
+          ],
+          [
+            "4. Total Dana Diajukan",
+            "Rp 2.950.000"
+          ]
+        ],
+        "stamp": "ARSIP RT"
+      },
+      "sfx": [
+        {
+          "type": "paper_rustle",
+          "offset_ms": 90,
+          "volume": 0.7
+        },
+        {
+          "type": "stamp_thud",
+          "offset_ms": 1100,
+          "volume": 0.75
+        },
+        {
+          "type": "boing_comedy",
+          "offset_ms": 1500,
+          "volume": 0.55
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "adit",
+          "text": "DIL! Ini mah bukan essen! Tulisannya Anggaran Tenda, pake stempel ARSIP RT segala!",
+          "mood": "shock",
+          "pause_after_ms": 260
+        },
+        {
+          "speaker": "padil",
+          "text": "Mampus! Berarti essen amis ikan lele barusan meluncur ke meja Pak RW!",
+          "mood": "panic",
+          "pause_after_ms": 280
+        }
+      ]
+    },
+    {
+      "id": "scene_06_kantor_rw",
+      "title": "Kantor RW 08 Gempar",
+      "background": "kantor_rw",
+      "camera": {
+        "zoom_start": 1.0,
+        "zoom_end": 1.06,
+        "pan_x": -12,
+        "pan_y": 0,
+        "shake": 0
+      },
+      "props": [
+        "meja_rw",
+        "kresek_essen",
+        "botol_essen"
+      ],
+      "characters": [
+        {
+          "id": "pak_rw",
+          "x": 340,
+          "y": 1330,
+          "scale": 1.05,
+          "pose": "inspect",
+          "facing": "right",
+          "mood": "confused"
+        },
+        {
+          "id": "ibu_pkk",
+          "x": 750,
+          "y": 1340,
+          "scale": 1.0,
+          "pose": "sniff",
+          "facing": "left",
+          "mood": "shock"
+        }
+      ],
+      "insert": null,
+      "sfx": [
+        {
+          "type": "plastic_bag",
+          "offset_ms": 120,
+          "volume": 0.55
+        },
+        {
+          "type": "crowd_gasp",
+          "offset_ms": 1500,
+          "volume": 0.5
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ibu_pkk",
+          "text": "Astagfirullah Pak RW, ini proposal kok baunya amis menyengat kayak empang bocor?",
+          "mood": "shock",
+          "pause_after_ms": 240
+        },
+        {
+          "speaker": "pak_rw",
+          "text": "Tunggu Bu... jangan salah! Ini pasti inovasi formula usaha perikanan RW 08 dari Padil!",
+          "mood": "smug",
+          "pause_after_ms": 280
+        }
+      ]
+    },
+    {
+      "id": "scene_07_nekat_lempar",
+      "title": "Umpan Nekat Kertas Basah",
+      "background": "kolam_galatama",
+      "camera": {
+        "zoom_start": 1.03,
+        "zoom_end": 1.09,
+        "pan_x": 14,
+        "pan_y": -10,
+        "shake": 0
+      },
+      "props": [
+        "lapak_pancing",
+        "ember_umpan",
+        "joran_adit"
+      ],
+      "characters": [
+        {
+          "id": "adit",
+          "x": 340,
+          "y": 1340,
+          "scale": 1.04,
+          "pose": "fishing_cast",
+          "facing": "right",
+          "mood": "angry"
+        },
+        {
+          "id": "padil",
+          "x": 760,
+          "y": 1350,
+          "scale": 1.0,
+          "pose": "panic_hide",
+          "facing": "left",
+          "mood": "panic"
+        }
+      ],
+      "insert": null,
+      "sfx": [
+        {
+          "type": "rod_whip",
+          "offset_ms": 260,
+          "volume": 0.7
+        },
+        {
+          "type": "water_splash",
+          "offset_ms": 820,
+          "volume": 0.75
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Karena panik waktu lomba mau habis, lembaran proposal basah itu pun kepeleset masuk kail.",
+          "mood": "excited",
+          "pause_after_ms": 240
+        },
+        {
+          "speaker": "adit",
+          "text": "Bodo amat! Bismillah, semoga ikan juga butuh dana tenda!",
+          "mood": "angry",
+          "pause_after_ms": 260
+        }
+      ]
+    },
+    {
+      "id": "scene_08_strike_babon",
+      "title": "Strike Babon Raksasa!",
+      "background": "kolam_galatama_aksi",
+      "camera": {
+        "zoom_start": 1.04,
+        "zoom_end": 1.12,
+        "pan_x": 0,
+        "pan_y": -12,
+        "shake": 8
+      },
+      "props": [
+        "lapak_pancing",
+        "joran_adit",
+        "ikan_babon"
+      ],
+      "characters": [
+        {
+          "id": "adit",
+          "x": 320,
+          "y": 1340,
+          "scale": 1.05,
+          "pose": "fishing_strike",
+          "facing": "right",
+          "mood": "shock"
+        },
+        {
+          "id": "warga_kolam",
+          "x": 780,
+          "y": 1345,
+          "scale": 1.0,
+          "pose": "cheer",
+          "facing": "left",
+          "mood": "excited"
+        }
+      ],
+      "insert": null,
+      "sfx": [
+        {
+          "type": "reel_spin",
+          "offset_ms": 100,
+          "volume": 0.75
+        },
+        {
+          "type": "water_splash",
+          "offset_ms": 950,
+          "volume": 0.85
+        },
+        {
+          "type": "crowd_gasp",
+          "offset_ms": 1500,
+          "volume": 0.6
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "warga_kolam",
+          "text": "STRIKE! Woi lihat tuh pelampungnya tenggelam kayak utang bulanan!",
+          "mood": "excited",
+          "pause_after_ms": 220
+        },
+        {
+          "speaker": "adit",
+          "text": "WADUH BERAT BANGET! Tinta ARSIP RT ternyata racikan juara dunia!",
+          "mood": "excited",
+          "pause_after_ms": 260
+        }
+      ]
+    },
+    {
+      "id": "scene_09_ikan_mendarat",
+      "title": "Juara Satu Tak Terduga",
+      "background": "kolam_galatama",
+      "camera": {
+        "zoom_start": 1.02,
+        "zoom_end": 1.06,
+        "pan_x": 10,
+        "pan_y": 0,
+        "shake": 0
+      },
+      "props": [
+        "lapak_pancing",
+        "joran_adit",
+        "ikan_babon"
+      ],
+      "characters": [
+        {
+          "id": "adit",
+          "x": 340,
+          "y": 1335,
+          "scale": 1.05,
+          "pose": "trophy_hold",
+          "facing": "right",
+          "mood": "happy"
+        },
+        {
+          "id": "padil",
+          "x": 760,
+          "y": 1345,
+          "scale": 1.0,
+          "pose": "proud",
+          "facing": "left",
+          "mood": "smug"
+        }
+      ],
+      "insert": null,
+      "sfx": [
+        {
+          "type": "fanfare_win",
+          "offset_ms": 150,
+          "volume": 0.65
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ikan babon sepuluh kilo berhasil mendarat. Adit langsung jadi juara satu galatama.",
+          "mood": "happy",
+          "pause_after_ms": 240
+        },
+        {
+          "speaker": "padil",
+          "text": "Gimana Mas? Tanda tangan Bapak saya memang bikin ikan gak bisa nolak!",
+          "mood": "smug",
+          "pause_after_ms": 260
+        }
+      ]
+    },
+    {
+      "id": "scene_10_tutup_kantor_rw",
+      "title": "Keputusan Pak RT & Pak RW",
+      "background": "kantor_rw",
+      "camera": {
+        "zoom_start": 1.0,
+        "zoom_end": 1.05,
+        "pan_x": -10,
+        "pan_y": 0,
+        "shake": 0
+      },
+      "props": [
+        "meja_rw",
+        "botol_essen"
+      ],
+      "characters": [
+        {
+          "id": "pak_rw",
+          "x": 330,
+          "y": 1330,
+          "scale": 1.04,
+          "pose": "thumbs_up",
+          "facing": "right",
+          "mood": "happy"
+        },
+        {
+          "id": "pak_rt",
+          "x": 750,
+          "y": 1330,
+          "scale": 1.04,
+          "pose": "facepalm",
+          "facing": "left",
+          "mood": "confused"
+        }
+      ],
+      "insert": null,
+      "sfx": [
+        {
+          "type": "boing_comedy",
+          "offset_ms": 1200,
+          "volume": 0.5
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "pak_rw",
+          "text": "Hebat Pak RT! Essen ini resmi kita jadiin program unggulan UMKM RW 08!",
+          "mood": "happy",
+          "pause_after_ms": 240
+        },
+        {
+          "speaker": "pak_rt",
+          "text": "Ya sudah Pak RW... asal tenda kerja bakti minggu depan tetep berdiri.",
+          "mood": "confused",
+          "pause_after_ms": 280
+        }
+      ]
+    },
+    {
+      "id": "scene_11_ending",
+      "title": "Arsip RT 08 - Selesai",
+      "background": "ending_rt08",
+      "camera": {
+        "zoom_start": 1.0,
+        "zoom_end": 1.03,
+        "pan_x": 0,
+        "pan_y": 0,
+        "shake": 0
+      },
+      "props": [
+        "stempel_arsip"
+      ],
+      "characters": [
+        {
+          "id": "padil",
+          "x": 360,
+          "y": 1410,
+          "scale": 0.98,
+          "pose": "peace",
+          "facing": "right",
+          "mood": "happy"
+        },
+        {
+          "id": "adit",
+          "x": 720,
+          "y": 1410,
+          "scale": 0.98,
+          "pose": "thumbs_up",
+          "facing": "left",
+          "mood": "happy"
+        }
+      ],
+      "insert": {
+        "type": "ending_card",
+        "badge": "ARSIP RT 08",
+        "title": "KASUS SELESAI",
+        "subtitle": "Proposal Jadi Umpan, Essen Jadi Program UMKM",
+        "credit": "Karya @bajabesi"
+      },
+      "sfx": [
+        {
+          "type": "stamp_thud",
+          "offset_ms": 220,
+          "volume": 0.78
+        },
+        {
+          "type": "fanfare_win",
+          "offset_ms": 580,
+          "volume": 0.5
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Pesan moralnya: sebelum titip kresek ke ojol, cium dulu baunya. Jangan sampai Anggaran Tenda jadi umpan lele!",
+          "mood": "happy",
+          "pause_after_ms": 400
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+name: Render Video - Katanya Jangan Jahat-Jahat
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cek file rekaman suara
+        run: |
+          for name in narator dody soleh; do
+            found=$(find assets . -maxdepth 1 -type f -iname "${name}.*" 2>/dev/null | head -n 1)
+            if [ -z "$found" ]; then
+              echo "::error::File suara '${name}' tidak ditemukan. Upload assets/${name}.mp3 (atau .wav/.m4a/.ogg)"
+              exit 1
+            fi
+            echo "Ditemukan: $found"
+          done
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install FFmpeg & Font
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - name: Install Pillow
+        run: pip install pillow
+
+      - name: Render Video
+        run: python render_video.py
+
+      - name: Upload Hasil Video & Laporan Waktu
+        uses: actions/upload-artifact@v4
+        with:
+          name: katanya-jangan-jahat-mp4
+          path: |
+            output/katanya_jangan_jahat.mp4
+            output/timing_report.txt

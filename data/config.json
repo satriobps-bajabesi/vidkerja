@@ -3,27 +3,27 @@
   "fps": 30,
   "width": 1080,
   "height": 1920,
-  "total_frames": 3600,
+  "total_frames": 4200,
   "sample_rate": 48000,
   "max_atempo": 1.45,
   "html_path": "web/awam_short_30fps.html",
   "voices": {
     "taufik": {
       "voice": "id-ID-ArdiNeural",
-      "rate": "-3%",
-      "pitch": "-1Hz",
+      "rate": "+0%",
+      "pitch": "+3Hz",
       "volume": 1.0
     },
     "adit": {
       "voice": "id-ID-ArdiNeural",
-      "rate": "-8%",
-      "pitch": "-10Hz",
-      "volume": 1.05
+      "rate": "-10%",
+      "pitch": "-16Hz",
+      "volume": 1.08
     }
   },
   "neon_hum": {
     "start_frame": 1500,
     "end_frame": 1770,
-    "gain": 0.035
+    "gain": 0.016
   }
 }

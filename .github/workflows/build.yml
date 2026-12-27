@@ -67,9 +67,15 @@ jobs:
 
       - name: Render shard frames
         run: |
-          CHUNK=900
-          START=$(( ${{ matrix.shard }} * CHUNK ))
-          END=$(( START + CHUNK ))
+          IFS=' ' read -r START END <<< "$(python3 -c "
+          import json, math
+          total = json.load(open('data/config.json'))['total_frames']
+          shards = 4
+          chunk = math.ceil(total / shards)
+          s = ${{ matrix.shard }} * chunk
+          e = min(total, s + chunk)
+          print(s, e)
+          ")"
           echo "Rendering shard ${{ matrix.shard }}: frame $START s.d. $((END - 1))"
           python src/render_frames.py --start "$START" --end "$END" --out "build/chunks/part_${{ matrix.shard }}.mp4"
 

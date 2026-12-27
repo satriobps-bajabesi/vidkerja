@@ -1,0 +1,46 @@
+{
+  "cues": [
+    { "id": "b1_01", "act": 1, "s": 18,   "e": 120,  "speaker": "taufik", "text": "Kenalin, gua Taufik. Biasa dipanggil Awam." },
+    { "id": "b1_02", "act": 1, "s": 138,  "e": 312,  "speaker": "taufik", "text": "Bukan karena gua nggak ngerti apa-apa. Cuma karena di mata orang lain, hidup gua ya... sebiasa itu." },
+    { "id": "b1_03", "act": 1, "s": 330,  "e": 480,  "speaker": "taufik", "text": "Keseharian gua cuma habis di seragam biru-kuning. Sibuk, padat, nggak ada glamornya." },
+    { "id": "b1_04", "act": 1, "s": 498,  "e": 630,  "speaker": "taufik", "text": "Tapi di luar jam kerja, gua vokalis band. Band yang didiriin sahabat gua, Adit." },
+    { "id": "b1_05", "act": 1, "s": 645,  "e": 768,  "speaker": "taufik", "text": "Dan tenang aja—dari tampang sampai suara, gua nggak jual mimpi buat kelihatan istimewa." },
+
+    { "id": "b2_01", "act": 2, "s": 795,  "e": 870,  "speaker": "taufik", "text": "Sekarang, gua matiin lampunya." },
+    { "id": "b2_02", "act": 2, "s": 882,  "e": 1008, "speaker": "taufik", "text": "Nggak perlu lihat siapa yang pegang mic. Dengerin aja isinya." },
+    { "id": "b2_03", "act": 2, "s": 1044, "e": 1128, "speaker": "taufik", "text": "Banyak orang teriak nyari kejujuran," },
+    { "id": "b2_04", "act": 2, "s": 1140, "e": 1275, "speaker": "taufik", "text": "tapi cuma mau dengerin kalau keluarnya dari mulut yang kelihatan mahal." },
+    { "id": "b2_05", "act": 2, "s": 1290, "e": 1470, "speaker": "taufik", "text": "Giliran yang ngomong kelihatan biasa aja... kebenaran mendadak turun kasta jadi omongan receh." },
+
+    { "id": "b4_01", "act": 4, "s": 1785, "e": 1839, "speaker": "adit",   "text": "Denger nggak, Wam?" },
+    { "id": "b4_02", "act": 4, "s": 1854, "e": 1968, "speaker": "adit",   "text": "Garis suara lu dari tadi nggak bergeser satu milimeter pun." },
+    { "id": "b4_03", "act": 4, "s": 1983, "e": 2076, "speaker": "adit",   "text": "Nada nggak turun. Kalimat nggak ganti." },
+    { "id": "b4_04", "act": 4, "s": 2091, "e": 2238, "speaker": "adit",   "text": "Yang berubah cuma lampunya nyala—dan mereka keburu lihat seragam biru-kuning lu." },
+    { "id": "b4_05", "act": 4, "s": 2256, "e": 2388, "speaker": "adit",   "text": "Gua bikin band ini bukan buat nyari pajangan panggung yang kebetulan bisa nyanyi." },
+    { "id": "b4_06", "act": 4, "s": 2406, "e": 2514, "speaker": "adit",   "text": "Masalahnya simpel. Penonton hari ini udah jarang pakai telinga." },
+    { "id": "b4_07", "act": 4, "s": 2526, "e": 2625, "speaker": "adit",   "text": "Mereka pakai mata... buat mutusin siapa yang berhak didenger." },
+
+    { "id": "b5_01", "act": 5, "s": 2664, "e": 2760, "speaker": "taufik", "text": "Yang kosong dipuja karena bungkusnya." },
+    { "id": "b5_02", "act": 5, "s": 2775, "e": 2880, "speaker": "taufik", "text": "Yang berisi dicuekin karena labelnya." },
+
+    { "id": "b6_01", "act": 6, "s": 2925, "e": 3045, "speaker": "taufik", "text": "Jadi nggak usah bingung, kenapa yang bersuara nggak selalu yang paling merdu." },
+    { "id": "b6_02", "act": 6, "s": 3060, "e": 3150, "speaker": "taufik", "text": "Kadang bukan kualitas vokalisnya yang kurang—" },
+    { "id": "b6_03", "act": 6, "s": 3162, "e": 3264, "speaker": "taufik", "text": "tapi selera orang yang cuma sanggup menilai bungkusnya." },
+    { "id": "b6_04", "act": 6, "s": 3300, "e": 3366, "speaker": "taufik", "text": "Jangan lihat siapa yang menyampaikan." },
+    { "id": "b6_05", "act": 6, "s": 3375, "e": 3450, "speaker": "taufik", "text": "Tapi lihat apa yang disampaikan." }
+  ],
+  "sfx_events": [
+    { "f": 777,  "type": "click" },
+    { "f": 1110, "type": "pop" },
+    { "f": 1205, "type": "pop" },
+    { "f": 1300, "type": "pop" },
+    { "f": 1395, "type": "pop" },
+    { "f": 1500, "type": "click" },
+    { "f": 1560, "type": "flip" },
+    { "f": 1605, "type": "flip" },
+    { "f": 1650, "type": "flip" },
+    { "f": 1695, "type": "flip" },
+    { "f": 2640, "type": "thud" },
+    { "f": 3450, "type": "thud" }
+  ]
+}

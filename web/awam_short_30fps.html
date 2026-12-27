@@ -92,10 +92,19 @@
       <pattern id="shiftGrid" width="72" height="72" patternUnits="userSpaceOnUse">
         <path d="M 72 0 L 0 0 0 72" fill="none" stroke="#1d4ed8" stroke-opacity="0.28" stroke-width="2" />
       </pattern>
-      <linearGradient id="neonBeam" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.72" />
-        <stop offset="55%" stop-color="#e2e8f0" stop-opacity="0.18" />
-        <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0" />
+      <pattern id="acousticWall" width="44" height="44" patternUnits="userSpaceOnUse">
+        <rect width="44" height="44" fill="none" stroke="#1e293b" stroke-width="2" />
+        <line x1="0" y1="22" x2="44" y2="22" stroke="#1e293b" stroke-width="1" opacity="0.6" />
+      </pattern>
+      <radialGradient id="onAirGlow" cx="50%" cy="50%" r="55%">
+        <stop offset="0%" stop-color="#ef4444" stop-opacity="0.48" />
+        <stop offset="60%" stop-color="#dc2626" stop-opacity="0.14" />
+        <stop offset="100%" stop-color="#dc2626" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="boothLight" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.68" />
+        <stop offset="55%" stop-color="#cbd5e1" stop-opacity="0.18" />
+        <stop offset="100%" stop-color="#94a3b8" stop-opacity="0" />
       </linearGradient>
       <radialGradient id="micGlow" cx="50%" cy="50%" r="50%">
         <stop offset="0%" stop-color="#facc15" stop-opacity="0.34" />
@@ -109,7 +118,8 @@
       </radialGradient>
       <clipPath id="clipTop"><rect x="0" y="0" width="1080" height="952" /></clipPath>
       <clipPath id="clipBottom"><rect x="0" y="968" width="1080" height="952" /></clipPath>
-      <clipPath id="clipWaveBar"><rect x="86" y="486" width="908" height="148" rx="14" /></clipPath>
+      <clipPath id="clipStudioWin"><rect x="85" y="259" width="910" height="1112" rx="10" /></clipPath>
+      <clipPath id="clipWaveBar"><rect x="116" y="441" width="848" height="148" rx="12" /></clipPath>
     </defs>
 
     <!-- Base -->
@@ -121,6 +131,7 @@
       <rect x="0" y="0" width="1080" height="1920" fill="url(#shiftGrid)" />
 
       <rect x="0" y="0" width="1080" height="18" fill="#facc15" />
+      <rect x="0" y="18" width="1080" height="8" fill="#dc2626" />
       <g id="s1-stripes" opacity="0.22">
         <polygon points="0,1300 1080,1040 1080,1130 0,1390" fill="#facc15" />
         <polygon points="0,1450 1080,1190 1080,1240 0,1500" fill="#facc15" />
@@ -131,7 +142,7 @@
         <circle cx="0" cy="0" r="88" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4 19" />
         <line id="s1-hour" x1="0" y1="0" x2="0" y2="-48" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" />
         <line id="s1-min" x1="0" y1="0" x2="0" y2="-74" stroke="#facc15" stroke-width="5" stroke-linecap="round" />
-        <circle cx="0" cy="0" r="8" fill="#facc15" />
+        <circle cx="0" cy="0" r="8" fill="#dc2626" />
       </g>
 
       <g transform="translate(72, 195)">
@@ -142,7 +153,7 @@
       <g id="s1-title" transform="translate(72, 320)">
         <text x="0" y="0" fill="#f8fafc" font-size="78" font-weight="900" letter-spacing="3">TAUFIK</text>
         <text x="0" y="76" fill="#facc15" font-size="58" font-weight="800" letter-spacing="2">// "AWAM"</text>
-        <line x1="0" y1="104" x2="360" y2="104" stroke="#facc15" stroke-width="5" />
+        <line x1="0" y1="104" x2="360" y2="104" stroke="#dc2626" stroke-width="6" />
       </g>
 
       <g id="s1-blocks" opacity="0.32">
@@ -150,7 +161,7 @@
         <rect x="70" y="578" width="145" height="16" rx="4" fill="#facc15" />
         <rect x="70" y="610" width="250" height="16" rx="4" fill="#93c5fd" />
         <rect x="780" y="455" width="220" height="18" rx="4" fill="#60a5fa" />
-        <rect x="830" y="490" width="170" height="18" rx="4" fill="#facc15" />
+        <rect x="830" y="490" width="170" height="18" rx="4" fill="#dc2626" />
       </g>
 
       <g id="s1-taufik"></g>
@@ -159,52 +170,108 @@
       <line x1="0" y1="1510" x2="1080" y2="1510" stroke="#1e3a8a" stroke-width="3" />
     </g>
 
-    <!-- ==================== BABAK 2 & 3: MATI LAMPU -> LAMPU NYALA ==================== -->
+    <!-- ==================== BABAK 2 & 3: OPSI 4 — KACA BURAM STUDIO (ON AIR) ==================== -->
     <g id="scene-23" display="none">
-      <rect id="s23-bg" x="0" y="0" width="1080" height="1920" fill="#050608" />
+      <!-- Control Room Wall -->
+      <rect x="0" y="0" width="1080" height="1920" fill="#0b0e14" />
+      <rect x="0" y="0" width="1080" height="1380" fill="url(#acousticWall)" opacity="0.45" />
 
-      <!-- Fluorescent fixture & floor (visible only Babak 3) -->
-      <g id="s23-fixture" display="none">
-        <polygon points="310,70 770,70 1080,1323 0,1323" fill="url(#neonBeam)" />
-        <rect x="0" y="1323" width="1080" height="597" fill="#94a3b8" />
-        <line x1="0" y1="1323" x2="1080" y2="1323" stroke="#64748b" stroke-width="4" />
-        <!-- Grounded mic stand base -->
-        <ellipse cx="540" cy="1642" rx="88" ry="18" fill="#1e293b" />
-        <rect x="290" y="34" width="500" height="24" rx="4" fill="#334155" />
-        <rect id="s23-tube" x="315" y="52" width="450" height="16" rx="8" fill="#ffffff" />
+      <!-- ON AIR Lightbox above Studio Window -->
+      <ellipse id="s23-onair-glow" cx="540" cy="124" rx="280" ry="95" fill="url(#onAirGlow)" />
+      <g transform="translate(540, 124)">
+        <rect id="s23-onair-box" x="-215" y="-42" width="430" height="84" rx="12" fill="#dc2626" stroke="#fca5a5" stroke-width="4" />
+        <circle id="s23-onair-dot" cx="-160" cy="0" r="11" fill="#fef2f2" />
+        <text id="s23-onair-text" x="14" y="12" text-anchor="middle" fill="#ffffff" font-size="36" font-weight="900" letter-spacing="5">ON AIR</text>
+      </g>
+      <text id="s23-win-status" x="540" y="218" text-anchor="middle" fill="#cbd5e1" font-size="22" font-weight="800" letter-spacing="3">RUANG REKAMAN — KACA TERTUTUP</text>
+
+      <!-- Studio Window Outer Bezel -->
+      <rect x="70" y="244" width="940" height="1142" rx="18" fill="#1e293b" stroke="#475569" stroke-width="4" />
+
+      <!-- Inside Studio Booth (clipped to glass pane) -->
+      <g clip-path="url(#clipStudioWin)">
+        <!-- Booth back wall (dark in Babak 2, bright crisp cool-white in Babak 3) -->
+        <rect id="s23-booth-bg" x="85" y="259" width="910" height="1112" fill="#0f172a" />
+
+        <!-- Subtle booth acoustic foam panels -->
+        <g id="s23-foam" opacity="0.16" fill="#334155">
+          <rect x="115" y="340" width="120" height="680" rx="8" />
+          <rect x="845" y="340" width="120" height="680" rx="8" />
+        </g>
+
+        <!-- Studio ceiling spotlight (visible Babak 3) -->
+        <g id="s23-booth-spot" opacity="0">
+          <polygon points="340,260 740,260 995,1371 85,1371" fill="url(#boothLight)" />
+          <rect x="360" y="259" width="360" height="18" rx="4" fill="#334155" />
+          <rect id="s23-tube" x="382" y="271" width="316" height="12" rx="6" fill="#ffffff" />
+        </g>
+
+        <!-- Ground floor strip inside booth -->
+        <rect id="s23-booth-floor" x="85" y="1285" width="910" height="86" fill="#64748b" opacity="0" />
+
+        <!-- Faint dark silhouette behind frost (Babak 2 only) -->
+        <g id="s23-silhouette" transform="translate(540, 955) scale(1.08)" opacity="0.62">
+          <path d="M -130,350 L -115,120 Q -110,60 -55,48 L 55,48 Q 110,60 115,120 L 130,350 Z" fill="#020617" />
+          <rect x="-74" y="-146" width="148" height="170" rx="66" fill="#020617" />
+        </g>
+
+        <!-- Taufik revealed cleanly inside booth (Babak 3) -->
+        <g id="s23-taufik" display="none"></g>
+
+        <!-- Studio Mic (positioned chest-level so Taufik's face stays unobstructed) -->
+        <g id="s23-mic"></g>
+
+        <!-- Frosted Glass Tint (drops off rapidly when blinds open) -->
+        <rect id="s23-frost" x="85" y="259" width="910" height="1112" fill="#0d1522" opacity="0.78" />
+
+        <!-- Venetian Blinds (pull cords + 22 slats + bottom rail) -->
+        <g id="s23-blinds">
+          <line id="s23-cord-l" x1="230" y1="259" x2="230" y2="1371" stroke="#475569" stroke-width="3" />
+          <line id="s23-cord-r" x1="850" y1="259" x2="850" y2="1371" stroke="#475569" stroke-width="3" />
+          <g id="s23-slats-group"></g>
+          <rect id="s23-blinds-bar" x="85" y="1353" width="910" height="18" fill="#0f172a" stroke="#64748b" stroke-width="2" />
+        </g>
+
+        <!-- Subtle permanent glass reflection streaks -->
+        <g opacity="0.09" fill="#ffffff">
+          <polygon points="160,259 265,259 85,780 85,590" />
+          <polygon points="780,259 915,259 380,1371 255,1371" />
+        </g>
       </g>
 
-      <!-- Taufik revealed behind mic (Babak 3 — shifted up so face is clear) -->
-      <g id="s23-taufik" display="none"></g>
-
-      <!-- Subtle dark halo on mic in blackout -->
-      <circle id="s23-darkglow" cx="540" cy="1128" r="195" fill="url(#micGlow)" />
-
-      <!-- Scene top label -->
-      <g transform="translate(540, 145)">
-        <rect x="-250" y="-34" width="500" height="50" rx="25" fill="#111827" stroke="#334155" stroke-width="2" />
-        <text id="s23-badge" x="0" y="0" text-anchor="middle" fill="#facc15" font-size="24" font-weight="800" letter-spacing="3">EKSPERIMEN: LAMPU MATI</text>
+      <!-- Studio Console Deck beneath window -->
+      <rect x="0" y="1386" width="1080" height="534" fill="#0c1018" />
+      <line x1="0" y1="1386" x2="1080" y2="1386" stroke="#334155" stroke-width="4" />
+      <!-- Minimal mixer faders & LEDs -->
+      <g opacity="0.45">
+        <line x1="120" y1="1432" x2="960" y2="1432" stroke="#1e293b" stroke-width="3" />
+        <rect x="130" y="1456" width="14" height="84" rx="4" fill="#1e293b" />
+        <rect x="125" y="1484" width="24" height="12" rx="3" fill="#facc15" />
+        <rect x="180" y="1456" width="14" height="84" rx="4" fill="#1e293b" />
+        <rect x="175" y="1498" width="24" height="12" rx="3" fill="#64748b" />
+        <rect x="230" y="1456" width="14" height="84" rx="4" fill="#1e293b" />
+        <rect x="225" y="1472" width="24" height="12" rx="3" fill="#dc2626" />
+        <circle cx="885" cy="1476" r="7" fill="#22c55e" />
+        <circle cx="915" cy="1476" r="7" fill="#facc15" />
+        <circle cx="945" cy="1476" r="7" fill="#dc2626" />
       </g>
 
-      <!-- IDENTICAL WAVEFORM CONTAINER -->
+      <!-- IDENTICAL WAVEFORM MONITOR (locked exact coords Babak 2 & 3!) -->
       <g id="s23-wavebox">
-        <rect x="80" y="480" width="920" height="160" rx="16" fill="#0d1117" stroke="#334155" stroke-width="3" />
-        <line x1="100" y1="560" x2="980" y2="560" stroke="#1e293b" stroke-width="2" stroke-dasharray="6 6" />
+        <rect x="110" y="435" width="860" height="160" rx="14" fill="#0d1117" stroke="#334155" stroke-width="3" />
+        <line x1="126" y1="515" x2="954" y2="515" stroke="#1e293b" stroke-width="2" stroke-dasharray="6 6" />
         <g clip-path="url(#clipWaveBar)">
           <path id="s23-wave-glow" d="" fill="none" stroke="#facc15" stroke-width="11" stroke-opacity="0.22" stroke-linecap="round" stroke-linejoin="round" />
           <path id="s23-wave-path" d="" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
         </g>
-        <text id="s23-wave-note" x="540" y="680" text-anchor="middle" fill="#0f172a" font-size="24" font-weight="900" letter-spacing="2" display="none">GELOMBANG SUARA: IDENTIK // 0.00 mm BERGESER</text>
+        <g id="s23-wave-note" display="none">
+          <rect x="210" y="610" width="660" height="44" rx="22" fill="#0f172a" stroke="#facc15" stroke-width="2" />
+          <text x="540" y="640" text-anchor="middle" fill="#facc15" font-size="22" font-weight="900" letter-spacing="2">GELOMBANG SUARA: IDENTIK // 0.00 mm BERGESER</text>
+        </g>
       </g>
-
-      <!-- Microphone (lowered so it never blocks Taufik's face in Babak 3) -->
-      <g id="s23-mic"></g>
 
       <!-- 4 Viewer Comment Bubbles -->
       <g id="bubbles-layer"></g>
-
-      <!-- Dark bottom strip ONLY shown during Babak 2 blackout -->
-      <rect id="s23-bottom-strip" x="0" y="1510" width="1080" height="410" fill="#05070b" opacity="0.72" />
     </g>
 
     <!-- ==================== BABAK 4: ADIT MASUK ==================== -->
@@ -213,7 +280,6 @@
       <rect x="0" y="1480" width="1080" height="440" fill="#080a0f" />
       <line x1="0" y1="1480" x2="1080" y2="1480" stroke="#334155" stroke-width="3" />
 
-      <!-- Faint band silhouettes -->
       <g opacity="0.16" fill="#94a3b8">
         <rect x="90" y="1140" width="190" height="230" rx="10" />
         <rect x="108" y="1162" width="154" height="145" rx="6" fill="#0f131b" />
@@ -226,7 +292,6 @@
         <ellipse cx="892" cy="1320" rx="55" ry="70" />
       </g>
 
-      <!-- Visual Metaphor: Fixed labels separated from scaled icons -->
       <g id="s4-metaphor">
         <rect x="80" y="150" width="920" height="430" rx="22" fill="#151b26" stroke="#334155" stroke-width="3" />
 
@@ -255,7 +320,7 @@
       <g id="s4-adit"></g>
 
       <g transform="translate(295, 1455)">
-        <rect x="-110" y="-26" width="220" height="36" rx="6" fill="#1e3a8a" />
+        <rect x="-110" y="-26" width="220" height="36" rx="6" fill="#1e3a8a" stroke="#dc2626" stroke-width="2" />
         <text x="0" y="0" text-anchor="middle" fill="#facc15" font-size="21" font-weight="800" letter-spacing="2">AWAM</text>
       </g>
       <g id="s4-adit-tag" transform="translate(765, 1455)">
@@ -266,7 +331,6 @@
 
     <!-- ==================== BABAK 5: SPLIT SCREEN ATAS-BAWAH ==================== -->
     <g id="scene-5" display="none">
-      <!-- Top Panel: Estetik Kosong -->
       <g clip-path="url(#clipTop)">
         <rect x="0" y="0" width="1080" height="952" fill="url(#glamSpot)" />
         <g id="s5-stars" fill="#fde047">
@@ -288,7 +352,6 @@
         </g>
       </g>
 
-      <!-- Bottom Panel: Taufik Berisi (scale balanced + wave cleanly below label) -->
       <g clip-path="url(#clipBottom)">
         <rect x="0" y="968" width="1080" height="952" fill="#0f172a" />
         <g transform="translate(56, 1020)">
@@ -305,7 +368,6 @@
         </g>
       </g>
 
-      <!-- Divider Bar -->
       <rect x="0" y="950" width="1080" height="20" fill="#facc15" />
       <g transform="translate(540, 960)">
         <rect x="-190" y="-26" width="380" height="52" rx="26" fill="#06080c" stroke="#facc15" stroke-width="4" />
@@ -313,13 +375,13 @@
       </g>
     </g>
 
-    <!-- ==================== BABAK 6: PENUTUP & STEMPEL PSIKOLOGI ==================== -->
+    <!-- ==================== BABAK 6: PENUTUP & BINGKAI PSIKOLOGI ==================== -->
     <g id="scene-6" display="none">
       <rect x="0" y="0" width="1080" height="1920" fill="#06080c" />
 
       <g id="s6-shards"></g>
 
-      <!-- Glow & Mic (fade out cleanly before stamp slams in) -->
+      <!-- Intro part of Babak 6 (2910-3290): Mic + Waveform -->
       <circle id="s6-mic-glow" cx="540" cy="880" r="230" fill="url(#micGlow)" />
       <g id="s6-wave-group">
         <rect x="120" y="655" width="840" height="130" rx="14" fill="#0d1117" stroke="#334155" stroke-width="2" />
@@ -327,23 +389,55 @@
       </g>
       <g id="s6-mic"></g>
 
-      <!-- High-Contrast Punchline -->
-      <g id="s6-punch" transform="translate(540, 415)">
-        <text id="s6-line1" x="0" y="0" text-anchor="middle" fill="#cbd5e1" font-size="38" font-weight="700" opacity="0">Jangan lihat siapa yang menyampaikan.</text>
-        <text id="s6-line2" x="0" y="78" text-anchor="middle" fill="#facc15" font-size="44" font-weight="900" opacity="0">Tapi lihat apa yang disampaikan.</text>
-      </g>
+      <!-- Unified Framed Ending Poster (3291-4259): Psychology -> Final Quote -> Credit -->
+      <g id="s6-frame" transform="translate(540, 960)" display="none">
+        <!-- Gallery Hanging Wire & Mount Nail -->
+        <line x1="-240" y1="-626" x2="0" y2="-712" stroke="#64748b" stroke-width="4" />
+        <line x1="240" y1="-626" x2="0" y2="-712" stroke="#64748b" stroke-width="4" />
+        <circle cx="0" cy="-712" r="10" fill="#facc15" stroke="#0f172a" stroke-width="3" />
 
-      <!-- Psychology Stamp Card (narrated with line highlight!) -->
-      <g id="s6-stamp" transform="translate(540, 1150)" opacity="0">
-        <rect x="-455" y="-195" width="910" height="390" rx="22" fill="#101520" stroke="#facc15" stroke-width="5" />
-        <rect x="-433" y="-173" width="866" height="346" rx="14" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="10 8" />
-        <text x="0" y="-124" text-anchor="middle" fill="#94a3b8" font-size="22" font-weight="800" letter-spacing="5">KONSEP PSIKOLOGI</text>
-        <text id="s6-card-title" x="0" y="-56" text-anchor="middle" fill="#facc15" font-size="36" font-weight="900" letter-spacing="2">REPRESENTATIVENESS HEURISTIC</text>
-        <text id="s6-card-id" x="0" y="-4" text-anchor="middle" fill="#e2e8f0" font-size="28" font-weight="800">Heuristik Keterwakilan</text>
-        <text id="s6-card-cite" x="0" y="34" text-anchor="middle" fill="#cbd5e1" font-size="23" font-weight="700">Kahneman &amp; Tversky, 1972</text>
-        <line x1="-280" y1="68" x2="280" y2="68" stroke="#334155" stroke-width="2" />
-        <text id="s6-card-def1" x="0" y="114" text-anchor="middle" fill="#cbd5e1" font-size="27" font-weight="600">Menilai kualitas dari seberapa cocok tampilannya</text>
-        <text id="s6-card-def2" x="0" y="152" text-anchor="middle" fill="#cbd5e1" font-size="27" font-weight="600">dengan stereotip di kepala, bukan dari isi sebenarnya.</text>
+        <!-- Frame Drop Shadow & Outer Gold Frame -->
+        <rect x="-452" y="-620" width="920" height="1260" rx="18" fill="#000000" opacity="0.55" />
+        <rect x="-460" y="-630" width="920" height="1260" rx="18" fill="#0c1018" stroke="#facc15" stroke-width="10" />
+        <rect x="-432" y="-602" width="864" height="1204" rx="10" fill="#101520" stroke="#334155" stroke-width="3" />
+        <rect x="-414" y="-584" width="828" height="1168" rx="6" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="10 8" />
+
+        <!-- 4 Corner Ornamental Gold Brackets -->
+        <path d="M -414,-538 L -414,-584 L -368,-584" fill="none" stroke="#facc15" stroke-width="6" stroke-linecap="square" />
+        <path d="M 414,-538 L 414,-584 L 368,-584" fill="none" stroke="#facc15" stroke-width="6" stroke-linecap="square" />
+        <path d="M -414,538 L -414,584 L -368,584" fill="none" stroke="#facc15" stroke-width="6" stroke-linecap="square" />
+        <path d="M 414,538 L 414,584 L 368,584" fill="none" stroke="#facc15" stroke-width="6" stroke-linecap="square" />
+
+        <!-- Section 1: Psychology Concept (spoken FIRST) -->
+        <g id="s6-psy-block">
+          <text x="0" y="-506" text-anchor="middle" fill="#94a3b8" font-size="22" font-weight="800" letter-spacing="5">KONSEP PSIKOLOGI</text>
+          <text id="s6-card-title" x="0" y="-426" text-anchor="middle" fill="#facc15" font-size="35" font-weight="900" letter-spacing="2">REPRESENTATIVENESS HEURISTIC</text>
+          <text id="s6-card-id" x="0" y="-366" text-anchor="middle" fill="#e2e8f0" font-size="28" font-weight="800">Heuristik Keterwakilan</text>
+          <text id="s6-card-cite" x="0" y="-320" text-anchor="middle" fill="#cbd5e1" font-size="24" font-weight="700">Kahneman &amp; Tversky, 1972</text>
+          <line x1="-290" y1="-274" x2="290" y2="-274" stroke="#334155" stroke-width="2" />
+          <text id="s6-card-def1" x="0" y="-218" text-anchor="middle" fill="#cbd5e1" font-size="25" font-weight="600">Menilai kualitas dari seberapa cocok tampilannya</text>
+          <text id="s6-card-def2" x="0" y="-176" text-anchor="middle" fill="#cbd5e1" font-size="25" font-weight="600">dengan stereotip di kepala, bukan dari isi sebenarnya.</text>
+        </g>
+
+        <!-- Embedded Compact Live Waveform -->
+        <rect x="-365" y="-112" width="730" height="104" rx="12" fill="#090d14" stroke="#334155" stroke-width="2" />
+        <line x1="-342" y1="-60" x2="342" y2="-60" stroke="#1e293b" stroke-width="2" stroke-dasharray="6 6" />
+        <path id="s6-frame-wave" d="" fill="none" stroke="#facc15" stroke-width="4" stroke-linecap="round" />
+
+        <!-- Divider before Final Punchline -->
+        <line x1="-290" y1="48" x2="290" y2="48" stroke="#334155" stroke-width="2" />
+
+        <!-- Section 2: Final Punchline (spoken LAST) -->
+        <g id="s6-final-quote">
+          <text id="s6-line1" x="0" y="148" text-anchor="middle" fill="#e2e8f0" font-size="34" font-weight="700" opacity="0">Jangan lihat siapa yang menyampaikan.</text>
+          <text id="s6-line2" x="0" y="224" text-anchor="middle" fill="#facc15" font-size="40" font-weight="900" opacity="0">Tapi lihat apa yang disampaikan.</text>
+          <rect id="s6-quote-bar" x="-120" y="266" width="240" height="5" rx="2.5" fill="#dc2626" opacity="0" />
+        </g>
+
+        <!-- Divider & Engraved Creator Credit inside Frame -->
+        <line x1="-340" y1="390" x2="340" y2="390" stroke="#334155" stroke-width="2" />
+        <text x="0" y="456" text-anchor="middle" fill="#94a3b8" font-size="19" font-weight="800" letter-spacing="5">KARYA &amp; VISUAL</text>
+        <text x="0" y="518" text-anchor="middle" fill="#facc15" font-size="42" font-weight="900" letter-spacing="4">bajabesi</text>
       </g>
     </g>
 
@@ -359,7 +453,8 @@
         <text id="sub-text" x="540" y="1670" text-anchor="middle" fill="#f8fafc" font-size="34" font-weight="700"></text>
       </g>
 
-      <text x="1032" y="1878" text-anchor="end" fill="#64748b" font-size="28" font-weight="700" letter-spacing="2" opacity="0.78">bajabesi</text>
+      <!-- Hidden automatically once framed poster takes over at f=3291 -->
+      <text id="hud-credit" x="1032" y="1878" text-anchor="end" fill="#64748b" font-size="28" font-weight="700" letter-spacing="2" opacity="0.78">bajabesi</text>
     </g>
   </svg>
 </div>
@@ -370,18 +465,18 @@
     <button id="btn-restart">↺ Ulang</button>
     <button id="btn-sfx">🔊 SFX: ON</button>
     <button id="btn-export" class="danger">● Rekam WebM 30fps</button>
-    <span id="status">00:00.0 / 02:20.0 | F 0</span>
+    <span id="status">00:00.0 / 02:22.0 | F 0</span>
   </div>
   <div class="row">
-    <input id="scrubber" type="range" min="0" max="4199" value="0" />
+    <input id="scrubber" type="range" min="0" max="4259" value="0" />
   </div>
   <div class="row">
     <button class="act-btn" data-f="0">B1 Intro</button>
-    <button class="act-btn" data-f="780">B2 Gelap</button>
-    <button class="act-btn" data-f="1500">B3 Nyala</button>
+    <button class="act-btn" data-f="780">B2 Tirai</button>
+    <button class="act-btn" data-f="1500">B3 Buka</button>
     <button class="act-btn" data-f="1770">B4 Adit</button>
     <button class="act-btn" data-f="2640">B5 Split</button>
-    <button class="act-btn" data-f="2910">B6 Stempel</button>
+    <button class="act-btn" data-f="2910">B6 Bingkai</button>
   </div>
 </div>
 
@@ -389,7 +484,7 @@
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
   const FPS = 30;
-  const TOTAL_FRAMES = 4200; // 140 detik (02:20.0) @ 30fps
+  const TOTAL_FRAMES = 4260; // 142 detik (02:22.0) @ 30fps
   window.FPS = FPS;
   window.TOTAL_FRAMES = TOTAL_FRAMES;
 
@@ -405,8 +500,8 @@
     { act: 1, s: 498,  e: 630,  speaker: 'taufik', lines: ['Tapi di luar jam kerja, gua vokalis band.', 'Band yang didiriin sahabat gua, Adit.'] },
     { act: 1, s: 645,  e: 768,  speaker: 'taufik', lines: ['Dan tenang aja—dari tampang sampai suara,', 'gua nggak jual mimpi', 'buat kelihatan istimewa.'] },
     // BABAK 2 (780 - 1500)
-    { act: 2, s: 795,  e: 870,  speaker: 'taufik', lines: ['Sekarang, gua matiin lampunya.'] },
-    { act: 2, s: 882,  e: 1008, speaker: 'taufik', lines: ['Nggak perlu lihat siapa yang pegang mic.', 'Dengerin aja isinya.'] },
+    { act: 2, s: 795,  e: 882,  speaker: 'taufik', lines: ['Sekarang, gua turunin', 'tirai kaca studionya.'] },
+    { act: 2, s: 892,  e: 1018, speaker: 'taufik', lines: ['Nggak perlu lihat siapa yang pegang mic.', 'Dengerin aja isinya.'] },
     { act: 2, s: 1044, e: 1128, speaker: 'taufik', lines: ['Banyak orang teriak nyari kejujuran,'] },
     { act: 2, s: 1140, e: 1275, speaker: 'taufik', lines: ['tapi cuma mau dengerin kalau keluarnya', 'dari mulut yang kelihatan mahal.'] },
     { act: 2, s: 1290, e: 1470, speaker: 'taufik', lines: ['Giliran yang ngomong kelihatan biasa aja...', 'kebenaran mendadak turun kasta', 'jadi omongan receh.'] },
@@ -415,30 +510,31 @@
     { act: 4, s: 1785, e: 1839, speaker: 'adit',   lines: ['Denger nggak, Wam?'] },
     { act: 4, s: 1854, e: 1968, speaker: 'adit',   lines: ['Garis suara lu dari tadi', 'nggak bergeser satu milimeter pun.'] },
     { act: 4, s: 1983, e: 2076, speaker: 'adit',   lines: ['Nada nggak turun.', 'Kalimat nggak ganti.'] },
-    { act: 4, s: 2091, e: 2238, speaker: 'adit',   lines: ['Yang berubah cuma lampunya nyala—', 'dan mereka keburu lihat', 'seragam biru-kuning lu.'] },
+    { act: 4, s: 2091, e: 2238, speaker: 'adit',   lines: ['Yang berubah cuma kacanya kebuka—', 'dan mereka keburu lihat', 'seragam biru-kuning lu.'] },
     { act: 4, s: 2256, e: 2388, speaker: 'adit',   lines: ['Gua bikin band ini bukan buat nyari', 'pajangan panggung yang kebetulan', 'bisa nyanyi.'] },
     { act: 4, s: 2406, e: 2514, speaker: 'adit',   lines: ['Masalahnya simpel.', 'Penonton hari ini udah jarang pakai telinga.'] },
     { act: 4, s: 2526, e: 2625, speaker: 'adit',   lines: ['Mereka pakai mata...', 'buat mutusin siapa yang berhak didenger.'] },
     // BABAK 5 (2640 - 2910)
     { act: 5, s: 2664, e: 2760, speaker: 'taufik', lines: ['Yang kosong dipuja karena bungkusnya.'] },
     { act: 5, s: 2775, e: 2880, speaker: 'taufik', lines: ['Yang berisi dicuekin karena labelnya.'] },
-    // BABAK 6 (2910 - 4200)
+    // BABAK 6 (2910 - 4260)
     { act: 6, s: 2925, e: 3045, speaker: 'taufik', lines: ['Jadi nggak usah bingung,', 'kenapa yang bersuara nggak selalu', 'yang paling merdu.'] },
     { act: 6, s: 3060, e: 3150, speaker: 'taufik', lines: ['Kadang bukan kualitas vokalisnya', 'yang kurang—'] },
     { act: 6, s: 3162, e: 3264, speaker: 'taufik', lines: ['tapi selera orang yang cuma sanggup', 'menilai bungkusnya.'] },
-    // Teks ganda disembunyikan (sudah tampil besar di atas / di kartu psikologi)
-    { act: 6, s: 3300, e: 3366, speaker: 'taufik', hideSub: true, lines: ['Jangan lihat siapa yang menyampaikan.'] },
-    { act: 6, s: 3375, e: 3450, speaker: 'taufik', hideSub: true, lines: ['Tapi lihat apa yang disampaikan.'] },
-    { act: 6, s: 3474, e: 3690, speaker: 'taufik', hideSub: true, lines: ['Dalam psikologi, ini disebut', 'Representativeness Heuristic, atau Heuristik Keterwakilan.'] },
-    { act: 6, s: 3705, e: 3855, speaker: 'taufik', hideSub: true, lines: ['Dari Kahneman dan Tversky, tahun 1972.'] },
-    { act: 6, s: 3870, e: 4110, speaker: 'taufik', hideSub: true, lines: ['Menilai kualitas dari seberapa cocok tampilannya', 'dengan stereotip di kepala, bukan dari isi sebenarnya.'] },
+    // Semua isi bingkai dibacakan dengan subtitle disembunyikan agar tidak dobel
+    { act: 6, s: 3305, e: 3525, speaker: 'taufik', hideSub: true, lines: ['Dalam psikologi, ini disebut', 'Representativeness Heuristic, atau Heuristik Keterwakilan.'] },
+    { act: 6, s: 3540, e: 3690, speaker: 'taufik', hideSub: true, lines: ['Dari Kahneman dan Tversky, tahun 1972.'] },
+    { act: 6, s: 3705, e: 3945, speaker: 'taufik', hideSub: true, lines: ['Menilai kualitas dari seberapa cocok tampilannya', 'dengan stereotip di kepala, bukan dari isi sebenarnya.'] },
+    { act: 6, s: 3975, e: 4047, speaker: 'taufik', hideSub: true, lines: ['Jangan lihat siapa yang menyampaikan.'] },
+    { act: 6, s: 4059, e: 4140, speaker: 'taufik', hideSub: true, lines: ['Tapi lihat apa yang disampaikan.'] },
   ];
 
+  // Placed outside both waveform monitor and Taufik's face/uniform
   const BUBBLES = [
-    { x: 64,  y: 230, w: 355, popAt: 1110, flipAt: 1560, darkTxt: '"Anjir, dalem."',            litTxt: '"Lah... ini orangnya?"' },
-    { x: 660, y: 310, w: 355, popAt: 1205, flipAt: 1605, darkTxt: '"Karakternya kuat."',       litTxt: '"Kirain siapa."' },
-    { x: 60,  y: 740, w: 355, popAt: 1300, flipAt: 1650, darkTxt: '"Vokalis punya isi."',      litTxt: '"Suaranya standar amat."' },
-    { x: 665, y: 825, w: 355, popAt: 1395, flipAt: 1695, darkTxt: '"Siapa nih? Keren."',       litTxt: '"Nggak ada aura band."' },
+    { x: 56,  y: 290, w: 360, fs: 24, popAt: 1110, flipAt: 1560, darkTxt: '"Anjir, dalem."',       litTxt: '"Lah... ini orangnya?"' },
+    { x: 664, y: 310, w: 360, fs: 24, popAt: 1205, flipAt: 1605, darkTxt: '"Karakternya kuat."',  litTxt: '"Kirain siapa."' },
+    { x: 42,  y: 785, w: 345, fs: 23, popAt: 1300, flipAt: 1650, darkTxt: '"Vokalis punya isi."', litTxt: '"Suaranya standar amat."' },
+    { x: 693, y: 830, w: 345, fs: 23, popAt: 1395, flipAt: 1695, darkTxt: '"Siapa nih? Keren."',  litTxt: '"Nggak ada aura band."' },
   ];
 
   const SFX_EVENTS = [
@@ -453,7 +549,8 @@
     { f: 1650, type: 'flip' },
     { f: 1695, type: 'flip' },
     { f: 2640, type: 'thud' },
-    { f: 3450, type: 'thud' },
+    { f: 3291, type: 'thud' },
+    { f: 3975, type: 'thud' },
   ];
 
   function el(tag, attrs = {}, parent = null) {
@@ -467,18 +564,45 @@
   function easeOutCubic(t) { return 1 - Math.pow(1 - clamp(t, 0, 1), 3); }
   function seeded(i) { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); }
 
+  // Taufik Uniform: Blue-Yellow WITH crisp Red Trim ("list merah") clipped inside torso
   function buildTaufik(parentId, prefix, tx, ty, scale = 1) {
     const root = el('g', { id: `${prefix}-root`, transform: `translate(${tx},${ty}) scale(${scale})` }, document.getElementById(parentId));
-    el('path', { d: 'M -130,350 L -115,120 Q -110,60 -55,48 L 55,48 Q 110,60 115,120 L 130,350 Z', fill: '#1d4ed8', stroke: '#0f172a', 'stroke-width': 5 }, root);
-    el('rect', { x: -116, y: 152, width: 232, height: 58, fill: '#facc15' }, root);
-    el('path', { d: 'M -112,115 Q -105,60 -55,48 L -32,48 L -32,120 L -115,120 Z', fill: '#facc15' }, root);
-    el('path', { d: 'M 112,115 Q 105,60 55,48 L 32,48 L 32,120 L 115,120 Z', fill: '#facc15' }, root);
+    const torsoD = 'M -130,350 L -115,120 Q -110,60 -55,48 L 55,48 Q 110,60 115,120 L 130,350 Z';
+
+    const clip = el('clipPath', { id: `${prefix}-torso-clip` }, root);
+    el('path', { d: torsoD }, clip);
+
+    // Blue base
+    el('path', { d: torsoD, fill: '#1d4ed8' }, root);
+
+    // Stripes clipped cleanly inside torso contour
+    const clipped = el('g', { 'clip-path': `url(#${prefix}-torso-clip)` }, root);
+    // Yellow shoulder panels + red bottom trim
+    el('path', { d: 'M -140,42 L -32,42 L -32,120 L -140,120 Z', fill: '#facc15' }, clipped);
+    el('path', { d: 'M 32,42 L 140,42 L 140,120 L 32,120 Z', fill: '#facc15' }, clipped);
+    el('rect', { x: -140, y: 112, width: 108, height: 9, fill: '#dc2626' }, clipped);
+    el('rect', { x: 32, y: 112, width: 108, height: 9, fill: '#dc2626' }, clipped);
+    // Red list above yellow chest band
+    el('rect', { x: -140, y: 141, width: 280, height: 11, fill: '#dc2626' }, clipped);
+    // Yellow chest band
+    el('rect', { x: -140, y: 152, width: 280, height: 58, fill: '#facc15' }, clipped);
+    // Red list below yellow chest band
+    el('rect', { x: -140, y: 210, width: 280, height: 11, fill: '#dc2626' }, clipped);
+
+    // Outer stroke drawn on top for crisp silhouette
+    el('path', { d: torsoD, fill: 'none', stroke: '#0f172a', 'stroke-width': 5 }, root);
+
+    // Collar V with subtle red piping + zipper
     el('path', { d: 'M -40,48 L 0,92 L 40,48', fill: '#0b1d45', stroke: '#0f172a', 'stroke-width': 4 }, root);
+    el('path', { d: 'M -36,48 L 0,88 L 36,48', fill: 'none', stroke: '#dc2626', 'stroke-width': 3.5 }, root);
     el('line', { x1: 0, y1: 92, x2: 0, y2: 346, stroke: '#0b1d45', 'stroke-width': 4 }, root);
+
+    // Name Tag "AWAM"
     el('rect', { x: 26, y: 164, width: 70, height: 32, rx: 4, fill: '#0f172a' }, root);
     const tagTxt = el('text', { x: 61, y: 187, 'text-anchor': 'middle', fill: '#facc15', 'font-size': 16, 'font-weight': 900 }, root);
     tagTxt.textContent = 'AWAM';
 
+    // Neck, ears, head
     el('rect', { x: -24, y: 12, width: 48, height: 48, fill: '#c89b7b', stroke: '#0f172a', 'stroke-width': 4 }, root);
     el('circle', { cx: -76, cy: -58, r: 16, fill: '#c89b7b', stroke: '#0f172a', 'stroke-width': 4 }, root);
     el('circle', { cx: 76, cy: -58, r: 16, fill: '#c89b7b', stroke: '#0f172a', 'stroke-width': 4 }, root);
@@ -545,27 +669,42 @@
     return g;
   }
 
-  // Instantiate characters & mics with fixed positions
+  // Instantiate characters & mics
   const s1Taufik  = buildTaufik('s1-taufik', 't1', 540, 1080, 1.24);
-  const s23Taufik = buildTaufik('s23-taufik', 't23', 540, 945, 1.08);
+  const s23Taufik = buildTaufik('s23-taufik', 't23', 540, 955, 1.08);
   const s4Taufik  = buildTaufik('s4-taufik', 't4', 295, 1060, 1.06);
   const s4Adit    = buildAdit('s4-adit', 765, 1060, 1.06);
   buildGlam('s5-glam', 460, 480, 0.92);
   const s5Taufik  = buildTaufik('s5-taufik', 't5', 460, 1245, 0.88);
-  buildMic('s23-mic', 540, 1175, 0.90);
+  buildMic('s23-mic', 540, 1175, 0.88);
   buildMic('s6-mic', 540, 960, 1.02);
+
+  // Build 22 Venetian Blind Slats inside #s23-slats-group
+  const NUM_SLATS = 22;
+  const slatEls = Array.from({ length: NUM_SLATS }, (_, i) => {
+    const r = el('rect', {
+      x: 85,
+      y: 259 + i * 50.5,
+      width: 910,
+      height: 46,
+      fill: i % 2 === 0 ? '#1e293b' : '#263348',
+      stroke: '#0b0e14',
+      'stroke-width': 2
+    }, document.getElementById('s23-slats-group'));
+    return r;
+  });
 
   // Build Bubbles DOM
   const bubbleEls = BUBBLES.map((b, i) => {
     const g = el('g', { id: `bub-${i}`, display: 'none' }, document.getElementById('bubbles-layer'));
     const rect = el('rect', { x: -b.w / 2, y: -44, width: b.w, height: 88, rx: 18, fill: '#fef3c7', stroke: '#facc15', 'stroke-width': 4 }, g);
-    const txt = el('text', { x: 0, y: 10, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 25, 'font-weight': 900 }, g);
+    const txt = el('text', { x: 0, y: 9, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': b.fs, 'font-weight': 900 }, g);
     txt.textContent = b.darkTxt;
     return { ...b, g, rect, txt };
   });
 
-  // Crumbling shards Babak 6
-  const shardColors = ['#1d4ed8', '#facc15', '#64748b', '#475569', '#1e3a8a'];
+  // Crumbling shards Babak 6 (now includes red list shards!)
+  const shardColors = ['#1d4ed8', '#facc15', '#dc2626', '#64748b', '#475569', '#1e3a8a'];
   const shards = Array.from({ length: 24 }, (_, i) => {
     const col = shardColors[i % shardColors.length];
     const sz = 22 + seeded(i + 1) * 34;
@@ -608,12 +747,12 @@
 
   function speakingEnvelope(frame) {
     if (frame < 3270) return 1.0;
-    let env = 0.2;
+    let env = 0.18;
     for (const c of CUES) {
       if (c.speaker !== 'taufik' || c.act !== 6) continue;
       if (frame >= c.s && frame <= c.e) return 1.0;
       const dist = frame < c.s ? (c.s - frame) : (frame - c.e);
-      if (dist < 10) env = Math.max(env, 0.2 + 0.8 * (1 - dist / 10));
+      if (dist < 10) env = Math.max(env, 0.18 + 0.82 * (1 - dist / 10));
     }
     return env;
   }
@@ -643,6 +782,8 @@
     const aditSpeaking   = !!(activeCue && activeCue.speaker === 'adit');
 
     document.getElementById('hud-progress').setAttribute('width', ((f / (TOTAL_FRAMES - 1)) * 1080).toFixed(1));
+    // Hide corner watermark once the framed ending carries bajabesi inside it
+    document.getElementById('hud-credit').setAttribute('display', f >= 3291 ? 'none' : 'inline');
 
     const is1 = f < 780;
     const is2 = f >= 780 && f < 1500;
@@ -669,16 +810,46 @@
       document.getElementById('s1-title').setAttribute('opacity', easeOutCubic(f / 18).toFixed(2));
     }
 
-    // ---- BABAK 2 & 3 ----
+    // ---- BABAK 2 & 3 (OPSI 4: KACA BURAM & TIRAI HORIZONTAL) ----
     if (is2 || is3) {
-      document.getElementById('s23-bg').setAttribute('fill', is3 ? '#cbd5e1' : '#050608');
-      document.getElementById('s23-fixture').setAttribute('display', is3 ? 'inline' : 'none');
+      const openP = is3 ? easeOutCubic((f - 1500) / 14) : 0;
+
+      // ON AIR sign toggles cleanly
+      document.getElementById('s23-onair-glow').setAttribute('opacity', is2 ? (0.85 + 0.15 * Math.sin(f * 0.18)).toFixed(2) : '0');
+      document.getElementById('s23-onair-box').setAttribute('fill', is3 ? '#1e293b' : '#dc2626');
+      document.getElementById('s23-onair-box').setAttribute('stroke', is3 ? '#64748b' : '#fca5a5');
+      document.getElementById('s23-onair-dot').setAttribute('fill', is3 ? '#64748b' : '#fef2f2');
+      document.getElementById('s23-onair-text').textContent = is3 ? 'STUDIO TERBUKA' : 'ON AIR';
+      document.getElementById('s23-onair-text').setAttribute('fill', is3 ? '#e2e8f0' : '#ffffff');
+      document.getElementById('s23-onair-text').setAttribute('font-size', is3 ? '28' : '36');
+      document.getElementById('s23-win-status').textContent = is3 ? 'RUANG REKAMAN — KACA TERBUKA' : 'RUANG REKAMAN — KACA TERTUTUP';
+
+      // Booth interior lighting reveal
+      document.getElementById('s23-booth-bg').setAttribute('fill', is3 ? '#cbd5e1' : '#0f172a');
+      document.getElementById('s23-booth-spot').setAttribute('opacity', is3 ? '1' : '0');
+      document.getElementById('s23-booth-floor').setAttribute('opacity', is3 ? '1' : '0');
+      document.getElementById('s23-foam').setAttribute('opacity', is3 ? '0.09' : '0.16');
+      document.getElementById('s23-silhouette').setAttribute('display', is2 ? 'inline' : 'none');
       document.getElementById('s23-taufik').setAttribute('display', is3 ? 'inline' : 'none');
-      document.getElementById('s23-darkglow').setAttribute('display', is2 ? 'inline' : 'none');
-      document.getElementById('s23-bottom-strip').setAttribute('display', is2 ? 'inline' : 'none');
       document.getElementById('s23-wave-note').setAttribute('display', is3 ? 'inline' : 'none');
-      document.getElementById('s23-badge').textContent = is3 ? 'LAMPU NYALA // REALITA' : 'EKSPERIMEN: LAMPU MATI';
-      document.getElementById('s23-badge').setAttribute('fill', is3 ? '#e2e8f0' : '#facc15');
+
+      // Frost clears cleanly right as blinds roll up
+      const frostOp = is2 ? 0.78 : clamp(0.78 * (1 - openP * 1.4), 0, 0.78);
+      document.getElementById('s23-frost').setAttribute('opacity', frostOp.toFixed(2));
+
+      // Animate 22 Venetian blind slats zipping up into compact top stack
+      slatEls.forEach((s, i) => {
+        const yRest = 259 + i * 50.5;
+        const yStack = 260 + i * 4.2;
+        const y = yRest + (yStack - yRest) * openP;
+        const h = 46 + (4 - 46) * openP;
+        s.setAttribute('y', y.toFixed(1));
+        s.setAttribute('height', h.toFixed(1));
+      });
+      const barY = 1353 + (352 - 1353) * openP;
+      document.getElementById('s23-blinds-bar').setAttribute('y', barY.toFixed(1));
+      document.getElementById('s23-cord-l').setAttribute('y2', barY.toFixed(1));
+      document.getElementById('s23-cord-r').setAttribute('y2', barY.toFixed(1));
 
       if (is3) {
         const flick = f < 1506 ? (f % 2 === 0 ? 1 : 0.45) : 1;
@@ -686,10 +857,12 @@
         animateFace(s23Taufik, f, false);
       }
 
-      const d = wavePath(106, 974, 560, 56, f, 'dense');
+      // Exact same waveform formula regardless of blinds closed/open!
+      const d = wavePath(136, 944, 515, 52, f, 'dense');
       document.getElementById('s23-wave-path').setAttribute('d', d);
       document.getElementById('s23-wave-glow').setAttribute('d', d);
 
+      // Viewer bubbles pop in Babak 2, snap-flip grey in Babak 3
       bubbleEls.forEach(b => {
         if (f < b.popAt) {
           b.g.setAttribute('display', 'none');
@@ -765,7 +938,7 @@
       document.getElementById('s5-bub-bot').setAttribute('opacity', easeOutCubic((f - 2700) / 10).toFixed(2));
     }
 
-    // ---- BABAK 6 ----
+    // ---- BABAK 6 (BINGKAI PENUTUP: PSIKOLOGI DULU -> KATA TERAKHIR -> CREDIT) ----
     if (is6) {
       const local = f - 2910;
       shards.forEach(s => {
@@ -778,69 +951,88 @@
         s.poly.setAttribute('opacity', op.toFixed(2));
       });
 
-      // Waveform breathes softly when Taufik finishes speaking
-      const wAmp = 44 * speakingEnvelope(f);
-      document.getElementById('s6-wave').setAttribute('d', wavePath(148, 932, 720, wAmp, f, 'dense'));
+      const wAmp = 34 * speakingEnvelope(f);
+      document.getElementById('s6-wave').setAttribute('d', wavePath(148, 932, 720, 44 * speakingEnvelope(f), f, 'dense'));
+      document.getElementById('s6-frame-wave').setAttribute('d', wavePath(-340, 340, -60, wAmp, f, 'dense'));
 
-      // Fade mic & glow cleanly before stamp card lands
-      const micFade = clamp(1 - (f - 3438) / 12, 0, 1);
-      const micEl = document.getElementById('s6-mic');
-      const glowEl = document.getElementById('s6-mic-glow');
-      micEl.setAttribute('display', micFade <= 0.01 ? 'none' : 'inline');
-      micEl.setAttribute('opacity', micFade.toFixed(2));
-      glowEl.setAttribute('display', micFade <= 0.01 ? 'none' : 'inline');
-      glowEl.setAttribute('opacity', micFade.toFixed(2));
+      // Fade mic, glow & old wave box cleanly before the unified frame enters at f=3291
+      const introFade = clamp(1 - (f - 3276) / 14, 0, 1);
+      ['s6-mic', 's6-mic-glow', 's6-wave-group'].forEach(id => {
+        const n = document.getElementById(id);
+        n.setAttribute('display', introFade <= 0.01 ? 'none' : 'inline');
+        n.setAttribute('opacity', introFade.toFixed(2));
+      });
 
-      document.getElementById('s6-line1').setAttribute('opacity', easeOutCubic((f - 3300) / 14).toFixed(2));
-      document.getElementById('s6-line2').setAttribute('opacity', easeOutCubic((f - 3375) / 14).toFixed(2));
+      // Unified Frame lands at f=3291
+      const frameEl = document.getElementById('s6-frame');
+      if (f >= 3291) {
+        frameEl.setAttribute('display', 'inline');
+        const fp = easeOutCubic((f - 3291) / 14);
+        const sc = 1.07 - 0.07 * fp;
+        frameEl.setAttribute('opacity', clamp(fp * 1.4, 0, 1).toFixed(2));
+        frameEl.setAttribute('transform', `translate(540,960) scale(${sc.toFixed(3)})`);
 
-      const stampP = easeOutCubic((f - 3450) / 12);
-      const stampEl = document.getElementById('s6-stamp');
-      if (f >= 3450) {
-        const sc = 1.16 - 0.16 * stampP;
-        const rot = -3 + 3 * stampP;
-        stampEl.setAttribute('opacity', clamp(stampP * 1.4, 0, 1).toFixed(2));
-        stampEl.setAttribute('transform', `translate(540,1150) scale(${sc.toFixed(3)}) rotate(${rot.toFixed(2)})`);
-
-        // Sync card text highlights with narration
-        const inTitle = f >= 3474 && f <= 3690;
-        const inCite  = f >= 3705 && f <= 3855;
-        const inDef   = f >= 3870 && f <= 4110;
-        const reading = inTitle || inCite || inDef;
+        // Highlight Psychology lines while narrated first (3305 -> 3945)
+        const inTitle = f >= 3305 && f <= 3525;
+        const inCite  = f >= 3540 && f <= 3690;
+        const inDef   = f >= 3705 && f <= 3945;
+        const inQuote = f >= 3975 && f <= 4140;
 
         const cTitle = document.getElementById('s6-card-title');
         const cId    = document.getElementById('s6-card-id');
         const cCite  = document.getElementById('s6-card-cite');
         const cDef1  = document.getElementById('s6-card-def1');
         const cDef2  = document.getElementById('s6-card-def2');
+        const psyBlk = document.getElementById('s6-psy-block');
 
-        if (reading) {
-          cTitle.setAttribute('opacity', inTitle ? '1' : '0.45');
-          cId.setAttribute('opacity', inTitle ? '1' : '0.45');
+        if (inTitle || inCite || inDef) {
+          psyBlk.setAttribute('opacity', '1');
+          cTitle.setAttribute('opacity', inTitle ? '1' : '0.42');
+          cId.setAttribute('opacity', inTitle ? '1' : '0.42');
           cId.setAttribute('fill', inTitle ? '#f8fafc' : '#cbd5e1');
-          cCite.setAttribute('opacity', inCite ? '1' : '0.45');
+          cCite.setAttribute('opacity', inCite ? '1' : '0.42');
           cCite.setAttribute('fill', inCite ? '#facc15' : '#cbd5e1');
-          cDef1.setAttribute('opacity', inDef ? '1' : '0.45');
-          cDef2.setAttribute('opacity', inDef ? '1' : '0.45');
+          cDef1.setAttribute('opacity', inDef ? '1' : '0.42');
+          cDef2.setAttribute('opacity', inDef ? '1' : '0.42');
           cDef1.setAttribute('fill', inDef ? '#f8fafc' : '#cbd5e1');
           cDef2.setAttribute('fill', inDef ? '#f8fafc' : '#cbd5e1');
-        } else {
+        } else if (inQuote) {
+          psyBlk.setAttribute('opacity', '0.58');
           cTitle.setAttribute('opacity', '1');
           cId.setAttribute('opacity', '1');
-          cId.setAttribute('fill', '#e2e8f0');
           cCite.setAttribute('opacity', '1');
-          cCite.setAttribute('fill', '#cbd5e1');
           cDef1.setAttribute('opacity', '1');
           cDef2.setAttribute('opacity', '1');
+          cId.setAttribute('fill', '#e2e8f0');
+          cCite.setAttribute('fill', '#cbd5e1');
+          cDef1.setAttribute('fill', '#cbd5e1');
+          cDef2.setAttribute('fill', '#cbd5e1');
+        } else {
+          // Final 4-second crisp hold: everything inside frame at full clarity
+          psyBlk.setAttribute('opacity', '1');
+          cTitle.setAttribute('opacity', '1');
+          cId.setAttribute('opacity', '1');
+          cCite.setAttribute('opacity', '1');
+          cDef1.setAttribute('opacity', '1');
+          cDef2.setAttribute('opacity', '1');
+          cId.setAttribute('fill', '#e2e8f0');
+          cCite.setAttribute('fill', '#cbd5e1');
           cDef1.setAttribute('fill', '#cbd5e1');
           cDef2.setAttribute('fill', '#cbd5e1');
         }
+
+        // Final Punchline appears LAST (3975 & 4059)
+        const l1Op = easeOutCubic((f - 3975) / 12);
+        const l2Op = easeOutCubic((f - 4059) / 12);
+        document.getElementById('s6-line1').setAttribute('opacity', l1Op.toFixed(2));
+        document.getElementById('s6-line2').setAttribute('opacity', l2Op.toFixed(2));
+        document.getElementById('s6-quote-bar').setAttribute('opacity', l2Op.toFixed(2));
       } else {
-        stampEl.setAttribute('opacity', '0');
+        frameEl.setAttribute('display', 'none');
       }
     }
 
-    // ---- SUBTITLE RENDER (hidden when cue.hideSub is true) ----
+    // ---- SUBTITLE RENDER ----
     const subGroup = document.getElementById('sub-group');
     const subText = document.getElementById('sub-text');
     if (activeCue && !activeCue.hideSub) {
@@ -863,7 +1055,7 @@
     const sec = f / FPS;
     const mm = String(Math.floor(sec / 60)).padStart(2, '0');
     const ss = (sec % 60).toFixed(1).padStart(4, '0');
-    document.getElementById('status').textContent = `${mm}:${ss} / 02:20.0 | F ${f}`;
+    document.getElementById('status').textContent = `${mm}:${ss} / 02:22.0 | F ${f}`;
   }
 
   // ---- WEB AUDIO PROCEDURAL SFX ----
@@ -1011,7 +1203,7 @@
     const btn = e.target;
     stopPlayback();
     btn.disabled = true;
-    btn.textContent = 'Merekam... (2m 20d)';
+    btn.textContent = 'Merekam... (2m 22d)';
     const svg = document.getElementById('stage');
     const canvas = document.createElement('canvas');
     canvas.width = 1080; canvas.height = 1920;

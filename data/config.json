@@ -3,7 +3,7 @@
   "fps": 30,
   "width": 1080,
   "height": 1920,
-  "total_frames": 4200,
+  "total_frames": 4260,
   "sample_rate": 48000,
   "max_atempo": 1.45,
   "html_path": "web/awam_short_30fps.html",

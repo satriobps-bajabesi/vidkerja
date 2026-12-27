@@ -45,7 +45,7 @@
       display: block;
     }
     .controls {
-      width: min(92vw, 520px);
+      width: min(92vw, 540px);
       background: #0f172a;
       border: 1px solid #334155;
       border-radius: 10px;
@@ -120,14 +120,12 @@
       <rect x="0" y="0" width="1080" height="1920" fill="#0b1d45" />
       <rect x="0" y="0" width="1080" height="1920" fill="url(#shiftGrid)" />
 
-      <!-- Industrial diagonal blue-yellow stripes -->
       <rect x="0" y="0" width="1080" height="18" fill="#facc15" />
       <g id="s1-stripes" opacity="0.22">
         <polygon points="0,1300 1080,1040 1080,1130 0,1390" fill="#facc15" />
         <polygon points="0,1450 1080,1190 1080,1240 0,1500" fill="#facc15" />
       </g>
 
-      <!-- Wall Clock -->
       <g transform="translate(865, 290)">
         <circle cx="0" cy="0" r="102" fill="#091532" stroke="#facc15" stroke-width="6" />
         <circle cx="0" cy="0" r="88" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4 19" />
@@ -136,20 +134,17 @@
         <circle cx="0" cy="0" r="8" fill="#facc15" />
       </g>
 
-      <!-- Status Tag -->
       <g transform="translate(72, 195)">
         <rect x="0" y="0" width="380" height="58" rx="8" fill="#facc15" />
         <text x="24" y="39" fill="#0b1d45" font-size="26" font-weight="900" letter-spacing="2">SHIFT AKTIF // PADAT</text>
       </g>
 
-      <!-- Name Header -->
       <g id="s1-title" transform="translate(72, 320)">
         <text x="0" y="0" fill="#f8fafc" font-size="78" font-weight="900" letter-spacing="3">TAUFIK</text>
         <text x="0" y="76" fill="#facc15" font-size="58" font-weight="800" letter-spacing="2">// "AWAM"</text>
         <line x1="0" y1="104" x2="360" y2="104" stroke="#facc15" stroke-width="5" />
       </g>
 
-      <!-- Background schedule blocks -->
       <g id="s1-blocks" opacity="0.32">
         <rect x="70" y="540" width="210" height="22" rx="4" fill="#60a5fa" />
         <rect x="70" y="578" width="145" height="16" rx="4" fill="#facc15" />
@@ -158,10 +153,8 @@
         <rect x="830" y="490" width="170" height="18" rx="4" fill="#facc15" />
       </g>
 
-      <!-- Taufik Character -->
       <g id="s1-taufik"></g>
 
-      <!-- Minimal Floor Bar -->
       <rect x="0" y="1510" width="1080" height="410" fill="#07122c" opacity="0.72" />
       <line x1="0" y1="1510" x2="1080" y2="1510" stroke="#1e3a8a" stroke-width="3" />
     </g>
@@ -170,18 +163,22 @@
     <g id="scene-23" display="none">
       <rect id="s23-bg" x="0" y="0" width="1080" height="1920" fill="#050608" />
 
-      <!-- Fluorescent fixture (visible only Babak 3) -->
+      <!-- Fluorescent fixture & floor (visible only Babak 3) -->
       <g id="s23-fixture" display="none">
-        <polygon points="310,70 770,70 1080,1520 0,1520" fill="url(#neonBeam)" />
+        <polygon points="310,70 770,70 1080,1323 0,1323" fill="url(#neonBeam)" />
+        <rect x="0" y="1323" width="1080" height="597" fill="#94a3b8" />
+        <line x1="0" y1="1323" x2="1080" y2="1323" stroke="#64748b" stroke-width="4" />
+        <!-- Grounded mic stand base -->
+        <ellipse cx="540" cy="1642" rx="88" ry="18" fill="#1e293b" />
         <rect x="290" y="34" width="500" height="24" rx="4" fill="#334155" />
         <rect id="s23-tube" x="315" y="52" width="450" height="16" rx="8" fill="#ffffff" />
       </g>
 
-      <!-- Taufik revealed behind mic (visible only Babak 3) -->
+      <!-- Taufik revealed behind mic (Babak 3 — shifted up so face is clear) -->
       <g id="s23-taufik" display="none"></g>
 
       <!-- Subtle dark halo on mic in blackout -->
-      <circle id="s23-darkglow" cx="540" cy="1085" r="210" fill="url(#micGlow)" />
+      <circle id="s23-darkglow" cx="540" cy="1128" r="195" fill="url(#micGlow)" />
 
       <!-- Scene top label -->
       <g transform="translate(540, 145)">
@@ -189,7 +186,7 @@
         <text id="s23-badge" x="0" y="0" text-anchor="middle" fill="#facc15" font-size="24" font-weight="800" letter-spacing="3">EKSPERIMEN: LAMPU MATI</text>
       </g>
 
-      <!-- IDENTICAL WAVEFORM CONTAINER (stays locked at exact same coords Babak 2 & 3) -->
+      <!-- IDENTICAL WAVEFORM CONTAINER -->
       <g id="s23-wavebox">
         <rect x="80" y="480" width="920" height="160" rx="16" fill="#0d1117" stroke="#334155" stroke-width="3" />
         <line x1="100" y1="560" x2="980" y2="560" stroke="#1e293b" stroke-width="2" stroke-dasharray="6 6" />
@@ -200,14 +197,14 @@
         <text id="s23-wave-note" x="540" y="680" text-anchor="middle" fill="#0f172a" font-size="24" font-weight="900" letter-spacing="2" display="none">GELOMBANG SUARA: IDENTIK // 0.00 mm BERGESER</text>
       </g>
 
-      <!-- Microphone (always visible Babak 2 & 3) -->
+      <!-- Microphone (lowered so it never blocks Taufik's face in Babak 3) -->
       <g id="s23-mic"></g>
 
       <!-- 4 Viewer Comment Bubbles -->
       <g id="bubbles-layer"></g>
 
-      <!-- Subtle dark bottom strip for subtitles -->
-      <rect x="0" y="1510" width="1080" height="410" fill="#05070b" opacity="0.72" />
+      <!-- Dark bottom strip ONLY shown during Babak 2 blackout -->
+      <rect id="s23-bottom-strip" x="0" y="1510" width="1080" height="410" fill="#05070b" opacity="0.72" />
     </g>
 
     <!-- ==================== BABAK 4: ADIT MASUK ==================== -->
@@ -216,54 +213,47 @@
       <rect x="0" y="1480" width="1080" height="440" fill="#080a0f" />
       <line x1="0" y1="1480" x2="1080" y2="1480" stroke="#334155" stroke-width="3" />
 
-      <!-- Faint band silhouettes (guitar + amp + drums) -->
+      <!-- Faint band silhouettes -->
       <g opacity="0.16" fill="#94a3b8">
-        <!-- Amp stack -->
         <rect x="90" y="1140" width="190" height="230" rx="10" />
         <rect x="108" y="1162" width="154" height="145" rx="6" fill="#0f131b" />
-        <!-- Drum silhouette -->
         <ellipse cx="540" cy="1330" rx="95" ry="95" />
         <line x1="410" y1="1150" x2="410" y2="1440" stroke="#94a3b8" stroke-width="6" />
         <ellipse cx="410" cy="1150" rx="58" ry="12" />
         <line x1="675" y1="1130" x2="675" y2="1440" stroke="#94a3b8" stroke-width="6" />
         <ellipse cx="675" cy="1130" rx="62" ry="12" />
-        <!-- Guitar neck -->
         <polygon points="880,1260 950,900 970,905 908,1266" />
         <ellipse cx="892" cy="1320" rx="55" ry="70" />
       </g>
 
-      <!-- Visual Metaphor: Shrinking Ear vs Giant Blinking Eye -->
+      <!-- Visual Metaphor: Fixed labels separated from scaled icons -->
       <g id="s4-metaphor">
         <rect x="80" y="150" width="920" height="430" rx="22" fill="#151b26" stroke="#334155" stroke-width="3" />
-        <!-- Ear Group (left, shrinks and gets crossed out) -->
-        <g id="s4-ear" transform="translate(310, 355)">
-          <circle cx="0" cy="0" r="108" fill="#0f172a" stroke="#64748b" stroke-width="4" />
+
+        <g id="s4-ear" transform="translate(310, 335)">
+          <circle cx="0" cy="0" r="104" fill="#0f172a" stroke="#64748b" stroke-width="4" />
           <path d="M -25,-52 C 30,-68 58,-22 42,26 C 32,54 4,70 -18,62 C -34,56 -28,36 -14,30 C 4,22 14,-2 8,-22 C 4,-36 -16,-38 -28,-24" fill="none" stroke="#cbd5e1" stroke-width="11" stroke-linecap="round" />
           <path d="M -4,-10 C 6,0 4,18 -10,22" fill="none" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round" />
-          <line id="s4-ear-x" x1="-78" y1="78" x2="78" y2="-78" stroke="#ef4444" stroke-width="12" stroke-linecap="round" opacity="0" />
-          <text x="0" y="148" text-anchor="middle" fill="#94a3b8" font-size="24" font-weight="800" letter-spacing="2">TELINGA</text>
+          <line id="s4-ear-x" x1="-76" y1="76" x2="76" y2="-76" stroke="#ef4444" stroke-width="12" stroke-linecap="round" opacity="0" />
         </g>
+        <text x="310" y="498" text-anchor="middle" fill="#94a3b8" font-size="24" font-weight="800" letter-spacing="2">TELINGA</text>
 
-        <!-- Eye Group (right, scales up & blinks) -->
-        <g id="s4-eye" transform="translate(740, 355)">
+        <g id="s4-eye" transform="translate(740, 335)">
           <path id="s4-eye-shape" d="M -126,0 Q 0,-96 126,0 Q 0,96 -126,0 Z" fill="#0f172a" stroke="#facc15" stroke-width="6" />
           <circle id="s4-eye-iris" cx="0" cy="0" r="38" fill="#facc15" />
           <circle id="s4-eye-pupil" cx="0" cy="0" r="16" fill="#0f172a" />
-          <text x="0" y="148" text-anchor="middle" fill="#facc15" font-size="24" font-weight="800" letter-spacing="2">MATA</text>
         </g>
+        <text x="740" y="498" text-anchor="middle" fill="#facc15" font-size="24" font-weight="800" letter-spacing="2">MATA</text>
 
         <text x="540" y="556" text-anchor="middle" fill="#cbd5e1" font-size="23" font-weight="700" letter-spacing="2">SELISIH GARIS SUARA: 0.00 mm</text>
       </g>
 
-      <!-- Tiny reference wave bar -->
       <rect x="170" y="612" width="740" height="72" rx="10" fill="#0d1117" stroke="#334155" stroke-width="2" />
       <path id="s4-wave" d="" fill="none" stroke="#facc15" stroke-width="4" stroke-linecap="round" />
 
-      <!-- Taufik left & Adit walking in right -->
       <g id="s4-taufik"></g>
       <g id="s4-adit"></g>
 
-      <!-- Nameplates -->
       <g transform="translate(295, 1455)">
         <rect x="-110" y="-26" width="220" height="36" rx="6" fill="#1e3a8a" />
         <text x="0" y="0" text-anchor="middle" fill="#facc15" font-size="21" font-weight="800" letter-spacing="2">AWAM</text>
@@ -279,7 +269,6 @@
       <!-- Top Panel: Estetik Kosong -->
       <g clip-path="url(#clipTop)">
         <rect x="0" y="0" width="1080" height="952" fill="url(#glamSpot)" />
-        <!-- Sparkles -->
         <g id="s5-stars" fill="#fde047">
           <path d="M 190,260 l 8,24 24,8 -24,8 -8,24 -8,-24 -24,-8 24,-8 z" />
           <path d="M 880,390 l 7,20 20,7 -20,7 -7,20 -7,-20 -20,-7 20,-7 z" />
@@ -289,33 +278,27 @@
           <rect x="0" y="0" width="320" height="48" rx="8" fill="#facc15" />
           <text x="20" y="33" fill="#1e1b4b" font-size="24" font-weight="900" letter-spacing="2">PAKET LENGKAP</text>
         </g>
-        <!-- Glam figure -->
         <g id="s5-glam"></g>
-        <!-- Thin empty waveform bar -->
         <rect x="70" y="768" width="940" height="122" rx="14" fill="#0d0714" stroke="#a21caf" stroke-width="3" />
         <path id="s5-wave-empty" d="" fill="none" stroke="#f0abfc" stroke-width="3" stroke-linecap="round" />
         <text x="100" y="805" fill="#d8b4fe" font-size="20" font-weight="700" letter-spacing="2">ISI: TIPIS / DATAR</text>
-        <!-- Hype bubble -->
         <g id="s5-bub-top" transform="translate(615, 118)">
           <rect x="0" y="0" width="400" height="92" rx="18" fill="#fef3c7" stroke="#facc15" stroke-width="4" />
           <text x="200" y="55" text-anchor="middle" fill="#1e1b4b" font-size="30" font-weight="900">"Gila, aura bintang!"</text>
         </g>
       </g>
 
-      <!-- Bottom Panel: Taufik Berisi -->
+      <!-- Bottom Panel: Taufik Berisi (scale balanced + wave cleanly below label) -->
       <g clip-path="url(#clipBottom)">
         <rect x="0" y="968" width="1080" height="952" fill="#0f172a" />
         <g transform="translate(56, 1020)">
           <rect x="0" y="0" width="320" height="48" rx="8" fill="#1e3a8a" stroke="#facc15" stroke-width="2" />
           <text x="20" y="33" fill="#facc15" font-size="24" font-weight="900" letter-spacing="2">TAUFIK // "AWAM"</text>
         </g>
-        <!-- Taufik bottom -->
         <g id="s5-taufik"></g>
-        <!-- Dense sharp waveform bar -->
-        <rect x="70" y="1396" width="940" height="132" rx="14" fill="#090d16" stroke="#facc15" stroke-width="3" />
+        <rect x="70" y="1408" width="940" height="148" rx="14" fill="#090d16" stroke="#facc15" stroke-width="3" />
+        <text x="100" y="1442" fill="#fde047" font-size="20" font-weight="700" letter-spacing="2">ISI: PADAT / BERBOBOT</text>
         <path id="s5-wave-dense" d="" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round" />
-        <text x="100" y="1432" fill="#fde047" font-size="20" font-weight="700" letter-spacing="2">ISI: PADAT / BERBOBOT</text>
-        <!-- Dismissive bubble -->
         <g id="s5-bub-bot" transform="translate(585, 1052)">
           <rect x="0" y="0" width="430" height="92" rx="18" fill="#334155" stroke="#64748b" stroke-width="3" />
           <text x="215" y="55" text-anchor="middle" fill="#cbd5e1" font-size="27" font-weight="800">"Biasa aja, kurang menjual."</text>
@@ -334,11 +317,10 @@
     <g id="scene-6" display="none">
       <rect x="0" y="0" width="1080" height="1920" fill="#06080c" />
 
-      <!-- Crumbling shards (blue-yellow uniform, label AWAM, grey bubbles) -->
       <g id="s6-shards"></g>
 
-      <!-- Clean Mic & Waveform Core -->
-      <circle cx="540" cy="840" r="240" fill="url(#micGlow)" />
+      <!-- Glow & Mic (fade out cleanly before stamp slams in) -->
+      <circle id="s6-mic-glow" cx="540" cy="880" r="230" fill="url(#micGlow)" />
       <g id="s6-wave-group">
         <rect x="120" y="655" width="840" height="130" rx="14" fill="#0d1117" stroke="#334155" stroke-width="2" />
         <path id="s6-wave" d="" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round" />
@@ -351,26 +333,25 @@
         <text id="s6-line2" x="0" y="78" text-anchor="middle" fill="#facc15" font-size="44" font-weight="900" opacity="0">Tapi lihat apa yang disampaikan.</text>
       </g>
 
-      <!-- Psychology Stamp Card -->
-      <g id="s6-stamp" transform="translate(540, 1210)" opacity="0">
-        <rect x="-450" y="-175" width="900" height="350" rx="20" fill="#101520" stroke="#facc15" stroke-width="5" />
-        <rect x="-428" y="-153" width="856" height="306" rx="12" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="10 8" />
-        <text x="0" y="-96" text-anchor="middle" fill="#94a3b8" font-size="22" font-weight="800" letter-spacing="5">KONSEP PSIKOLOGI</text>
-        <text x="0" y="-26" text-anchor="middle" fill="#facc15" font-size="36" font-weight="900" letter-spacing="2">REPRESENTATIVENESS HEURISTIC</text>
-        <text x="0" y="22" text-anchor="middle" fill="#e2e8f0" font-size="24" font-weight="700">Heuristik Keterwakilan — Kahneman &amp; Tversky, 1972</text>
-        <line x1="-260" y1="54" x2="260" y2="54" stroke="#334155" stroke-width="2" />
-        <text x="0" y="100" text-anchor="middle" fill="#cbd5e1" font-size="26" font-weight="500">Menilai kualitas dari seberapa cocok tampilannya</text>
-        <text x="0" y="138" text-anchor="middle" fill="#cbd5e1" font-size="26" font-weight="500">dengan stereotip di kepala, bukan dari isi sebenarnya.</text>
+      <!-- Psychology Stamp Card (narrated with line highlight!) -->
+      <g id="s6-stamp" transform="translate(540, 1150)" opacity="0">
+        <rect x="-455" y="-195" width="910" height="390" rx="22" fill="#101520" stroke="#facc15" stroke-width="5" />
+        <rect x="-433" y="-173" width="866" height="346" rx="14" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="10 8" />
+        <text x="0" y="-124" text-anchor="middle" fill="#94a3b8" font-size="22" font-weight="800" letter-spacing="5">KONSEP PSIKOLOGI</text>
+        <text id="s6-card-title" x="0" y="-56" text-anchor="middle" fill="#facc15" font-size="36" font-weight="900" letter-spacing="2">REPRESENTATIVENESS HEURISTIC</text>
+        <text id="s6-card-id" x="0" y="-4" text-anchor="middle" fill="#e2e8f0" font-size="28" font-weight="800">Heuristik Keterwakilan</text>
+        <text id="s6-card-cite" x="0" y="34" text-anchor="middle" fill="#cbd5e1" font-size="23" font-weight="700">Kahneman &amp; Tversky, 1972</text>
+        <line x1="-280" y1="68" x2="280" y2="68" stroke="#334155" stroke-width="2" />
+        <text id="s6-card-def1" x="0" y="114" text-anchor="middle" fill="#cbd5e1" font-size="27" font-weight="600">Menilai kualitas dari seberapa cocok tampilannya</text>
+        <text id="s6-card-def2" x="0" y="152" text-anchor="middle" fill="#cbd5e1" font-size="27" font-weight="600">dengan stereotip di kepala, bukan dari isi sebenarnya.</text>
       </g>
     </g>
 
     <!-- ==================== GLOBAL HUD & SUBTITLES ==================== -->
     <g id="layer-hud">
-      <!-- Top timeline progress -->
       <rect x="0" y="0" width="1080" height="8" fill="#1e293b" />
       <rect id="hud-progress" x="0" y="0" width="0" height="8" fill="#facc15" />
 
-      <!-- Subtitle Plate -->
       <g id="sub-group" display="none">
         <rect id="sub-box" x="66" y="1595" width="948" height="196" rx="18" fill="#06080c" fill-opacity="0.88" stroke="#334155" stroke-width="2" />
         <rect id="sub-spk-pill" x="96" y="1572" width="176" height="40" rx="8" fill="#facc15" />
@@ -378,7 +359,6 @@
         <text id="sub-text" x="540" y="1670" text-anchor="middle" fill="#f8fafc" font-size="34" font-weight="700"></text>
       </g>
 
-      <!-- Creator credit -->
       <text x="1032" y="1878" text-anchor="end" fill="#64748b" font-size="28" font-weight="700" letter-spacing="2" opacity="0.78">bajabesi</text>
     </g>
   </svg>
@@ -390,10 +370,10 @@
     <button id="btn-restart">↺ Ulang</button>
     <button id="btn-sfx">🔊 SFX: ON</button>
     <button id="btn-export" class="danger">● Rekam WebM 30fps</button>
-    <span id="status">00:00.0 / 02:00.0 | F 0</span>
+    <span id="status">00:00.0 / 02:20.0 | F 0</span>
   </div>
   <div class="row">
-    <input id="scrubber" type="range" min="0" max="3599" value="0" />
+    <input id="scrubber" type="range" min="0" max="4199" value="0" />
   </div>
   <div class="row">
     <button class="act-btn" data-f="0">B1 Intro</button>
@@ -409,7 +389,7 @@
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
   const FPS = 30;
-  const TOTAL_FRAMES = 3600; // 120 detik @ 30fps
+  const TOTAL_FRAMES = 4200; // 140 detik (02:20.0) @ 30fps
   window.FPS = FPS;
   window.TOTAL_FRAMES = TOTAL_FRAMES;
 
@@ -442,12 +422,16 @@
     // BABAK 5 (2640 - 2910)
     { act: 5, s: 2664, e: 2760, speaker: 'taufik', lines: ['Yang kosong dipuja karena bungkusnya.'] },
     { act: 5, s: 2775, e: 2880, speaker: 'taufik', lines: ['Yang berisi dicuekin karena labelnya.'] },
-    // BABAK 6 (2910 - 3600)
+    // BABAK 6 (2910 - 4200)
     { act: 6, s: 2925, e: 3045, speaker: 'taufik', lines: ['Jadi nggak usah bingung,', 'kenapa yang bersuara nggak selalu', 'yang paling merdu.'] },
     { act: 6, s: 3060, e: 3150, speaker: 'taufik', lines: ['Kadang bukan kualitas vokalisnya', 'yang kurang—'] },
     { act: 6, s: 3162, e: 3264, speaker: 'taufik', lines: ['tapi selera orang yang cuma sanggup', 'menilai bungkusnya.'] },
-    { act: 6, s: 3300, e: 3366, speaker: 'taufik', lines: ['Jangan lihat siapa yang menyampaikan.'] },
-    { act: 6, s: 3375, e: 3450, speaker: 'taufik', lines: ['Tapi lihat apa yang disampaikan.'] },
+    // Teks ganda disembunyikan (sudah tampil besar di atas / di kartu psikologi)
+    { act: 6, s: 3300, e: 3366, speaker: 'taufik', hideSub: true, lines: ['Jangan lihat siapa yang menyampaikan.'] },
+    { act: 6, s: 3375, e: 3450, speaker: 'taufik', hideSub: true, lines: ['Tapi lihat apa yang disampaikan.'] },
+    { act: 6, s: 3474, e: 3690, speaker: 'taufik', hideSub: true, lines: ['Dalam psikologi, ini disebut', 'Representativeness Heuristic, atau Heuristik Keterwakilan.'] },
+    { act: 6, s: 3705, e: 3855, speaker: 'taufik', hideSub: true, lines: ['Dari Kahneman dan Tversky, tahun 1972.'] },
+    { act: 6, s: 3870, e: 4110, speaker: 'taufik', hideSub: true, lines: ['Menilai kualitas dari seberapa cocok tampilannya', 'dengan stereotip di kepala, bukan dari isi sebenarnya.'] },
   ];
 
   const BUBBLES = [
@@ -483,40 +467,30 @@
   function easeOutCubic(t) { return 1 - Math.pow(1 - clamp(t, 0, 1), 3); }
   function seeded(i) { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); }
 
-  // Reusable Character Builders
   function buildTaufik(parentId, prefix, tx, ty, scale = 1) {
     const root = el('g', { id: `${prefix}-root`, transform: `translate(${tx},${ty}) scale(${scale})` }, document.getElementById(parentId));
-    // Torso: Blue-Yellow retail uniform
     el('path', { d: 'M -130,350 L -115,120 Q -110,60 -55,48 L 55,48 Q 110,60 115,120 L 130,350 Z', fill: '#1d4ed8', stroke: '#0f172a', 'stroke-width': 5 }, root);
-    // Bright yellow chest band & shoulder panels
     el('rect', { x: -116, y: 152, width: 232, height: 58, fill: '#facc15' }, root);
     el('path', { d: 'M -112,115 Q -105,60 -55,48 L -32,48 L -32,120 L -115,120 Z', fill: '#facc15' }, root);
     el('path', { d: 'M 112,115 Q 105,60 55,48 L 32,48 L 32,120 L 115,120 Z', fill: '#facc15' }, root);
-    // Collar + Zipper
     el('path', { d: 'M -40,48 L 0,92 L 40,48', fill: '#0b1d45', stroke: '#0f172a', 'stroke-width': 4 }, root);
     el('line', { x1: 0, y1: 92, x2: 0, y2: 346, stroke: '#0b1d45', 'stroke-width': 4 }, root);
-    // Name Tag "AWAM"
     el('rect', { x: 26, y: 164, width: 70, height: 32, rx: 4, fill: '#0f172a' }, root);
     const tagTxt = el('text', { x: 61, y: 187, 'text-anchor': 'middle', fill: '#facc15', 'font-size': 16, 'font-weight': 900 }, root);
     tagTxt.textContent = 'AWAM';
 
-    // Neck & Ears & Head
     el('rect', { x: -24, y: 12, width: 48, height: 48, fill: '#c89b7b', stroke: '#0f172a', 'stroke-width': 4 }, root);
     el('circle', { cx: -76, cy: -58, r: 16, fill: '#c89b7b', stroke: '#0f172a', 'stroke-width': 4 }, root);
     el('circle', { cx: 76, cy: -58, r: 16, fill: '#c89b7b', stroke: '#0f172a', 'stroke-width': 4 }, root);
     el('rect', { x: -74, y: -146, width: 148, height: 170, rx: 66, fill: '#d6ab8c', stroke: '#0f172a', 'stroke-width': 5 }, root);
 
-    // Neat everyday black hair
     el('path', { d: 'M -78,-90 C -84,-175 76,-195 78,-92 C 58,-126 12,-130 -24,-120 C -50,-112 -64,-105 -78,-90 Z', fill: '#111827', stroke: '#0f172a', 'stroke-width': 4 }, root);
-    // Calm tired eyebrows & under-eye lines
     el('line', { x1: -44, y1: -82, x2: -14, y2: -84, stroke: '#111827', 'stroke-width': 6, 'stroke-linecap': 'round' }, root);
     el('line', { x1: 14, y1: -84, x2: 44, y2: -82, stroke: '#111827', 'stroke-width': 6, 'stroke-linecap': 'round' }, root);
     el('path', { d: 'M -40,-48 Q -28,-43 -16,-48', fill: 'none', stroke: '#9f7053', 'stroke-width': 3 }, root);
     el('path', { d: 'M 16,-48 Q 28,-43 40,-48', fill: 'none', stroke: '#9f7053', 'stroke-width': 3 }, root);
-    // Eyes
     const eyeL = el('rect', { id: `${prefix}-eyel`, x: -35, y: -68, width: 14, height: 14, rx: 7, fill: '#0f172a' }, root);
     const eyeR = el('rect', { id: `${prefix}-eyer`, x: 21, y: -68, width: 14, height: 14, rx: 7, fill: '#0f172a' }, root);
-    // Nose & Lip-sync mouth
     el('path', { d: 'M 0,-60 L 4,-32 L -6,-28', fill: 'none', stroke: '#9f7053', 'stroke-width': 4, 'stroke-linecap': 'round' }, root);
     const mouth = el('rect', { id: `${prefix}-mouth`, x: -20, y: -12, width: 40, height: 6, rx: 3, fill: '#0f172a' }, root);
     return { root, eyeL, eyeR, mouth, tx, ty, scale };
@@ -524,22 +498,17 @@
 
   function buildAdit(parentId, tx, ty, scale = 1) {
     const root = el('g', { transform: `translate(${tx},${ty}) scale(${scale})` }, document.getElementById(parentId));
-    // Dark cool founder jacket + tee
     el('path', { d: 'M -134,350 L -118,118 Q -112,58 -58,46 L 58,46 Q 112,58 118,118 L 134,350 Z', fill: '#1f2937', stroke: '#090b10', 'stroke-width': 5 }, root);
     el('polygon', { points: '-36,46 36,46 28,350 -28,350', fill: '#334155' }, root);
     el('line', { x1: -36, y1: 46, x2: -28, y2: 350, stroke: '#64748b', 'stroke-width': 3 }, root);
     el('line', { x1: 36, y1: 46, x2: 28, y2: 350, stroke: '#64748b', 'stroke-width': 3 }, root);
-    // Neck & head
     el('rect', { x: -24, y: 12, width: 48, height: 48, fill: '#c89b7b', stroke: '#090b10', 'stroke-width': 4 }, root);
     el('circle', { cx: -76, cy: -58, r: 16, fill: '#c89b7b', stroke: '#090b10', 'stroke-width': 4 }, root);
     el('circle', { cx: 76, cy: -58, r: 16, fill: '#c89b7b', stroke: '#090b10', 'stroke-width': 4 }, root);
     el('rect', { x: -74, y: -146, width: 148, height: 170, rx: 58, fill: '#d1a382', stroke: '#090b10', 'stroke-width': 5 }, root);
-    // Hair
     el('path', { d: 'M -78,-94 C -74,-186 78,-182 78,-94 C 52,-130 0,-142 -42,-124 Z', fill: '#090b10' }, root);
-    // Sharp deadpan brows
     el('line', { x1: -46, y1: -82, x2: -14, y2: -76, stroke: '#090b10', 'stroke-width': 6, 'stroke-linecap': 'round' }, root);
     el('line', { x1: 14, y1: -76, x2: 46, y2: -82, stroke: '#090b10', 'stroke-width': 6, 'stroke-linecap': 'round' }, root);
-    // Glasses frame (subtle founder silhouette distinction)
     el('rect', { x: -50, y: -72, width: 42, height: 28, rx: 6, fill: 'none', stroke: '#f8fafc', 'stroke-width': 3 }, root);
     el('rect', { x: 8, y: -72, width: 42, height: 28, rx: 6, fill: 'none', stroke: '#f8fafc', 'stroke-width': 3 }, root);
     el('line', { x1: -8, y1: -60, x2: 8, y2: -60, stroke: '#f8fafc', 'stroke-width': 3 }, root);
@@ -552,12 +521,10 @@
 
   function buildGlam(parentId, tx, ty, scale = 1) {
     const root = el('g', { transform: `translate(${tx},${ty}) scale(${scale})` }, document.getElementById(parentId));
-    // Flashy blazer
     el('path', { d: 'M -138,310 L -118,108 Q -112,50 -55,42 L 55,42 Q 112,50 118,108 L 138,310 Z', fill: '#fdf4ff', stroke: '#e879f9', 'stroke-width': 5 }, root);
     el('polygon', { points: '-42,42 0,145 42,42', fill: '#1e1b4b' }, root);
     el('rect', { x: -22, y: 12, width: 44, height: 42, fill: '#fde2cf' }, root);
     el('rect', { x: -70, y: -140, width: 140, height: 162, rx: 64, fill: '#ffe6d5', stroke: '#e879f9', 'stroke-width': 4 }, root);
-    // Stylish swept hair + sunglasses
     el('path', { d: 'M -78,-90 C -85,-196 42,-206 86,-126 C 60,-142 6,-132 -78,-90 Z', fill: '#1e1b4b' }, root);
     el('rect', { x: -56, y: -76, width: 48, height: 28, rx: 8, fill: '#0f172a', stroke: '#facc15', 'stroke-width': 3 }, root);
     el('rect', { x: 8, y: -76, width: 48, height: 28, rx: 8, fill: '#0f172a', stroke: '#facc15', 'stroke-width': 3 }, root);
@@ -568,13 +535,9 @@
 
   function buildMic(parentId, x, y, scale = 1) {
     const g = el('g', { transform: `translate(${x},${y}) scale(${scale})` }, document.getElementById(parentId));
-    // Stand pole
     el('rect', { x: -8, y: 78, width: 16, height: 440, rx: 4, fill: '#475569', stroke: '#0f172a', 'stroke-width': 3 }, g);
-    // Clamp
     el('rect', { x: -24, y: 58, width: 48, height: 26, rx: 6, fill: '#1e293b', stroke: '#64748b', 'stroke-width': 2 }, g);
-    // Body
     el('polygon', { points: '-20,62 20,62 14,-22 -14,-22', fill: '#334155', stroke: '#94a3b8', 'stroke-width': 2 }, g);
-    // Grille capsule
     el('ellipse', { cx: 0, cy: -52, rx: 34, ry: 44, fill: '#64748b', stroke: '#f8fafc', 'stroke-width': 3 }, g);
     el('line', { x1: -32, y1: -52, x2: 32, y2: -52, stroke: '#facc15', 'stroke-width': 4 }, g);
     el('line', { x1: -26, y1: -72, x2: 26, y2: -72, stroke: '#1e293b', 'stroke-width': 3 }, g);
@@ -582,15 +545,15 @@
     return g;
   }
 
-  // Instantiate characters & mics
+  // Instantiate characters & mics with fixed positions
   const s1Taufik  = buildTaufik('s1-taufik', 't1', 540, 1080, 1.24);
-  const s23Taufik = buildTaufik('s23-taufik', 't23', 540, 1025, 1.18);
+  const s23Taufik = buildTaufik('s23-taufik', 't23', 540, 945, 1.08);
   const s4Taufik  = buildTaufik('s4-taufik', 't4', 295, 1060, 1.06);
   const s4Adit    = buildAdit('s4-adit', 765, 1060, 1.06);
   buildGlam('s5-glam', 460, 480, 0.92);
-  const s5Taufik  = buildTaufik('s5-taufik', 't5', 460, 1210, 0.62);
-  buildMic('s23-mic', 540, 1110, 1.08);
-  buildMic('s6-mic', 540, 960, 1.05);
+  const s5Taufik  = buildTaufik('s5-taufik', 't5', 460, 1245, 0.88);
+  buildMic('s23-mic', 540, 1175, 0.90);
+  buildMic('s6-mic', 540, 960, 1.02);
 
   // Build Bubbles DOM
   const bubbleEls = BUBBLES.map((b, i) => {
@@ -601,7 +564,7 @@
     return { ...b, g, rect, txt };
   });
 
-  // Pre-build deterministic crumbling shards for Babak 6
+  // Crumbling shards Babak 6
   const shardColors = ['#1d4ed8', '#facc15', '#64748b', '#475569', '#1e3a8a'];
   const shards = Array.from({ length: 24 }, (_, i) => {
     const col = shardColors[i % shardColors.length];
@@ -619,7 +582,7 @@
     return { poly, x0, y0, vx, vr, delay };
   });
 
-  // Deterministic Waveform Generator (IDENTICAL math for Babak 2 & Babak 3!)
+  // Deterministic Waveform Generator (IDENTICAL math Babak 2 & Babak 3)
   function wavePath(xStart, xEnd, yMid, amp, frame, mode = 'dense') {
     const pts = [];
     const steps = mode === 'empty' ? 40 : 68;
@@ -643,6 +606,18 @@
     return pts.join(' ');
   }
 
+  function speakingEnvelope(frame) {
+    if (frame < 3270) return 1.0;
+    let env = 0.2;
+    for (const c of CUES) {
+      if (c.speaker !== 'taufik' || c.act !== 6) continue;
+      if (frame >= c.s && frame <= c.e) return 1.0;
+      const dist = frame < c.s ? (c.s - frame) : (frame - c.e);
+      if (dist < 10) env = Math.max(env, 0.2 + 0.8 * (1 - dist / 10));
+    }
+    return env;
+  }
+
   function animateFace(char, frame, speaking) {
     const blinkCycle = frame % 118;
     const closed = blinkCycle >= 112 && blinkCycle <= 115;
@@ -660,19 +635,15 @@
     }
   }
 
-  // Main Stateless Render Function
   function renderFrame(rawFrame) {
     const f = clamp(Math.floor(rawFrame), 0, TOTAL_FRAMES - 1);
 
-    // Determine active subtitle cue
     const activeCue = CUES.find(c => f >= c.s && f <= c.e) || null;
     const taufikSpeaking = !!(activeCue && activeCue.speaker === 'taufik');
     const aditSpeaking   = !!(activeCue && activeCue.speaker === 'adit');
 
-    // Progress bar
     document.getElementById('hud-progress').setAttribute('width', ((f / (TOTAL_FRAMES - 1)) * 1080).toFixed(1));
 
-    // Toggle scenes
     const is1 = f < 780;
     const is2 = f >= 780 && f < 1500;
     const is3 = f >= 1500 && f < 1770;
@@ -695,33 +666,30 @@
       const bob = Math.sin(f * 0.08) * 3;
       s1Taufik.root.setAttribute('transform', `translate(${s1Taufik.tx},${(s1Taufik.ty + bob).toFixed(1)}) scale(${s1Taufik.scale})`);
       animateFace(s1Taufik, f, taufikSpeaking);
-      const tIn = easeOutCubic(f / 18);
-      document.getElementById('s1-title').setAttribute('opacity', tIn.toFixed(2));
+      document.getElementById('s1-title').setAttribute('opacity', easeOutCubic(f / 18).toFixed(2));
     }
 
-    // ---- BABAK 2 & 3 (IDENTICAL WAVEFORM!) ----
+    // ---- BABAK 2 & 3 ----
     if (is2 || is3) {
       document.getElementById('s23-bg').setAttribute('fill', is3 ? '#cbd5e1' : '#050608');
       document.getElementById('s23-fixture').setAttribute('display', is3 ? 'inline' : 'none');
       document.getElementById('s23-taufik').setAttribute('display', is3 ? 'inline' : 'none');
       document.getElementById('s23-darkglow').setAttribute('display', is2 ? 'inline' : 'none');
+      document.getElementById('s23-bottom-strip').setAttribute('display', is2 ? 'inline' : 'none');
       document.getElementById('s23-wave-note').setAttribute('display', is3 ? 'inline' : 'none');
       document.getElementById('s23-badge').textContent = is3 ? 'LAMPU NYALA // REALITA' : 'EKSPERIMEN: LAMPU MATI';
       document.getElementById('s23-badge').setAttribute('fill', is3 ? '#e2e8f0' : '#facc15');
 
-      // Subtle fluorescent flicker first 6 frames of Babak 3
       if (is3) {
         const flick = f < 1506 ? (f % 2 === 0 ? 1 : 0.45) : 1;
         document.getElementById('s23-tube').setAttribute('opacity', flick);
         animateFace(s23Taufik, f, false);
       }
 
-      // Exact same waveform formula regardless of lights on/off!
       const d = wavePath(106, 974, 560, 56, f, 'dense');
       document.getElementById('s23-wave-path').setAttribute('d', d);
       document.getElementById('s23-wave-glow').setAttribute('d', d);
 
-      // Bubbles pop in Babak 2, snap-flip in Babak 3
       bubbleEls.forEach(b => {
         if (f < b.popAt) {
           b.g.setAttribute('display', 'none');
@@ -774,12 +742,11 @@
       animateFace(s4Taufik, f, false);
       animateFace(s4Adit, f, aditSpeaking);
 
-      // Metaphor ear shrinks, eye expands & blinks
       const mP = easeOutCubic(clamp((local - 450) / 140, 0, 1));
-      document.getElementById('s4-ear').setAttribute('transform', `translate(310,355) scale(${(1 - 0.34 * mP).toFixed(3)})`);
+      document.getElementById('s4-ear').setAttribute('transform', `translate(310,335) scale(${(1 - 0.34 * mP).toFixed(3)})`);
       document.getElementById('s4-ear-x').setAttribute('opacity', clamp((local - 500) / 40, 0, 1).toFixed(2));
-      const eyeScale = 0.85 + 0.32 * mP;
-      document.getElementById('s4-eye').setAttribute('transform', `translate(740,355) scale(${eyeScale.toFixed(3)})`);
+      const eyeScale = 0.85 + 0.30 * mP;
+      document.getElementById('s4-eye').setAttribute('transform', `translate(740,335) scale(${eyeScale.toFixed(3)})`);
       const eyeBlink = (f % 90 >= 84 && f % 90 <= 87);
       document.getElementById('s4-eye-shape').setAttribute('d', eyeBlink ? 'M -126,0 Q 0,8 126,0 Q 0,-8 -126,0 Z' : 'M -126,0 Q 0,-96 126,0 Q 0,96 -126,0 Z');
       document.getElementById('s4-eye-iris').setAttribute('opacity', eyeBlink ? 0 : 1);
@@ -790,13 +757,11 @@
 
     // ---- BABAK 5 ----
     if (is5) {
-      document.getElementById('s5-wave-empty').setAttribute('d', wavePath(96, 984, 834, 7, f, 'empty'));
-      document.getElementById('s5-wave-dense').setAttribute('d', wavePath(96, 984, 1466, 44, f, 'dense'));
+      document.getElementById('s5-wave-empty').setAttribute('d', wavePath(96, 984, 845, 7, f, 'empty'));
+      document.getElementById('s5-wave-dense').setAttribute('d', wavePath(96, 984, 1500, 36, f, 'dense'));
       animateFace(s5Taufik, f, false);
-      const stOp = 0.65 + 0.35 * Math.sin(f * 0.2);
-      document.getElementById('s5-stars').setAttribute('opacity', stOp.toFixed(2));
-      const bPop = easeOutCubic((f - 2652) / 10);
-      document.getElementById('s5-bub-top').setAttribute('opacity', bPop.toFixed(2));
+      document.getElementById('s5-stars').setAttribute('opacity', (0.65 + 0.35 * Math.sin(f * 0.2)).toFixed(2));
+      document.getElementById('s5-bub-top').setAttribute('opacity', easeOutCubic((f - 2652) / 10).toFixed(2));
       document.getElementById('s5-bub-bot').setAttribute('opacity', easeOutCubic((f - 2700) / 10).toFixed(2));
     }
 
@@ -812,29 +777,73 @@
         s.poly.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot.toFixed(1)})`);
         s.poly.setAttribute('opacity', op.toFixed(2));
       });
-      document.getElementById('s6-wave').setAttribute('d', wavePath(148, 932, 720, 44, f, 'dense'));
 
-      const l1Op = easeOutCubic((f - 3300) / 14);
-      const l2Op = easeOutCubic((f - 3375) / 14);
-      document.getElementById('s6-line1').setAttribute('opacity', l1Op.toFixed(2));
-      document.getElementById('s6-line2').setAttribute('opacity', l2Op.toFixed(2));
+      // Waveform breathes softly when Taufik finishes speaking
+      const wAmp = 44 * speakingEnvelope(f);
+      document.getElementById('s6-wave').setAttribute('d', wavePath(148, 932, 720, wAmp, f, 'dense'));
+
+      // Fade mic & glow cleanly before stamp card lands
+      const micFade = clamp(1 - (f - 3438) / 12, 0, 1);
+      const micEl = document.getElementById('s6-mic');
+      const glowEl = document.getElementById('s6-mic-glow');
+      micEl.setAttribute('display', micFade <= 0.01 ? 'none' : 'inline');
+      micEl.setAttribute('opacity', micFade.toFixed(2));
+      glowEl.setAttribute('display', micFade <= 0.01 ? 'none' : 'inline');
+      glowEl.setAttribute('opacity', micFade.toFixed(2));
+
+      document.getElementById('s6-line1').setAttribute('opacity', easeOutCubic((f - 3300) / 14).toFixed(2));
+      document.getElementById('s6-line2').setAttribute('opacity', easeOutCubic((f - 3375) / 14).toFixed(2));
 
       const stampP = easeOutCubic((f - 3450) / 12);
       const stampEl = document.getElementById('s6-stamp');
       if (f >= 3450) {
-        const sc = 1.18 - 0.18 * stampP;
+        const sc = 1.16 - 0.16 * stampP;
         const rot = -3 + 3 * stampP;
         stampEl.setAttribute('opacity', clamp(stampP * 1.4, 0, 1).toFixed(2));
-        stampEl.setAttribute('transform', `translate(540,1210) scale(${sc.toFixed(3)}) rotate(${rot.toFixed(2)})`);
+        stampEl.setAttribute('transform', `translate(540,1150) scale(${sc.toFixed(3)}) rotate(${rot.toFixed(2)})`);
+
+        // Sync card text highlights with narration
+        const inTitle = f >= 3474 && f <= 3690;
+        const inCite  = f >= 3705 && f <= 3855;
+        const inDef   = f >= 3870 && f <= 4110;
+        const reading = inTitle || inCite || inDef;
+
+        const cTitle = document.getElementById('s6-card-title');
+        const cId    = document.getElementById('s6-card-id');
+        const cCite  = document.getElementById('s6-card-cite');
+        const cDef1  = document.getElementById('s6-card-def1');
+        const cDef2  = document.getElementById('s6-card-def2');
+
+        if (reading) {
+          cTitle.setAttribute('opacity', inTitle ? '1' : '0.45');
+          cId.setAttribute('opacity', inTitle ? '1' : '0.45');
+          cId.setAttribute('fill', inTitle ? '#f8fafc' : '#cbd5e1');
+          cCite.setAttribute('opacity', inCite ? '1' : '0.45');
+          cCite.setAttribute('fill', inCite ? '#facc15' : '#cbd5e1');
+          cDef1.setAttribute('opacity', inDef ? '1' : '0.45');
+          cDef2.setAttribute('opacity', inDef ? '1' : '0.45');
+          cDef1.setAttribute('fill', inDef ? '#f8fafc' : '#cbd5e1');
+          cDef2.setAttribute('fill', inDef ? '#f8fafc' : '#cbd5e1');
+        } else {
+          cTitle.setAttribute('opacity', '1');
+          cId.setAttribute('opacity', '1');
+          cId.setAttribute('fill', '#e2e8f0');
+          cCite.setAttribute('opacity', '1');
+          cCite.setAttribute('fill', '#cbd5e1');
+          cDef1.setAttribute('opacity', '1');
+          cDef2.setAttribute('opacity', '1');
+          cDef1.setAttribute('fill', '#cbd5e1');
+          cDef2.setAttribute('fill', '#cbd5e1');
+        }
       } else {
         stampEl.setAttribute('opacity', '0');
       }
     }
 
-    // ---- SUBTITLE RENDER (Pure SVG tspan, safe for Canvas export) ----
+    // ---- SUBTITLE RENDER (hidden when cue.hideSub is true) ----
     const subGroup = document.getElementById('sub-group');
     const subText = document.getElementById('sub-text');
-    if (activeCue) {
+    if (activeCue && !activeCue.hideSub) {
       subGroup.setAttribute('display', 'inline');
       const isAdit = activeCue.speaker === 'adit';
       document.getElementById('sub-spk-pill').setAttribute('fill', isAdit ? '#f8fafc' : '#facc15');
@@ -851,11 +860,10 @@
       subGroup.setAttribute('display', 'none');
     }
 
-    // Update status readout
     const sec = f / FPS;
     const mm = String(Math.floor(sec / 60)).padStart(2, '0');
     const ss = (sec % 60).toFixed(1).padStart(4, '0');
-    document.getElementById('status').textContent = `${mm}:${ss} / 02:00.0 | F ${f}`;
+    document.getElementById('status').textContent = `${mm}:${ss} / 02:20.0 | F ${f}`;
   }
 
   // ---- WEB AUDIO PROCEDURAL SFX ----
@@ -911,7 +919,7 @@
         const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
         osc.type = 'sawtooth'; osc.frequency.value = 100;
         const filt = audioCtx.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 280;
-        g.gain.value = 0.018;
+        g.gain.value = 0.009;
         osc.connect(filt); filt.connect(g); g.connect(audioCtx.destination); osc.start();
         neonNode = { osc, g };
       }
@@ -1003,7 +1011,7 @@
     const btn = e.target;
     stopPlayback();
     btn.disabled = true;
-    btn.textContent = 'Merekam... (2 menit)';
+    btn.textContent = 'Merekam... (2m 20d)';
     const svg = document.getElementById('stage');
     const canvas = document.createElement('canvas');
     canvas.width = 1080; canvas.height = 1920;
@@ -1041,7 +1049,6 @@
     rec.stop();
   });
 
-  // Render initial frame
   renderFrame(0);
 })();
 </script>

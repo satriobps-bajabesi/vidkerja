@@ -6,8 +6,8 @@
     { "id": "b1_04", "act": 1, "s": 498,  "e": 630,  "speaker": "taufik", "text": "Tapi di luar jam kerja, gua vokalis band. Band yang didiriin sahabat gua, Adit." },
     { "id": "b1_05", "act": 1, "s": 645,  "e": 768,  "speaker": "taufik", "text": "Dan tenang aja—dari tampang sampai suara, gua nggak jual mimpi buat kelihatan istimewa." },
 
-    { "id": "b2_01", "act": 2, "s": 795,  "e": 870,  "speaker": "taufik", "text": "Sekarang, gua matiin lampunya." },
-    { "id": "b2_02", "act": 2, "s": 882,  "e": 1008, "speaker": "taufik", "text": "Nggak perlu lihat siapa yang pegang mic. Dengerin aja isinya." },
+    { "id": "b2_01", "act": 2, "s": 795,  "e": 882,  "speaker": "taufik", "text": "Sekarang, gua turunin tirai kaca studionya." },
+    { "id": "b2_02", "act": 2, "s": 892,  "e": 1018, "speaker": "taufik", "text": "Nggak perlu lihat siapa yang pegang mic. Dengerin aja isinya." },
     { "id": "b2_03", "act": 2, "s": 1044, "e": 1128, "speaker": "taufik", "text": "Banyak orang teriak nyari kejujuran," },
     { "id": "b2_04", "act": 2, "s": 1140, "e": 1275, "speaker": "taufik", "text": "tapi cuma mau dengerin kalau keluarnya dari mulut yang kelihatan mahal." },
     { "id": "b2_05", "act": 2, "s": 1290, "e": 1470, "speaker": "taufik", "text": "Giliran yang ngomong kelihatan biasa aja... kebenaran mendadak turun kasta jadi omongan receh." },
@@ -15,7 +15,7 @@
     { "id": "b4_01", "act": 4, "s": 1785, "e": 1839, "speaker": "adit",   "text": "Denger nggak, Wam?" },
     { "id": "b4_02", "act": 4, "s": 1854, "e": 1968, "speaker": "adit",   "text": "Garis suara lu dari tadi nggak bergeser satu milimeter pun." },
     { "id": "b4_03", "act": 4, "s": 1983, "e": 2076, "speaker": "adit",   "text": "Nada nggak turun. Kalimat nggak ganti." },
-    { "id": "b4_04", "act": 4, "s": 2091, "e": 2238, "speaker": "adit",   "text": "Yang berubah cuma lampunya nyala—dan mereka keburu lihat seragam biru-kuning lu." },
+    { "id": "b4_04", "act": 4, "s": 2091, "e": 2238, "speaker": "adit",   "text": "Yang berubah cuma kacanya kebuka—dan mereka keburu lihat seragam biru-kuning lu." },
     { "id": "b4_05", "act": 4, "s": 2256, "e": 2388, "speaker": "adit",   "text": "Gua bikin band ini bukan buat nyari pajangan panggung yang kebetulan bisa nyanyi." },
     { "id": "b4_06", "act": 4, "s": 2406, "e": 2514, "speaker": "adit",   "text": "Masalahnya simpel. Penonton hari ini udah jarang pakai telinga." },
     { "id": "b4_07", "act": 4, "s": 2526, "e": 2625, "speaker": "adit",   "text": "Mereka pakai mata... buat mutusin siapa yang berhak didenger." },
@@ -26,11 +26,11 @@
     { "id": "b6_01", "act": 6, "s": 2925, "e": 3045, "speaker": "taufik", "text": "Jadi nggak usah bingung, kenapa yang bersuara nggak selalu yang paling merdu." },
     { "id": "b6_02", "act": 6, "s": 3060, "e": 3150, "speaker": "taufik", "text": "Kadang bukan kualitas vokalisnya yang kurang—" },
     { "id": "b6_03", "act": 6, "s": 3162, "e": 3264, "speaker": "taufik", "text": "tapi selera orang yang cuma sanggup menilai bungkusnya." },
-    { "id": "b6_04", "act": 6, "s": 3300, "e": 3366, "speaker": "taufik", "text": "Jangan lihat siapa yang menyampaikan." },
-    { "id": "b6_05", "act": 6, "s": 3375, "e": 3450, "speaker": "taufik", "text": "Tapi lihat apa yang disampaikan." },
-    { "id": "b6_06", "act": 6, "s": 3474, "e": 3690, "speaker": "taufik", "text": "Dalam psikologi, ini disebut Representativeness Heuristic, atau Heuristik Keterwakilan." },
-    { "id": "b6_07", "act": 6, "s": 3705, "e": 3855, "speaker": "taufik", "text": "Dari Kahneman dan Tversky, tahun 1972." },
-    { "id": "b6_08", "act": 6, "s": 3870, "e": 4110, "speaker": "taufik", "text": "Menilai kualitas dari seberapa cocok tampilannya dengan stereotip di kepala, bukan dari isi sebenarnya." }
+    { "id": "b6_04", "act": 6, "s": 3305, "e": 3525, "speaker": "taufik", "text": "Dalam psikologi, ini disebut Representativeness Heuristic, atau Heuristik Keterwakilan." },
+    { "id": "b6_05", "act": 6, "s": 3540, "e": 3690, "speaker": "taufik", "text": "Dari Kahneman dan Tversky, tahun 1972." },
+    { "id": "b6_06", "act": 6, "s": 3705, "e": 3945, "speaker": "taufik", "text": "Menilai kualitas dari seberapa cocok tampilannya dengan stereotip di kepala, bukan dari isi sebenarnya." },
+    { "id": "b6_07", "act": 6, "s": 3975, "e": 4047, "speaker": "taufik", "text": "Jangan lihat siapa yang menyampaikan." },
+    { "id": "b6_08", "act": 6, "s": 4059, "e": 4140, "speaker": "taufik", "text": "Tapi lihat apa yang disampaikan." }
   ],
   "sfx_events": [
     { "f": 777,  "type": "click" },
@@ -44,6 +44,7 @@
     { "f": 1650, "type": "flip" },
     { "f": 1695, "type": "flip" },
     { "f": 2640, "type": "thud" },
-    { "f": 3450, "type": "thud" }
+    { "f": 3291, "type": "thud" },
+    { "f": 3975, "type": "thud" }
   ]
 }

@@ -1,0 +1,118 @@
+name: Build Short SVG 30fps (Taufik Awam)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "web/**"
+      - "src/**"
+      - "assets/**"
+      - ".github/workflows/build.yml"
+
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install Python deps (audio)
+        run: pip install edge-tts numpy
+
+      - name: Generate master audio
+        run: python src/generate_audio.py
+
+      - name: Upload master audio
+        uses: actions/upload-artifact@v4
+        with:
+          name: audio-master
+          path: build/audio/master.wav
+          retention-days: 3
+
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install FFmpeg & fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-liberation fonts-dejavu-core
+
+      - name: Install Playwright & Chromium
+        run: |
+          pip install playwright
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Render shard frames
+        run: |
+          CHUNK=900
+          START=$(( ${{ matrix.shard }} * CHUNK ))
+          END=$(( START + CHUNK ))
+          echo "Rendering shard ${{ matrix.shard }}: frame $START s.d. $((END - 1))"
+          python src/render_frames.py --start "$START" --end "$END" --out "build/chunks/part_${{ matrix.shard }}.mp4"
+
+      - name: Upload video chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.shard }}
+          path: build/chunks/part_${{ matrix.shard }}.mp4
+          retention-days: 3
+
+  merge:
+    needs: [audio, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Download master audio
+        uses: actions/download-artifact@v4
+        with:
+          name: audio-master
+          path: build/audio
+
+      - name: Download all video chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          merge-multiple: true
+          path: build/chunks
+
+      - name: Merge final MP4
+        run: python src/merge_video.py
+
+      - name: Upload final MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: taufik-awam-final
+          path: build/output/taufik_awam_final.mp4
+          retention-days: 7

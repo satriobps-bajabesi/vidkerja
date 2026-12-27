@@ -27,7 +27,10 @@
     { "id": "b6_02", "act": 6, "s": 3060, "e": 3150, "speaker": "taufik", "text": "Kadang bukan kualitas vokalisnya yang kurang—" },
     { "id": "b6_03", "act": 6, "s": 3162, "e": 3264, "speaker": "taufik", "text": "tapi selera orang yang cuma sanggup menilai bungkusnya." },
     { "id": "b6_04", "act": 6, "s": 3300, "e": 3366, "speaker": "taufik", "text": "Jangan lihat siapa yang menyampaikan." },
-    { "id": "b6_05", "act": 6, "s": 3375, "e": 3450, "speaker": "taufik", "text": "Tapi lihat apa yang disampaikan." }
+    { "id": "b6_05", "act": 6, "s": 3375, "e": 3450, "speaker": "taufik", "text": "Tapi lihat apa yang disampaikan." },
+    { "id": "b6_06", "act": 6, "s": 3474, "e": 3690, "speaker": "taufik", "text": "Dalam psikologi, ini disebut Representativeness Heuristic, atau Heuristik Keterwakilan." },
+    { "id": "b6_07", "act": 6, "s": 3705, "e": 3855, "speaker": "taufik", "text": "Dari Kahneman dan Tversky, tahun 1972." },
+    { "id": "b6_08", "act": 6, "s": 3870, "e": 4110, "speaker": "taufik", "text": "Menilai kualitas dari seberapa cocok tampilannya dengan stereotip di kepala, bukan dari isi sebenarnya." }
   ],
   "sfx_events": [
     { "f": 777,  "type": "click" },

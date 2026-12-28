@@ -1,50 +1,52 @@
 {
-  "cues": [
-    { "id": "b1_01", "act": 1, "s": 18,   "e": 120,  "speaker": "taufik", "text": "Kenalin, gua Taufik. Biasa dipanggil Awam." },
-    { "id": "b1_02", "act": 1, "s": 138,  "e": 312,  "speaker": "taufik", "text": "Bukan karena gua nggak ngerti apa-apa. Cuma karena di mata orang lain, hidup gua ya... sebiasa itu." },
-    { "id": "b1_03", "act": 1, "s": 330,  "e": 480,  "speaker": "taufik", "text": "Keseharian gua cuma habis di seragam biru-kuning. Sibuk, padat, nggak ada glamornya." },
-    { "id": "b1_04", "act": 1, "s": 498,  "e": 630,  "speaker": "taufik", "text": "Tapi di luar jam kerja, gua vokalis band. Band yang didiriin sahabat gua, Adit." },
-    { "id": "b1_05", "act": 1, "s": 645,  "e": 768,  "speaker": "taufik", "text": "Dan tenang aja—dari tampang sampai suara, gua nggak jual mimpi buat kelihatan istimewa." },
-
-    { "id": "b2_01", "act": 2, "s": 795,  "e": 882,  "speaker": "taufik", "text": "Sekarang, gua turunin tirai kaca studionya." },
-    { "id": "b2_02", "act": 2, "s": 892,  "e": 1018, "speaker": "taufik", "text": "Nggak perlu lihat siapa yang pegang mic. Dengerin aja isinya." },
-    { "id": "b2_03", "act": 2, "s": 1044, "e": 1128, "speaker": "taufik", "text": "Banyak orang teriak nyari kejujuran," },
-    { "id": "b2_04", "act": 2, "s": 1140, "e": 1275, "speaker": "taufik", "text": "tapi cuma mau dengerin kalau keluarnya dari mulut yang kelihatan mahal." },
-    { "id": "b2_05", "act": 2, "s": 1290, "e": 1470, "speaker": "taufik", "text": "Giliran yang ngomong kelihatan biasa aja... kebenaran mendadak turun kasta jadi omongan receh." },
-
-    { "id": "b4_01", "act": 4, "s": 1785, "e": 1839, "speaker": "adit",   "text": "Denger nggak, Wam?" },
-    { "id": "b4_02", "act": 4, "s": 1854, "e": 1968, "speaker": "adit",   "text": "Garis suara lu dari tadi nggak bergeser satu milimeter pun." },
-    { "id": "b4_03", "act": 4, "s": 1983, "e": 2076, "speaker": "adit",   "text": "Nada nggak turun. Kalimat nggak ganti." },
-    { "id": "b4_04", "act": 4, "s": 2091, "e": 2238, "speaker": "adit",   "text": "Yang berubah cuma kacanya kebuka—dan mereka keburu lihat seragam biru-kuning lu." },
-    { "id": "b4_05", "act": 4, "s": 2256, "e": 2388, "speaker": "adit",   "text": "Gua bikin band ini bukan buat nyari pajangan panggung yang kebetulan bisa nyanyi." },
-    { "id": "b4_06", "act": 4, "s": 2406, "e": 2514, "speaker": "adit",   "text": "Masalahnya simpel. Penonton hari ini udah jarang pakai telinga." },
-    { "id": "b4_07", "act": 4, "s": 2526, "e": 2625, "speaker": "adit",   "text": "Mereka pakai mata... buat mutusin siapa yang berhak didenger." },
-
-    { "id": "b5_01", "act": 5, "s": 2664, "e": 2760, "speaker": "taufik", "text": "Yang kosong dipuja karena bungkusnya." },
-    { "id": "b5_02", "act": 5, "s": 2775, "e": 2880, "speaker": "taufik", "text": "Yang berisi dicuekin karena labelnya." },
-
-    { "id": "b6_01", "act": 6, "s": 2925, "e": 3045, "speaker": "taufik", "text": "Jadi nggak usah bingung, kenapa yang bersuara nggak selalu yang paling merdu." },
-    { "id": "b6_02", "act": 6, "s": 3060, "e": 3150, "speaker": "taufik", "text": "Kadang bukan kualitas vokalisnya yang kurang—" },
-    { "id": "b6_03", "act": 6, "s": 3162, "e": 3264, "speaker": "taufik", "text": "tapi selera orang yang cuma sanggup menilai bungkusnya." },
-    { "id": "b6_04", "act": 6, "s": 3305, "e": 3525, "speaker": "taufik", "text": "Dalam psikologi, ini disebut Representativeness Heuristic, atau Heuristik Keterwakilan." },
-    { "id": "b6_05", "act": 6, "s": 3540, "e": 3690, "speaker": "taufik", "text": "Dari Kahneman dan Tversky, tahun 1972." },
-    { "id": "b6_06", "act": 6, "s": 3705, "e": 3945, "speaker": "taufik", "text": "Menilai kualitas dari seberapa cocok tampilannya dengan stereotip di kepala, bukan dari isi sebenarnya." },
-    { "id": "b6_07", "act": 6, "s": 3975, "e": 4047, "speaker": "taufik", "text": "Jangan lihat siapa yang menyampaikan." },
-    { "id": "b6_08", "act": 6, "s": 4059, "e": 4140, "speaker": "taufik", "text": "Tapi lihat apa yang disampaikan." }
-  ],
-  "sfx_events": [
-    { "f": 777,  "type": "click" },
-    { "f": 1110, "type": "pop" },
-    { "f": 1205, "type": "pop" },
-    { "f": 1300, "type": "pop" },
-    { "f": 1395, "type": "pop" },
-    { "f": 1500, "type": "click" },
-    { "f": 1560, "type": "flip" },
-    { "f": 1605, "type": "flip" },
-    { "f": 1650, "type": "flip" },
-    { "f": 1695, "type": "flip" },
-    { "f": 2640, "type": "thud" },
-    { "f": 3291, "type": "thud" },
-    { "f": 3975, "type": "thud" }
+  "title": "Jeda 30 Detik",
+  "creator": "bajabesi",
+  "fps": 30,
+  "voice": "id-ID-ArdiNeural",
+  "rate": "-4%",
+  "pitch": "-2Hz",
+  "scenes": [
+    {
+      "id": "hook",
+      "mode": "standing_drink",
+      "text": "Haus sedikit, langsung teguk sambil berdiri. Kelihatannya sepele, tapi pernah mikir nggak, kenapa Islam menyunnahkan kita duduk saat minum?",
+      "caption": "Kenapa Islam menyunnahkan minum sambil duduk?",
+      "pause_after": 0.45
+    },
+    {
+      "id": "dalil",
+      "mode": "orbit_glass",
+      "text": "Dalam hadis riwayat Muslim, Nabi Muhammad shallallahu alaihi wasallam menganjurkan minum sambil duduk sebagai adab dan ketenangan, meski berdiri tetap dibolehkan saat terpaksa menurut riwayat Bukhari.",
+      "caption": "HR. Muslim: anjuran duduk | HR. Bukhari: boleh saat butuh",
+      "pause_after": 0.45
+    },
+    {
+      "id": "xray_standing",
+      "mode": "xray_rush",
+      "text": "Secara medis, saat berdiri kita hampir selalu minum terburu-buru. Udara ikut tertelan bersama air. Ini bisa memicu kembung, sering sendawa, bahkan tersedak karena koordinasi napas dan menelan nggak seimbang.",
+      "caption": "Berdiri + buru-buru -> udara ikut tertelan & risiko tersedak",
+      "pause_after": 0.45
+    },
+    {
+      "id": "xray_frequent",
+      "mode": "xray_reflux",
+      "text": "Kalau kebiasaan ini terjadi keseringan, lambung terus-menerus kaget oleh tekanan cairan dan udara sekaligus. Pada orang yang sensitif, ini bisa memperparah maag atau asam lambung GERD, dada terasa panas, begah, dan hidrasi terasa kurang nyaman.",
+      "caption": "Keseringan -> lambung tertekan, pemicu begah & GERD",
+      "pause_after": 0.45
+    },
+    {
+      "id": "xray_sitting",
+      "mode": "xray_calm",
+      "text": "Beda saat kamu duduk. Sistem saraf parasimpatis aktif, tubuh masuk mode istirahat, dan tegukan melambat secara alami. Minum jadi lebih aman bagi lambung, lebih melegakan, dan lebih mudah diserap tubuh dengan nyaman.",
+      "caption": "Duduk -> saraf parasimpatis aktif, 3 tegukan tenang",
+      "pause_after": 0.45
+    },
+    {
+      "id": "closing",
+      "mode": "closing_wide",
+      "text": "Sunnah nggak pernah sekadar aturan tanpa makna. Duduk tiga detik sebelum minum, itu cara paling sederhana buat menghormati tubuhmu sendiri.",
+      "caption": "bajabesi",
+      "pause_after": 1.2
+    }
   ]
 }

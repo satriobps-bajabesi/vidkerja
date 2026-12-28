@@ -65,23 +65,58 @@ def synth_ambience_and_sfx(total_sec: float, timeline: list[dict]) -> np.ndarray
     return np.clip(mix, -0.95, 0.95).astype(np.float32)
 
 
+from gtts import gTTS
+
+
+async def save_tts_with_fallback(
+    text: str,
+    mp3_path: Path,
+    primary_voice: str,
+    rate: str,
+    pitch: str,
+) -> None:
+    voices = [primary_voice]
+    if primary_voice != "id-ID-GadisNeural":
+        voices.append("id-ID-GadisNeural")
+
+    last_err = None
+    for voice in voices:
+        for attempt in range(1, 4):
+            try:
+                comm = edge_tts.Communicate(
+                    text=text, voice=voice, rate=rate, pitch=pitch
+                )
+                await comm.save(str(mp3_path))
+                if mp3_path.exists() and mp3_path.stat().st_size > 1000:
+                    print(f"[TTS] OK pakai edge-tts ({voice}, percobaan {attempt})")
+                    return
+            except Exception as exc:
+                last_err = exc
+                print(f"[TTS] Gagal {voice} (#{attempt}): {exc}")
+                await asyncio.sleep(2.0 * attempt)
+
+    # Cadangan terakhir jika seluruh IP runner diblokir Microsoft Edge TTS
+    print(f"[TTS] Fallback ke gTTS karena edge-tts gagal: {last_err}")
+    gTTS(text=text, lang="id").save(str(mp3_path))
+
+
 async def generate_tts_segments(config: dict) -> list[dict]:
     SEG_DIR.mkdir(parents=True, exist_ok=True)
     fps = int(config["fps"])
-    cursor = 0.35  # jeda pembuka tipis
+    cursor = 0.35
     timeline = []
 
     for idx, scene in enumerate(config["scenes"]):
         mp3_path = SEG_DIR / f"{idx:02d}_{scene['id']}.mp3"
         wav_path = SEG_DIR / f"{idx:02d}_{scene['id']}.wav"
 
-        comm = edge_tts.Communicate(
+        await save_tts_with_fallback(
             text=scene["text"],
-            voice=config["voice"],
+            mp3_path=mp3_path,
+            primary_voice=config["voice"],
             rate=config.get("rate", "+0%"),
             pitch=config.get("pitch", "+0Hz"),
         )
-        await comm.save(str(mp3_path))
 
         subprocess.run(
             [
@@ -114,7 +149,6 @@ async def generate_tts_segments(config: dict) -> list[dict]:
         })
         cursor = scene_end_sec
 
-    # Pastikan sambungan frame rapat dari frame 1 sampai total_frames
     if timeline:
         timeline[0]["start_frame"] = 1
         for i in range(1, len(timeline)):

@@ -112,7 +112,7 @@ def make_stone_moss_material():
 
     ramp_stone = nt.nodes.new("ShaderNodeValToRGB")
     ramp_stone.color_ramp.elements[0].position = 0.05
-    ramp_stone.color_ramp.elements[0].color = (0.14, 0.16, 0.10, 1.0)  # celah berlumut
+    ramp_stone.color_ramp.elements[0].color = (0.14, 0.16, 0.10, 1.0)
     ramp_stone.color_ramp.elements[1].position = 0.24
     ramp_stone.color_ramp.elements[1].color = (0.42, 0.40, 0.35, 1.0)
 
@@ -233,7 +233,6 @@ def create_box(name, size, loc, mat, bevel=0.0):
 
 
 def build_roof_tiles(mat_tile):
-    """Procedural geometry: genteng disusun satu per satu di atas atap teras."""
     mesh = bpy.data.meshes.new("TileBase")
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=1.0)
@@ -258,7 +257,6 @@ def build_roof_tiles(mat_tile):
 
 
 def build_environment(mats):
-    # Lantai teras papan kayu & dinding penahan batu berlumut
     for i in range(12):
         y = -2.4 + i * 0.42
         create_box(f"Plank_{i}", (7.0, 0.39, 0.12), (0, y, -0.06), mats["wood"], bevel=0.012)
@@ -266,20 +264,16 @@ def build_environment(mats):
     create_box("StoneWall", (7.4, 0.55, 2.2), (0, 2.65, 1.05), mats["stone"], bevel=0.04)
     create_box("WallBack", (7.4, 0.35, 3.6), (0, 3.0, 1.8), mats["stone"])
 
-    # Tiang teras kayu
     for px in (-2.7, 2.7):
         create_box(f"Pillar_{px}", (0.22, 0.22, 3.3), (px, -0.85, 1.65), mats["wood_dark"], bevel=0.02)
 
-    # Atap genteng satu-satu
     build_roof_tiles(mats["tile"])
 
-    # Rumput & tanah luar + gunung berkabut untuk Mist Pass
     bpy.ops.mesh.primitive_plane_add(size=120, location=(0, 32, -0.45))
     ground = bpy.context.active_object
     ground.name = "Ground"
     ground.data.materials.append(mats["grass"])
 
-    # Bukit jauh (kabut atmosferik Mist Pass)
     for idx, (mx, my, mz, sx, sy, sz) in enumerate([
         (-16, 42, 6, 18, 12, 13),
         (8, 48, 8, 22, 14, 16),
@@ -291,7 +285,6 @@ def build_environment(mats):
         m.scale = (sx, sy, sz)
         m.data.materials.append(mats["mountain"])
 
-    # Instancing semak/daun di pinggir teras (RAM ringan)
     leaf_mesh = bpy.data.meshes.new("BushLeaf")
     bm = bmesh.new()
     bmesh.ops.create_icosphere(bm, subdivisions=1, radius=0.14)
@@ -315,7 +308,6 @@ def build_environment(mats):
         leaf.scale = (s, s, s)
         fol_col.objects.link(leaf)
 
-    # Meja kayu & kursi kayu
     create_box("TableTop", (1.35, 0.78, 0.08), (0.35, 0.25, 0.76), mats["wood_dark"], bevel=0.015)
     for lx in (-0.22, 0.92):
         for ly in (-0.05, 0.55):
@@ -327,7 +319,6 @@ def build_environment(mats):
         for cy in (-0.22, 0.22):
             create_box(f"CLeg_{cx}_{cy}", (0.055, 0.055, 0.44), (cx, cy, 0.22), mats["wood"])
 
-    # Gelas kaca & air di atas meja (pantulan + refraksi asli Cycles)
     bpy.ops.mesh.primitive_cylinder_add(vertices=40, radius=0.052, depth=0.145, location=(0.22, 0.16, 0.875))
     glass = bpy.context.active_object
     glass.name = "Glass"
@@ -342,19 +333,31 @@ def build_environment(mats):
 
 def build_character_and_organs(mats):
     root = bpy.data.objects.new("CharacterRoot", None)
-    bpy.context.scene.collection.children.link(root)
+    bpy.context.scene.collection.objects.link(root)
 
-    def part_uv(name, loc, scale, mat, parent=root):
+    def part_uv(name, loc, scale, mat, parent=root, rot=(0, 0, 0)):
         bpy.ops.mesh.primitive_uv_sphere_add(segments=28, ring_count=18, radius=1.0, location=loc)
         o = bpy.context.active_object
         o.name = name
         o.scale = scale
+        o.rotation_euler = rot
         bpy.ops.object.shade_smooth()
         o.data.materials.append(mat)
         o.parent = parent
         return o
 
-    torso = part_uv("Torso", (0, 0, 1.16), (0.21, 0.14, 0.29), mats["shirt"])
+    def part_cyl(name, loc, radius, depth, mat, parent=root):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=radius, depth=depth, location=loc)
+        o = bpy.context.active_object
+        o.name = name
+        bpy.ops.object.shade_smooth()
+        o.data.materials.append(mat)
+        o.parent = parent
+        return o
+
+    torso_shirt = part_uv("TorsoShirt", (0, 0, 1.16), (0.21, 0.14, 0.29), mats["shirt"])
+    torso_xray = part_uv("TorsoXRay", (0, 0, 1.16), (0.215, 0.145, 0.295), mats["xray"])
+
     head = part_uv("Head", (0, 0, 1.62), (0.145, 0.145, 0.175), mats["skin"])
     hair = part_uv("Hair", (0, 0.02, 1.69), (0.15, 0.15, 0.12), mats["hair"])
     arm_l = part_uv("ArmL", (-0.28, -0.02, 1.16), (0.062, 0.062, 0.25), mats["shirt"])
@@ -362,44 +365,41 @@ def build_character_and_organs(mats):
     leg_l = part_uv("LegL", (-0.09, 0, 0.44), (0.075, 0.075, 0.39), mats["pants"])
     leg_r = part_uv("LegR", (0.09, 0, 0.44), (0.075, 0.075, 0.39), mats["pants"])
 
-    # Organ dalam X-ray (kerongkongan, lambung, sfingter, saraf vagus)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.022, depth=0.38, location=(0.0, -0.01, 1.32))
-    esophagus = bpy.context.active_object
-    esophagus.name = "Esophagus"
-    bpy.ops.object.shade_smooth()
-    esophagus.data.materials.append(mats["organ_calm"])
-    esophagus.parent = root
+    # Sepasang organ (calm hijau-emas & warn merah-oranye) ditoggle via hide_render
+    organ_calm_objs = [
+        part_cyl("EsophagusCalm", (0.0, -0.01, 1.32), 0.022, 0.38, mats["organ_calm"]),
+        part_uv("StomachCalm", (0.04, -0.02, 1.07), (0.095, 0.072, 0.105), mats["organ_calm"], rot=(0, 0.35, 0)),
+        part_uv("SphincterCalm", (0.0, -0.01, 1.165), (0.036, 0.036, 0.022), mats["nerve_calm"]),
+        part_uv("VagusNerveCalm", (-0.045, 0.01, 1.22), (0.014, 0.014, 0.20), mats["nerve_calm"]),
+    ]
+    organ_warn_objs = [
+        part_cyl("EsophagusWarn", (0.0, -0.01, 1.32), 0.022, 0.38, mats["organ_warn"]),
+        part_uv("StomachWarn", (0.04, -0.02, 1.07), (0.095, 0.072, 0.105), mats["organ_warn"], rot=(0, 0.35, 0)),
+        part_uv("SphincterWarn", (0.0, -0.01, 1.165), (0.036, 0.036, 0.022), mats["nerve_warn"]),
+        part_uv("VagusNerveWarn", (-0.045, 0.01, 1.22), (0.014, 0.014, 0.20), mats["nerve_warn"]),
+    ]
 
-    stomach = part_uv("Stomach", (0.04, -0.02, 1.07), (0.095, 0.072, 0.105), mats["organ_calm"])
-    stomach.rotation_euler = (0, 0.35, 0)
-
-    sphincter = part_uv("Sphincter", (0.0, -0.01, 1.165), (0.036, 0.036, 0.022), mats["nerve_calm"])
-    nerve = part_uv("VagusNerve", (-0.045, 0.01, 1.22), (0.014, 0.014, 0.20), mats["nerve_calm"])
-
-    # Partikel air / gelembung udara di dalam jalur X-ray
-    drops = []
-    for i in range(18):
-        d = part_uv(f"WaterDrop_{i}", (0.0, -0.02, 1.45 - i * 0.025), (0.016, 0.016, 0.016), mats["drop_blue"])
-        drops.append(d)
-
-    bubbles = []
-    for i in range(12):
-        b = part_uv(f"AirBubble_{i}", (0.03, -0.04, 1.06), (0.018, 0.018, 0.018), mats["bubble_warn"])
-        bubbles.append(b)
+    drops = [
+        part_uv(f"WaterDrop_{i}", (0.0, -0.02, 1.45 - i * 0.025), (0.016, 0.016, 0.016), mats["drop_blue"])
+        for i in range(18)
+    ]
+    bubbles = [
+        part_uv(f"AirBubble_{i}", (0.03, -0.04, 1.06), (0.018, 0.018, 0.018), mats["bubble_warn"])
+        for i in range(12)
+    ]
 
     return {
         "root": root,
-        "torso": torso,
+        "torso_shirt": torso_shirt,
+        "torso_xray": torso_xray,
         "head": head,
         "hair": hair,
         "arm_l": arm_l,
         "arm_r": arm_r,
         "leg_l": leg_l,
         "leg_r": leg_r,
-        "esophagus": esophagus,
-        "stomach": stomach,
-        "sphincter": sphincter,
-        "nerve": nerve,
+        "organ_calm": organ_calm_objs,
+        "organ_warn": organ_warn_objs,
         "drops": drops,
         "bubbles": bubbles,
     }
@@ -416,7 +416,6 @@ def setup_world_and_compositor():
     except Exception:
         scene.cycles.use_denoising = False
 
-    # Sky Nishita pagi hari hangat (golden hour)
     world = bpy.data.worlds.new("MorningWorld")
     scene.world = world
     world.use_nodes = True
@@ -435,7 +434,6 @@ def setup_world_and_compositor():
     nt.links.new(sky.outputs["Color"], bg.inputs["Color"])
     nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
 
-    # Color Grading AgX sinematik
     try:
         scene.view_settings.view_transform = "AgX"
         scene.view_settings.look = "AgX - Medium High Contrast"
@@ -443,7 +441,6 @@ def setup_world_and_compositor():
         pass
     scene.view_settings.exposure = 0.15
 
-    # Atmospheric Fog (Mist Pass) + Bloom ringan
     vl = scene.view_layers[0]
     vl.use_pass_mist = True
     world.mist_settings.start = 10.0
@@ -484,7 +481,6 @@ def setup_camera_and_lights():
     cam.data.lens = 38.0
     bpy.context.scene.camera = cam
 
-    # Fill lamp hangat dari dalam teras
     bpy.ops.object.light_add(type="AREA", location=(-1.2, 1.6, 2.3))
     fill = bpy.context.active_object
     fill.data.energy = 85.0
@@ -498,7 +494,7 @@ def point_camera_at(cam, target_vec):
     cam.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
 
 
-def animate_scene(timeline_data, rig, glass, water, cam, mats):
+def animate_scene(timeline_data, rig, glass, water, cam):
     scenes = timeline_data["scenes"]
     total_frames = timeline_data["total_frames"]
     fps = timeline_data["fps"]
@@ -507,7 +503,6 @@ def animate_scene(timeline_data, rig, glass, water, cam, mats):
     bpy.context.scene.frame_end = total_frames
 
     for f in range(1, total_frames + 1):
-        # Cari adegan aktif
         active = scenes[-1]
         for s in scenes:
             if s["start_frame"] <= f <= s["end_frame"]:
@@ -520,9 +515,9 @@ def animate_scene(timeline_data, rig, glass, water, cam, mats):
         t = f / float(fps)
 
         xray = mode in ("xray_rush", "xray_reflux", "xray_calm")
+        calm = mode == "xray_calm"
         sitting = mode in ("xray_calm", "closing_wide")
 
-        # Posisi karakter: berdiri di samping meja vs duduk rileks di kursi
         if sitting:
             rig["root"].location = (-0.42, 0.0, -0.32)
             rig["leg_l"].rotation_euler = (math.radians(78), 0, 0)
@@ -536,19 +531,19 @@ def animate_scene(timeline_data, rig, glass, water, cam, mats):
             rig["leg_l"].location = (-0.09, 0.0, 0.44)
             rig["leg_r"].location = (0.09, 0.0, 0.44)
 
-        # Ganti material torso ke kaca X-ray transparan saat segmen medis
-        rig["torso"].data.materials[0] = mats["xray"] if xray else mats["shirt"]
-        for obj_key in ("esophagus", "stomach", "sphincter", "nerve"):
-            rig[obj_key].hide_render = not xray
+        rig["torso_shirt"].hide_render = xray
+        rig["torso_xray"].hide_render = not xray
+        rig["torso_shirt"].keyframe_insert("hide_render", frame=f)
+        rig["torso_xray"].keyframe_insert("hide_render", frame=f)
+
+        for o in rig["organ_calm"]:
+            o.hide_render = not (xray and calm)
+            o.keyframe_insert("hide_render", frame=f)
+        for o in rig["organ_warn"]:
+            o.hide_render = not (xray and not calm)
+            o.keyframe_insert("hide_render", frame=f)
 
         if xray:
-            calm = mode == "xray_calm"
-            rig["stomach"].data.materials[0] = mats["organ_calm"] if calm else mats["organ_warn"]
-            rig["esophagus"].data.materials[0] = mats["organ_calm"] if calm else mats["organ_warn"]
-            rig["nerve"].data.materials[0] = mats["nerve_calm"] if calm else mats["nerve_warn"]
-            rig["sphincter"].data.materials[0] = mats["nerve_calm"] if calm else mats["nerve_warn"]
-
-            # Partikel air mengalir deras vs 3 gelombang tenang
             speed = 0.55 if calm else 1.85
             for idx, d in enumerate(rig["drops"]):
                 d.hide_render = False
@@ -557,7 +552,6 @@ def animate_scene(timeline_data, rig, glass, water, cam, mats):
                 d.keyframe_insert("location", frame=f)
                 d.keyframe_insert("hide_render", frame=f)
 
-            # Gelembung udara hanya menonjol saat berdiri / keseringan
             show_bubbles = mode in ("xray_rush", "xray_reflux")
             for idx, b in enumerate(rig["bubbles"]):
                 b.hide_render = not show_bubbles
@@ -579,7 +573,6 @@ def animate_scene(timeline_data, rig, glass, water, cam, mats):
                 b.hide_render = True
                 b.keyframe_insert("hide_render", frame=f)
 
-        # Animasi lengan mengangkat gelas / meletakkan gelas
         if mode == "standing_drink":
             lift = 0.5 + 0.5 * math.sin(t * 4.5)
             rig["arm_r"].rotation_euler = (-0.9 * lift, 0, -0.35)
@@ -595,7 +588,6 @@ def animate_scene(timeline_data, rig, glass, water, cam, mats):
             glass.location = (0.22, 0.16, 0.875)
             water.location = (0.22, 0.16, 0.855)
 
-        # Gerak kamera per segmen (orbit, macro gelas, close-up X-ray, wide penutup)
         if mode == "hook":
             cam.location = (-0.6 + 0.4 * u, -4.5 + 0.8 * u, 1.85 - 0.25 * u)
             target = Vector((-0.15, 0.0, 1.25))
@@ -612,7 +604,6 @@ def animate_scene(timeline_data, rig, glass, water, cam, mats):
 
         point_camera_at(cam, target)
 
-        # Insert keyframe
         rig["root"].keyframe_insert("location", frame=f)
         rig["leg_l"].keyframe_insert("location", frame=f)
         rig["leg_l"].keyframe_insert("rotation_euler", frame=f)
@@ -623,8 +614,6 @@ def animate_scene(timeline_data, rig, glass, water, cam, mats):
         water.keyframe_insert("location", frame=f)
         cam.keyframe_insert("location", frame=f)
         cam.keyframe_insert("rotation_euler", frame=f)
-        for obj_key in ("esophagus", "stomach", "sphincter", "nerve"):
-            rig[obj_key].keyframe_insert("hide_render", frame=f)
 
 
 def main():
@@ -662,7 +651,7 @@ def main():
     glass, water = build_environment(mats)
     rig = build_character_and_organs(mats)
     cam = setup_camera_and_lights()
-    animate_scene(timeline_data, rig, glass, water, cam, mats)
+    animate_scene(timeline_data, rig, glass, water, cam)
 
     scene = bpy.context.scene
     scene.render.resolution_x = args.width

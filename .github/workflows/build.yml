@@ -1,124 +1,165 @@
-name: Build Short SVG 30fps (Taufik Awam)
+name: Render Jeda 30 Detik (Blender Headless)
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "data/**"
-      - "web/**"
-      - "src/**"
-      - "assets/**"
-      - ".github/workflows/build.yml"
+    inputs:
+      quality:
+        description: "Kualitas render (draft cepat / final HD)"
+        required: true
+        default: "draft"
+        type: choice
+        options:
+          - draft
+          - final
 
 jobs:
-  audio:
+  prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    outputs:
+      total_frames: ${{ steps.meta.outputs.total_frames }}
+      fps: ${{ steps.meta.outputs.fps }}
+      width: ${{ steps.meta.outputs.width }}
+      height: ${{ steps.meta.outputs.height }}
+      samples: ${{ steps.meta.outputs.samples }}
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: pip
 
-      - name: Install FFmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install ffmpeg & Python deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          pip install -r requirements.txt
 
-      - name: Install Python deps (audio)
-        run: pip install edge-tts numpy
-
-      - name: Generate master audio
+      - name: Generate VO, SFX & Timeline
         run: python src/generate_audio.py
 
-      - name: Upload master audio
+      - name: Read Timeline Metadata
+        id: meta
+        run: |
+          TOTAL=$(python -c "import json; print(json.load(open('build/timeline.json'))['total_frames'])")
+          FPS=$(python -c "import json; print(json.load(open('build/timeline.json'))['fps'])")
+          echo "total_frames=$TOTAL" >> $GITHUB_OUTPUT
+          echo "fps=$FPS" >> $GITHUB_OUTPUT
+          if [ "${{ inputs.quality }}" = "final" ]; then
+            echo "width=1080" >> $GITHUB_OUTPUT
+            echo "height=1920" >> $GITHUB_OUTPUT
+            echo "samples=24" >> $GITHUB_OUTPUT
+          else
+            echo "width=540" >> $GITHUB_OUTPUT
+            echo "height=960" >> $GITHUB_OUTPUT
+            echo "samples=8" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Upload Audio & Timeline
         uses: actions/upload-artifact@v4
         with:
-          name: audio-master
-          path: build/audio/master.wav
-          retention-days: 3
+          name: prep-assets
+          path: |
+            build/narration_mix.wav
+            build/timeline.json
+            build/subs.srt
 
   render:
+    needs: prepare
     runs-on: ubuntu-latest
-    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3]
+        shard: [0, 1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - name: Download Prep Assets
+        uses: actions/download-artifact@v4
         with:
-          python-version: "3.11"
-          cache: pip
+          name: prep-assets
+          path: build
 
-      - name: Install FFmpeg & fonts
+      - name: Cache Blender 4.2 LTS
+        uses: actions/cache@v4
+        with:
+          path: /tmp/blender-4.2
+          key: blender-4.2.3-linux-x64
+
+      - name: Install Blender 4.2 LTS & Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-liberation fonts-dejavu-core
+          sudo apt-get install -y ffmpeg libxi6 libxrender1 libxxf86vm1 libxfixes3 libgl1 libxkbcommon0 libsm6
+          if [ ! -x /tmp/blender-4.2/blender ]; then
+            curl -L -o /tmp/blender.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz
+            mkdir -p /tmp/blender-4.2
+            tar -xf /tmp/blender.tar.xz -C /tmp/blender-4.2 --strip-components=1
+          fi
 
-      - name: Install Playwright & Chromium
+      - name: Render Shard Frames
         run: |
-          pip install playwright
-          playwright install chromium
-          playwright install-deps chromium
+          TOTAL=${{ needs.prepare.outputs.total_frames }}
+          SHARDS=6
+          IDX=${{ matrix.shard }}
+          CHUNK=$(( (TOTAL + SHARDS - 1) / SHARDS ))
+          START=$(( IDX * CHUNK + 1 ))
+          END=$(( (IDX + 1) * CHUNK ))
+          if [ $END -gt $TOTAL ]; then END=$TOTAL; fi
+          echo "Rendering frames $START to $END (total $TOTAL)"
+          mkdir -p build/frames
+          /tmp/blender-4.2/blender -b --factory-startup -P src/scene.py -- \
+            --timeline build/timeline.json \
+            --out-dir build/frames \
+            --start-frame $START \
+            --end-frame $END \
+            --width ${{ needs.prepare.outputs.width }} \
+            --height ${{ needs.prepare.outputs.height }} \
+            --samples ${{ needs.prepare.outputs.samples }}
+          ffmpeg -y -framerate ${{ needs.prepare.outputs.fps }} \
+            -start_number $START -i build/frames/frame_%04d.png \
+            -c:v libx264 -pix_fmt yuv420p -crf 18 build/shard_${IDX}.mp4
 
-      - name: Render shard frames
-        run: |
-          IFS=' ' read -r START END <<< "$(python3 -c "
-          import json, math
-          total = json.load(open('data/config.json'))['total_frames']
-          shards = 4
-          chunk = math.ceil(total / shards)
-          s = ${{ matrix.shard }} * chunk
-          e = min(total, s + chunk)
-          print(s, e)
-          ")"
-          echo "Rendering shard ${{ matrix.shard }}: frame $START s.d. $((END - 1))"
-          python src/render_frames.py --start "$START" --end "$END" --out "build/chunks/part_${{ matrix.shard }}.mp4"
-
-      - name: Upload video chunk
+      - name: Upload Shard Video
         uses: actions/upload-artifact@v4
         with:
-          name: chunk-${{ matrix.shard }}
-          path: build/chunks/part_${{ matrix.shard }}.mp4
-          retention-days: 3
+          name: shard-${{ matrix.shard }}
+          path: build/shard_${{ matrix.shard }}.mp4
 
   merge:
-    needs: [audio, render]
+    needs: [prepare, render]
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Install FFmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
-
-      - name: Download master audio
+      - name: Download Prep Assets
         uses: actions/download-artifact@v4
         with:
-          name: audio-master
-          path: build/audio
+          name: prep-assets
+          path: build
 
-      - name: Download all video chunks
+      - name: Download Shards
         uses: actions/download-artifact@v4
         with:
-          pattern: chunk-*
+          pattern: shard-*
+          path: build/shards
           merge-multiple: true
-          path: build/chunks
 
-      - name: Merge final MP4
-        run: python src/merge_video.py
+      - name: Merge Video, Audio & Subtitles
+        run: |
+          mkdir -p output
+          for i in 0 1 2 3 4 5; do
+            echo "file 'shards/shard_${i}.mp4'" >> build/concat.txt
+          done
+          ffmpeg -y -f concat -safe 0 -i build/concat.txt -c copy build/video_raw.mp4
+          ffmpeg -y -i build/video_raw.mp4 -i build/narration_mix.wav \
+            -vf "subtitles=build/subs.srt:force_style='FontName=DejaVu Sans,FontSize=15,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101010,Outline=2,Alignment=2,MarginV=75'" \
+            -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -b:a 192k -shortest \
+            output/jeda_30_detik_final.mp4
 
-      - name: Upload final MP4
+      - name: Upload Final Video
         uses: actions/upload-artifact@v4
         with:
-          name: taufik-awam-final
-          path: build/output/taufik_awam_final.mp4
-          retention-days: 7
+          name: jeda-30-detik-final
+          path: output/jeda_30_detik_final.mp4

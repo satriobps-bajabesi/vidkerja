@@ -1,144 +1,183 @@
 import asyncio
 import json
+import os
 import subprocess
-import wave
 from pathlib import Path
 
 import edge_tts
 import numpy as np
+import soundfile as sf
+from scipy.signal import butter, lfilter
 
 ROOT = Path(__file__).resolve().parent.parent
-CONFIG = json.loads((ROOT / "data/config.json").read_text(encoding="utf-8"))
-SCRIPT = json.loads((ROOT / "data/script.json").read_text(encoding="utf-8"))
-
-SR = CONFIG["sample_rate"]
-FPS = CONFIG["fps"]
-TOTAL_FRAMES = CONFIG["total_frames"]
-TOTAL_SAMPLES = int((TOTAL_FRAMES / FPS) * SR)
-
-TEMP_DIR = ROOT / "build/audio/tmp"
-OUT_WAV = ROOT / "build/audio/master.wav"
+SCRIPT_PATH = ROOT / "data" / "script.json"
+BUILD_DIR = ROOT / "build"
+SEG_DIR = BUILD_DIR / "segments"
+SAMPLE_RATE = 44100
 
 
-def decode_pcm(path: Path, atempo: float = 1.0) -> np.ndarray:
-    cmd = ["ffmpeg", "-v", "error", "-i", str(path)]
-    if atempo > 1.005:
-        cmd += ["-filter:a", f"atempo={atempo:.3f}"]
-    cmd += ["-ac", "1", "-ar", str(SR), "-f", "s16le", "-"]
-    res = subprocess.run(cmd, capture_output=True, check=True)
-    return np.frombuffer(res.stdout, dtype=np.int16).astype(np.float32) / 32768.0
+def fmt_srt_time(seconds: float) -> str:
+    ms = int(round(seconds * 1000))
+    h, ms = divmod(ms, 3_600_000)
+    m, ms = divmod(ms, 60_000)
+    s, ms = divmod(ms, 1000)
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
-async def synth_tts(text: str, out_mp3: Path, cfg: dict) -> None:
-    clean_text = text.replace("—", ", ").replace("...", ", ")
-    for attempt in range(1, 4):
-        try:
-            comm = edge_tts.Communicate(
-                clean_text,
-                voice=cfg["voice"],
-                rate=cfg["rate"],
-                pitch=cfg["pitch"],
+def get_wav_duration(path: Path) -> float:
+    data, sr = sf.read(str(path))
+    return len(data) / float(sr)
+
+
+def synth_ambience_and_sfx(total_sec: float, timeline: list[dict]) -> np.ndarray:
+    n = int(total_sec * SAMPLE_RATE)
+    rng = np.random.default_rng(42)
+    # Angin pagi lembut (filtered pink-ish noise)
+    noise = rng.normal(0.0, 1.0, n)
+    b, a = butter(3, 420 / (SAMPLE_RATE / 2), btype="low")
+    breeze = lfilter(b, a, noise)
+    env = 0.65 + 0.35 * np.sin(2 * np.pi * 0.11 * np.arange(n) / SAMPLE_RATE)
+    mix = breeze * env * 0.032
+
+    # Efek transisi X-ray (whoosh lembut)
+    for seg in timeline:
+        if seg["mode"] == "xray_rush":
+            t0 = int(max(0, seg["start_sec"] - 0.15) * SAMPLE_RATE)
+            dur = int(0.8 * SAMPLE_RATE)
+            t = np.linspace(0, 1, dur)
+            whoosh = np.sin(2 * np.pi * (140 + 480 * t) * t) * np.sin(np.pi * t) * 0.055
+            end = min(n, t0 + dur)
+            mix[t0:end] += whoosh[: end - t0]
+
+        # Efek kaca diletakkan di meja kayu saat penutup
+        if seg["mode"] == "closing_wide":
+            t0 = int(min(total_sec - 0.8, seg["start_sec"] + 0.4) * SAMPLE_RATE)
+            dur = int(0.35 * SAMPLE_RATE)
+            t = np.arange(dur) / SAMPLE_RATE
+            clink = (
+                np.sin(2 * np.pi * 1680 * t) * np.exp(-24 * t) * 0.09
+                + np.sin(2 * np.pi * 2410 * t) * np.exp(-32 * t) * 0.045
+                + np.sin(2 * np.pi * 180 * t) * np.exp(-40 * t) * 0.11
             )
-            await comm.save(str(out_mp3))
-            return
-        except Exception as exc:
-            if attempt == 3:
-                raise
-            print(f"[retry {attempt}/3] TTS gagal ({exc}), tunggu 2 dtk...")
-            await asyncio.sleep(2)
+            end = min(n, t0 + dur)
+            mix[t0:end] += clink[: end - t0]
+
+    return np.clip(mix, -0.95, 0.95).astype(np.float32)
 
 
-def make_sfx(kind: str) -> np.ndarray:
-    if kind == "click":
-        t = np.linspace(0, 0.045, int(SR * 0.045), endpoint=False)
-        freq = np.geomspace(1400, 160, len(t))
-        sig = np.sign(np.sin(2 * np.pi * np.cumsum(freq) / SR))
-        env = np.geomspace(1.0, 0.005, len(t))
-        return (sig * env * 0.25).astype(np.float32)
+async def generate_tts_segments(config: dict) -> list[dict]:
+    SEG_DIR.mkdir(parents=True, exist_ok=True)
+    fps = int(config["fps"])
+    cursor = 0.35  # jeda pembuka tipis
+    timeline = []
 
-    if kind == "pop":
-        t = np.linspace(0, 0.08, int(SR * 0.08), endpoint=False)
-        freq = np.geomspace(340, 690, len(t))
-        sig = np.sin(2 * np.pi * np.cumsum(freq) / SR)
-        env = np.geomspace(1.0, 0.01, len(t))
-        return (sig * env * 0.16).astype(np.float32)
+    for idx, scene in enumerate(config["scenes"]):
+        mp3_path = SEG_DIR / f"{idx:02d}_{scene['id']}.mp3"
+        wav_path = SEG_DIR / f"{idx:02d}_{scene['id']}.wav"
 
-    if kind == "flip":
-        t = np.linspace(0, 0.065, int(SR * 0.065), endpoint=False)
-        freq = np.geomspace(420, 140, len(t))
-        phase = np.cumsum(freq) / SR
-        sig = 2.0 * np.abs(2.0 * (phase - np.floor(phase + 0.5))) - 1.0
-        env = np.geomspace(1.0, 0.01, len(t))
-        return (sig * env * 0.18).astype(np.float32)
+        comm = edge_tts.Communicate(
+            text=scene["text"],
+            voice=config["voice"],
+            rate=config.get("rate", "+0%"),
+            pitch=config.get("pitch", "+0Hz"),
+        )
+        await comm.save(str(mp3_path))
 
-    if kind == "thud":
-        t = np.linspace(0, 0.22, int(SR * 0.22), endpoint=False)
-        freq = np.geomspace(115, 38, len(t))
-        sig = np.sin(2 * np.pi * np.cumsum(freq) / SR)
-        env = np.geomspace(1.0, 0.004, len(t))
-        return (sig * env * 0.34).astype(np.float32)
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-i", str(mp3_path),
+                "-ar", str(SAMPLE_RATE), "-ac", "1", str(wav_path),
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
 
-    raise ValueError(f"SFX tidak dikenal: {kind}")
+        dur = get_wav_duration(wav_path)
+        start_sec = cursor
+        end_sec = start_sec + dur
+        pause = float(scene.get("pause_after", 0.4))
+        scene_end_sec = end_sec + pause
+
+        timeline.append({
+            "index": idx,
+            "id": scene["id"],
+            "mode": scene["mode"],
+            "text": scene["text"],
+            "caption": scene["caption"],
+            "wav": str(wav_path),
+            "start_sec": round(start_sec, 4),
+            "end_sec": round(end_sec, 4),
+            "scene_end_sec": round(scene_end_sec, 4),
+            "start_frame": int(round(start_sec * fps)) + 1,
+            "end_frame": int(round(scene_end_sec * fps)),
+        })
+        cursor = scene_end_sec
+
+    # Pastikan sambungan frame rapat dari frame 1 sampai total_frames
+    if timeline:
+        timeline[0]["start_frame"] = 1
+        for i in range(1, len(timeline)):
+            timeline[i]["start_frame"] = timeline[i - 1]["end_frame"] + 1
+
+    return timeline
 
 
-def add_clip(mix: np.ndarray, clip: np.ndarray, start_sample: int, gain: float = 1.0) -> None:
-    if start_sample >= len(mix) or clip.size == 0:
-        return
-    end = min(len(mix), start_sample + len(clip))
-    mix[start_sample:end] += clip[: end - start_sample] * gain
+def write_srt(timeline: list[dict], path: Path) -> None:
+    lines = []
+    for i, seg in enumerate(timeline, start=1):
+        lines.append(str(i))
+        lines.append(f"{fmt_srt_time(seg['start_sec'])} --> {fmt_srt_time(seg['end_sec'])}")
+        # Pecah kalimat jadi baris pendek yang nyaman di layar HP 9:16
+        words = seg["text"].split()
+        chunks = [" ".join(words[j : j + 6]) for j in range(0, len(words), 6)]
+        lines.append("\n".join(chunks[:3]) if len(chunks) > 3 else "\n".join(chunks))
+        lines.append("")
+    path.write_text("\n".join(lines), encoding="utf-8")
 
 
-async def main() -> None:
-    TEMP_DIR.mkdir(parents=True, exist_ok=True)
-    OUT_WAV.parent.mkdir(parents=True, exist_ok=True)
-    mix = np.zeros(TOTAL_SAMPLES, dtype=np.float32)
+def main() -> None:
+    BUILD_DIR.mkdir(parents=True, exist_ok=True)
+    config = json.loads(SCRIPT_PATH.read_text(encoding="utf-8"))
+    fps = int(config["fps"])
 
-    # 1) Dialog 2 suara via edge-tts
-    for cue in SCRIPT["cues"]:
-        cue_id = cue["id"]
-        spk = cue["speaker"]
-        vcfg = CONFIG["voices"][spk]
-        slot_sec = (cue["e"] - cue["s"]) / FPS
-        mp3_path = TEMP_DIR / f"{cue_id}.mp3"
+    timeline = asyncio.run(generate_tts_segments(config))
+    total_sec = timeline[-1]["scene_end_sec"]
+    total_frames = timeline[-1]["end_frame"]
 
-        print(f"[TTS] {cue_id} ({spk}): {cue['text']}")
-        await synth_tts(cue["text"], mp3_path, vcfg)
+    # Campur VO + ambience/SFX
+    track = synth_ambience_and_sfx(total_sec, timeline)
+    for seg in timeline:
+        vo, _ = sf.read(seg["wav"])
+        if vo.ndim > 1:
+            vo = vo.mean(axis=1)
+        start_idx = int(round(seg["start_sec"] * SAMPLE_RATE))
+        end_idx = min(len(track), start_idx + len(vo))
+        track[start_idx:end_idx] += vo[: end_idx - start_idx].astype(np.float32) * 0.92
 
-        pcm = decode_pcm(mp3_path)
-        dur = len(pcm) / SR
-        if dur > slot_sec + 0.05:
-            speed = min(dur / slot_sec, CONFIG["max_atempo"])
-            print(f"  -> durasi {dur:.2f}s > slot {slot_sec:.2f}s, percepat {speed:.2f}x")
-            pcm = decode_pcm(mp3_path, atempo=speed)
-
-        add_clip(mix, pcm, int((cue["s"] / FPS) * SR), gain=vcfg["volume"])
-
-    # 2) SFX prosedural (click, pop, flip, thud)
-    for ev in SCRIPT["sfx_events"]:
-        add_clip(mix, make_sfx(ev["type"]), int((ev["f"] / FPS) * SR))
-
-    # 3) Dengung lampu neon tipis (Babak 3 — 1500 s.d. 1770)
-    nh = CONFIG["neon_hum"]
-    s0 = int((nh["start_frame"] / FPS) * SR)
-    s1 = int((nh["end_frame"] / FPS) * SR)
-    t = np.linspace(0, (s1 - s0) / SR, s1 - s0, endpoint=False)
-    hum = (np.sin(2 * np.pi * 100 * t) * 0.6 + np.sin(2 * np.pi * 200 * t) * 0.3) * nh["gain"]
-    add_clip(mix, hum.astype(np.float32), s0)
-
-    # 4) Normalisasi puncak agar tidak pecah/clipping
-    peak = float(np.max(np.abs(mix))) if mix.size else 0.0
+    peak = float(np.max(np.abs(track))) or 1.0
     if peak > 0.95:
-        mix *= 0.95 / peak
+        track *= 0.95 / peak
 
-    pcm16 = (np.clip(mix, -1.0, 1.0) * 32767.0).astype(np.int16)
-    with wave.open(str(OUT_WAV), "wb") as wf:
-        wf.setnchannels(1)
-        wf.setsampwidth(2)
-        wf.setframerate(SR)
-        wf.writeframes(pcm16.tobytes())
+    out_wav = BUILD_DIR / "narration_mix.wav"
+    sf.write(str(out_wav), track, SAMPLE_RATE)
 
-    print(f"Selesai -> {OUT_WAV} ({TOTAL_SAMPLES / SR:.1f}s)")
+    srt_path = BUILD_DIR / "subs.srt"
+    write_srt(timeline, srt_path)
+
+    timeline_json = {
+        "title": config["title"],
+        "creator": config["creator"],
+        "fps": fps,
+        "total_sec": round(total_sec, 4),
+        "total_frames": total_frames,
+        "scenes": timeline,
+    }
+    (BUILD_DIR / "timeline.json").write_text(
+        json.dumps(timeline_json, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    print(f"OK audio: {total_sec:.2f}s | total_frames={total_frames}")
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    main()

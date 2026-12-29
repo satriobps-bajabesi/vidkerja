@@ -404,7 +404,6 @@ def build_character_and_organs(mats):
         "bubbles": bubbles,
     }
 
-
 def setup_world_and_compositor():
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
@@ -416,20 +415,33 @@ def setup_world_and_compositor():
     except Exception:
         scene.cycles.use_denoising = False
 
+    if hasattr(scene.render, "compositor_device"):
+        scene.render.compositor_device = "CPU"
+
     world = bpy.data.worlds.new("MorningWorld")
     scene.world = world
-    world.use_nodes = True
+    if hasattr(world, "use_nodes"):
+        world.use_nodes = True
     nt = world.node_tree
     nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputWorld")
     bg = nt.nodes.new("ShaderNodeBackground")
     sky = nt.nodes.new("ShaderNodeTexSky")
-    sky.sky_type = "NISHITA"
+
+    # Kompatibel Blender 4.x (NISHITA) dan 5.x (MULTIPLE_SCATTERING / SINGLE_SCATTERING)
+    valid_sky = [i.identifier for i in sky.bl_rna.properties["sky_type"].enum_items]
+    for candidate in ("MULTIPLE_SCATTERING", "SINGLE_SCATTERING", "NISHITA", "PREETHAM"):
+        if candidate in valid_sky:
+            sky.sky_type = candidate
+            break
+
     sky.sun_disc = True
     sky.sun_elevation = math.radians(17.0)
     sky.sun_rotation = math.radians(52.0)
-    sky.air_density = 1.3
-    sky.dust_density = 1.6
+    if "air_density" in sky.bl_rna.properties:
+        sky.air_density = 1.3
+    if "dust_density" in sky.bl_rna.properties:
+        sky.dust_density = 1.6
     bg.inputs["Strength"].default_value = 0.55
     nt.links.new(sky.outputs["Color"], bg.inputs["Color"])
     nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
@@ -441,38 +453,57 @@ def setup_world_and_compositor():
         pass
     scene.view_settings.exposure = 0.15
 
+    # Atmospheric Fog (Mist Pass)
     vl = scene.view_layers[0]
     vl.use_pass_mist = True
     world.mist_settings.start = 10.0
     world.mist_settings.depth = 52.0
     world.mist_settings.falloff = "QUADRATIC"
 
-    scene.use_nodes = True
-    cnt = scene.node_tree
-    cnt.nodes.clear()
-    rl = cnt.nodes.new("CompositorNodeRLayers")
-    mix_fog = cnt.nodes.new("CompositorNodeMixRGB")
-    mix_fog.blend_type = "MIX"
-    mix_fog.inputs[2].default_value = (0.76, 0.83, 0.90, 1.0)
+    # Compositor kompatibel Blender 5.0+ (compositing_node_group) & fallback 4.x
+    if hasattr(scene, "compositing_node_group"):
+        cnt = bpy.data.node_groups.new("JedaCompositor", "CompositorNodeTree")
+        scene.compositing_node_group = cnt
+        cnt.interface.new_socket(
+            name="Image", in_out="OUTPUT", socket_type="NodeSocketColor"
+        )
+        rl = cnt.nodes.new("CompositorNodeRLayers")
+        mix_fog = cnt.nodes.new("ShaderNodeMix")
+        mix_fog.data_type = "RGBA"
+        mix_fog.blend_type = "MIX"
+        mix_fog.inputs[7].default_value = (0.76, 0.83, 0.90, 1.0)
 
-    glare = cnt.nodes.new("CompositorNodeGlare")
-    glare.glare_type = "FOG_GLOW"
-    glare.threshold = 1.15
-    glare.size = 6
+        glare = cnt.nodes.new("CompositorNodeGlare")
+        if "Type" in glare.inputs:
+            try:
+                glare.inputs["Type"].default_value = "Fog Glow"
+            except Exception:
+                pass
+        if "Threshold" in glare.inputs:
+            glare.inputs["Threshold"].default_value = 1.15
 
-    cb = cnt.nodes.new("CompositorNodeColorBalance")
-    cb.correction_method = "LIFT_GAMMA_GAIN"
-    cb.lift = (0.98, 0.99, 1.02)
-    cb.gamma = (1.02, 1.00, 0.97)
-    cb.gain = (1.06, 1.01, 0.94)
-
-    comp = cnt.nodes.new("CompositorNodeComposite")
-    cnt.links.new(rl.outputs["Mist"], mix_fog.inputs["Fac"])
-    cnt.links.new(rl.outputs["Image"], mix_fog.inputs[1])
-    cnt.links.new(mix_fog.outputs["Image"], glare.inputs["Image"])
-    cnt.links.new(glare.outputs["Image"], cb.inputs["Image"])
-    cnt.links.new(cb.outputs["Image"], comp.inputs["Image"])
-
+        comp = cnt.nodes.new("NodeGroupOutput")
+        cnt.links.new(rl.outputs["Mist"], mix_fog.inputs[0])
+        cnt.links.new(rl.outputs["Image"], mix_fog.inputs[6])
+        cnt.links.new(mix_fog.outputs[2], glare.inputs["Image"])
+        cnt.links.new(glare.outputs["Image"], comp.inputs[0])
+    else:
+        scene.use_nodes = True
+        cnt = scene.node_tree
+        cnt.nodes.clear()
+        rl = cnt.nodes.new("CompositorNodeRLayers")
+        mix_fog = cnt.nodes.new("CompositorNodeMixRGB")
+        mix_fog.blend_type = "MIX"
+        mix_fog.inputs[2].default_value = (0.76, 0.83, 0.90, 1.0)
+        glare = cnt.nodes.new("CompositorNodeGlare")
+        glare.glare_type = "FOG_GLOW"
+        glare.threshold = 1.15
+        glare.size = 6
+        comp = cnt.nodes.new("CompositorNodeComposite")
+        cnt.links.new(rl.outputs["Mist"], mix_fog.inputs["Fac"])
+        cnt.links.new(rl.outputs["Image"], mix_fog.inputs[1])
+        cnt.links.new(mix_fog.outputs["Image"], glare.inputs["Image"])
+        cnt.links.new(glare.outputs["Image"], comp.inputs["Image"])
 
 def setup_camera_and_lights():
     bpy.ops.object.camera_add(location=(0.0, -4.4, 1.65), rotation=(math.radians(82), 0, 0))

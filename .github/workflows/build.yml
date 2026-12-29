@@ -85,15 +85,11 @@ jobs:
           path: /tmp/blender-4.2
           key: blender-4.2.3-linux-x64
 
-      - name: Install Blender 4.2 LTS & Dependencies
+      - name: Install Blender & Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg libxi6 libxrender1 libxxf86vm1 libxfixes3 libgl1 libxkbcommon0 libsm6
-          if [ ! -x /tmp/blender-4.2/blender ]; then
-            curl -L -o /tmp/blender.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz
-            mkdir -p /tmp/blender-4.2
-            tar -xf /tmp/blender.tar.xz -C /tmp/blender-4.2 --strip-components=1
-          fi
+          sudo apt-get install -y ffmpeg blender
+          blender --version
 
       - name: Render Shard Frames
         run: |
@@ -106,7 +102,7 @@ jobs:
           if [ $END -gt $TOTAL ]; then END=$TOTAL; fi
           echo "Rendering frames $START to $END (total $TOTAL)"
           mkdir -p build/frames
-          /tmp/blender-4.2/blender -b --factory-startup -P src/scene.py -- \
+          blender -b --factory-startup --python-exit-code 1 -P src/scene.py -- \
             --timeline build/timeline.json \
             --out-dir build/frames \
             --start-frame $START \
